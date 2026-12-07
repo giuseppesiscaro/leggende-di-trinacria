@@ -1,0 +1,319 @@
+{
+ "_nota": "Abilità di eroi e nemici. pe = costo. bersaglio: nemico | tutti_nemici | nemico_casuale (con 'colpi') | alleato | tutti_alleati | alleato_ko | se_stesso. tipo: fisico (usa att) | magico (usa mag) | cura | rianima | stato | ruba. potenza: 10 = come un attacco normale. elemento: fuoco | acqua | vento | pietra. stato: {id, probabilita 0-1, turni}. Stati: stordito, accecato, scottato, difesa_su, attacco_su, invisibile, provoca. critico = probabilità in più di colpo critico (0-1). messaggio: frase mostrata ({chi} = chi la usa).",
+ "abilita": {
+  "fiammata": {
+   "nome": "Fiammata",
+   "descrizione": "Una palla di fuoco su un nemico.",
+   "pe": 5,
+   "bersaglio": "nemico",
+   "tipo": "magico",
+   "potenza": 22,
+   "elemento": "fuoco"
+  },
+  "pioggia_lapilli": {
+   "nome": "Pioggia di lapilli",
+   "descrizione": "Lapilli infuocati su tutti i nemici.",
+   "pe": 10,
+   "bersaglio": "tutti_nemici",
+   "tipo": "magico",
+   "potenza": 14,
+   "elemento": "fuoco"
+  },
+  "vampa": {
+   "nome": "Vampa dell'Etna",
+   "descrizione": "Fuoco fortissimo su un nemico. Può scottarlo.",
+   "pe": 12,
+   "bersaglio": "nemico",
+   "tipo": "magico",
+   "potenza": 34,
+   "elemento": "fuoco",
+   "stato": {
+    "id": "scottato",
+    "probabilita": 0.4,
+    "turni": 3
+   }
+  },
+  "colata": {
+   "nome": "Colata",
+   "descrizione": "Lava su tutti i nemici. Può scottarli.",
+   "pe": 16,
+   "bersaglio": "tutti_nemici",
+   "tipo": "magico",
+   "potenza": 22,
+   "elemento": "fuoco",
+   "stato": {
+    "id": "scottato",
+    "probabilita": 0.3,
+    "turni": 3
+   }
+  },
+  "eruzione": {
+   "nome": "Eruzione",
+   "descrizione": "Il potere del vulcano su tutti i nemici.",
+   "pe": 26,
+   "bersaglio": "tutti_nemici",
+   "tipo": "magico",
+   "potenza": 40,
+   "elemento": "fuoco"
+  },
+  "colpo_furtivo": {
+   "nome": "Colpo furtivo",
+   "descrizione": "Colpo alle spalle: critico molto probabile.",
+   "pe": 3,
+   "bersaglio": "nemico",
+   "tipo": "fisico",
+   "potenza": 13,
+   "critico": 0.35
+  },
+  "ruba": {
+   "nome": "Ruba",
+   "descrizione": "Prova a rubare un oggetto a un nemico.",
+   "pe": 2,
+   "bersaglio": "nemico",
+   "tipo": "ruba"
+  },
+  "ombra": {
+   "nome": "Ombra",
+   "descrizione": "Carla sparisce: per un turno i nemici non la vedono, e il suo prossimo colpo è più forte.",
+   "pe": 5,
+   "bersaglio": "se_stesso",
+   "tipo": "stato",
+   "stato": {
+    "id": "invisibile",
+    "probabilita": 1,
+    "turni": 1
+   },
+   "stato2": {
+    "id": "attacco_su",
+    "probabilita": 1,
+    "turni": 2
+   }
+  },
+  "fumogeno": {
+   "nome": "Fumogeno",
+   "descrizione": "Fumo negli occhi a tutti i nemici: sbagliano spesso.",
+   "pe": 6,
+   "bersaglio": "tutti_nemici",
+   "tipo": "stato",
+   "stato": {
+    "id": "accecato",
+    "probabilita": 0.6,
+    "turni": 2
+   }
+  },
+  "mille_sassolini": {
+   "nome": "Mille sassolini",
+   "descrizione": "4 lanci su nemici a caso.",
+   "pe": 10,
+   "bersaglio": "nemico_casuale",
+   "colpi": 4,
+   "tipo": "fisico",
+   "potenza": 9,
+   "elemento": "pietra"
+  },
+  "tiro_a_giro": {
+   "nome": "Tiro a giro",
+   "descrizione": "Un tiro potente con effetto.",
+   "pe": 4,
+   "bersaglio": "nemico",
+   "tipo": "fisico",
+   "potenza": 16,
+   "elemento": "pietra"
+  },
+  "palleggi": {
+   "nome": "Palleggi",
+   "descrizione": "Il pallone rimbalza su 3 nemici a caso.",
+   "pe": 6,
+   "bersaglio": "nemico_casuale",
+   "colpi": 3,
+   "tipo": "fisico",
+   "potenza": 8,
+   "elemento": "pietra"
+  },
+  "windmill": {
+   "nome": "Windmill",
+   "descrizione": "Giravolta di breakdance: colpisce tutti e può stordire.",
+   "pe": 8,
+   "bersaglio": "tutti_nemici",
+   "tipo": "fisico",
+   "potenza": 10,
+   "stato": {
+    "id": "stordito",
+    "probabilita": 0.3,
+    "turni": 1
+   }
+  },
+  "freeze": {
+   "nome": "Freeze",
+   "descrizione": "Posa da campione: il gruppo si gasa e attacca più forte.",
+   "pe": 7,
+   "bersaglio": "tutti_alleati",
+   "tipo": "stato",
+   "stato": {
+    "id": "attacco_su",
+    "probabilita": 1,
+    "turni": 3
+   }
+  },
+  "rovesciata": {
+   "nome": "Rovesciata",
+   "descrizione": "Il colpo più spettacolare. Può stordire.",
+   "pe": 11,
+   "bersaglio": "nemico",
+   "tipo": "fisico",
+   "potenza": 30,
+   "elemento": "pietra",
+   "stato": {
+    "id": "stordito",
+    "probabilita": 0.5,
+    "turni": 1
+   }
+  },
+  "corno_curativo": {
+   "nome": "Corno curativo",
+   "descrizione": "Il corno di Cassatella cura un compagno e toglie gli stati negativi.",
+   "pe": 4,
+   "bersaglio": "alleato",
+   "tipo": "cura",
+   "potenza": 32,
+   "pulisce": true
+  },
+  "carica_unicorno": {
+   "nome": "Carica dell'unicorno",
+   "descrizione": "Cassatella parte al galoppo.",
+   "pe": 4,
+   "bersaglio": "nemico",
+   "tipo": "fisico",
+   "potenza": 15,
+   "elemento": "pietra"
+  },
+  "guardia": {
+   "nome": "Guardia",
+   "descrizione": "Isabella attira i nemici su di sé e si difende meglio.",
+   "pe": 3,
+   "bersaglio": "se_stesso",
+   "tipo": "stato",
+   "stato": {
+    "id": "provoca",
+    "probabilita": 1,
+    "turni": 3
+   },
+   "stato2": {
+    "id": "difesa_su",
+    "probabilita": 1,
+    "turni": 3
+   }
+  },
+  "starnuto": {
+   "nome": "Starnuto di brillantini",
+   "descrizione": "Cassatella starnutisce brillantini: i nemici non vedono più niente.",
+   "pe": 5,
+   "bersaglio": "tutti_nemici",
+   "tipo": "stato",
+   "stato": {
+    "id": "accecato",
+    "probabilita": 0.45,
+    "turni": 2
+   },
+   "messaggio": "Cassatella starnutisce una nuvola di brillantini!"
+  },
+  "soffio_vitale": {
+   "nome": "Soffio vitale",
+   "descrizione": "Rianima un compagno esausto.",
+   "pe": 10,
+   "bersaglio": "alleato_ko",
+   "tipo": "rianima",
+   "potenza": 50
+  },
+  "arcobaleno": {
+   "nome": "Arcobaleno",
+   "descrizione": "Cura tutto il gruppo.",
+   "pe": 12,
+   "bersaglio": "tutti_alleati",
+   "tipo": "cura",
+   "potenza": 22
+  },
+  "scintilla": {
+   "nome": "Scintilla",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "nemico",
+   "tipo": "magico",
+   "potenza": 10,
+   "elemento": "fuoco",
+   "stato": {
+    "id": "scottato",
+    "probabilita": 0.3,
+    "turni": 3
+   },
+   "messaggio": "{chi} sputa una scintilla!"
+  },
+  "folata_calda": {
+   "nome": "Folata calda",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "tutti_nemici",
+   "tipo": "magico",
+   "potenza": 7,
+   "elemento": "vento",
+   "messaggio": "{chi} soffia aria bollente!"
+  },
+  "sabbia_occhi": {
+   "nome": "Sabbia negli occhi",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "nemico",
+   "tipo": "fisico",
+   "potenza": 6,
+   "stato": {
+    "id": "accecato",
+    "probabilita": 0.5,
+    "turni": 2
+   },
+   "messaggio": "{chi} lancia sabbia negli occhi!"
+  },
+  "fendente": {
+   "nome": "Fendente",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "nemico",
+   "tipo": "fisico",
+   "potenza": 15,
+   "messaggio": "{chi} cala la spada di legno!"
+  },
+  "tempesta_sabbia": {
+   "nome": "Tempesta di sabbia",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "tutti_nemici",
+   "tipo": "magico",
+   "potenza": 10,
+   "elemento": "vento",
+   "stato": {
+    "id": "accecato",
+    "probabilita": 0.3,
+    "turni": 2
+   },
+   "messaggio": "{chi} scatena una tempesta di sabbia!"
+  },
+  "risucchio": {
+   "nome": "Risucchio",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "nemico",
+   "tipo": "magico",
+   "potenza": 20,
+   "elemento": "vento",
+   "messaggio": "{chi} risucchia qualcuno nel vortice!"
+  },
+  "mulinello": {
+   "nome": "Mulinello",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "tutti_nemici",
+   "tipo": "fisico",
+   "potenza": 8,
+   "messaggio": "{chi} gira vorticosamente!"
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "_nota": "Aiutanti chiamabili in battaglia quando l'indicatore Aiuto è pieno (caricaNecessaria turni). Si ottengono con il flag 'aiutante:<id>'. potenza: danni = potenza + perLivello x livello medio del gruppo. Contro i boss i danni sono dimezzati e gli stordimenti non funzionano se il boss è ancora 'immune'. Il livello dell'aiutante sale ogni 3 chiamate (+15% di effetto per livello).",
+ "caricaNecessaria": 4,
+ "aiutanti": {
+  "sole": {
+   "nome": "Sole",
+   "sprite": "sole",
+   "mossa": "Colpo di coda",
+   "descrizione": "Golden retriever felicissimo: scodinzola così forte da stordire un nemico (danni + stordimento sicuro).",
+   "frase": "Bau! Bau! (Traduzione: «Ci penso io!»)",
+   "bersaglio": "nemico",
+   "potenza": 18,
+   "perLivello": 5,
+   "stato": {
+    "id": "stordito",
+    "probabilita": 1,
+    "turni": 1
+   }
+  },
+  "ciro": {
+   "nome": "Ciro",
+   "sprite": "ciro",
+   "mossa": "Abbaio tonante",
+   "descrizione": "Meticcio a pelo corto: abbaia così forte che può stordire tutti i nemici.",
+   "frase": "WOOF! (I vetri tremano.)",
+   "bersaglio": "tutti_nemici",
+   "potenza": 6,
+   "perLivello": 2,
+   "stato": {
+    "id": "stordito",
+    "probabilita": 0.5,
+    "turni": 1
+   }
+  }
+ }
+}

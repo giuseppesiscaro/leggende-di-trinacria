@@ -16,6 +16,11 @@ const personaggi = leggi('dati/personaggi.json');
 const npc = leggi('dati/npc.json');
 const oggetti = leggi('dati/oggetti.json');
 const glossario = leggi('dati/glossario.json');
+const eroi = leggi('dati/battaglia/eroi.json');
+const abilita = leggi('dati/battaglia/abilita.json');
+const nemici = leggi('dati/battaglia/nemici.json');
+const aiutanti = leggi('dati/battaglia/aiutanti.json');
+const musica = leggi('dati/musica.json');
 const dialoghi = {};
 for (const f of readdirSync('dati/dialoghi')) Object.assign(dialoghi, leggi(`dati/dialoghi/${f}`)?.dialoghi ?? {});
 if (errori.length) fine();
@@ -44,7 +49,14 @@ for (const [nome, t] of Object.entries(tile.tile)) {
   if (t.base && !tile.tile[t.base]) errori.push(`tile ${nome}: "base" punta a un tile inesistente (${t.base})`);
   for (const [, v] of Object.entries(t.sostituisci ?? {})) if (!caratteri.has(v)) errori.push(`tile ${nome}: sostituzione con colore inesistente "${v}"`);
 }
-for (const [nome, s] of Object.entries(sprite.sprite)) if (!s.png) matrice(`sprite ${nome}`, s.disegno, s.larghezza, s.altezza);
+for (const [nome, s] of Object.entries(sprite.sprite)) {
+  if (s.da) {
+    const b = sprite.sprite[s.da];
+    if (!b) errori.push(`sprite ${nome}: "da" punta a uno sprite inesistente (${s.da})`);
+    else if (b.larghezza !== s.larghezza || b.altezza !== s.altezza) errori.push(`sprite ${nome}: dimensioni diverse da ${s.da}`);
+    for (const v of Object.values(s.sostituisci ?? {})) if (!caratteri.has(v)) errori.push(`sprite ${nome}: sostituzione con colore inesistente "${v}"`);
+  } else if (!s.png) matrice(`sprite ${nome}`, s.disegno, s.larghezza, s.altezza);
+}
 
 for (const [car, righe] of Object.entries(font.glifi)) {
   const w = righe[0].length;
@@ -95,6 +107,22 @@ for (const file of readdirSync('dati/mappe')) {
     if (solido(f.x, f.y)) errori.push(`mappa ${file}: forziere "${f.id}" su un tile solido`);
   }
   for (const i of m.interazioni ?? []) if (!dialoghi[i.dialogo]) errori.push(`mappa ${file}: interazione con il dialogo inesistente "${i.dialogo}"`);
+  for (const d of m.decorazioni) for (const a of d.animazione ?? []) if (!sprite.sprite[a]) errori.push(`mappa ${file}: animazione con sprite inesistente "${a}"`);
+  for (const n of m.nemici ?? []) {
+    const dove = `mappa ${file}, nemico "${n.id}"`;
+    if (!sprite.sprite[n.sprite]) errori.push(`${dove}: sprite inesistente "${n.sprite}"`);
+    if (!n.gruppo?.length || n.gruppo.length > 3) errori.push(`${dove}: il gruppo deve avere da 1 a 3 nemici`);
+    for (const g of n.gruppo ?? []) if (!nemici.nemici[g]) errori.push(`${dove}: nemico "${g}" non definito in dati/battaglia/nemici.json`);
+    for (const k of ['dialogoPrima', 'dialogoDopo']) if (n[k] && !dialoghi[n[k]]) errori.push(`${dove}: ${k} inesistente "${n[k]}"`);
+    if (solido(n.x, n.y)) errori.push(`${dove}: su un tile solido (${n.x},${n.y})`);
+  }
+  for (const c of m.modifiche ?? []) if (!tile.tile[c.tile]) errori.push(`mappa ${file}: modifica con tile inesistente "${c.tile}"`);
+  for (const c of m.sostituzioni ?? []) {
+    if (!tile.tile[c.tile]) errori.push(`mappa ${file}: sostituzione con tile inesistente "${c.tile}"`);
+    if (!(c.car in m.legenda)) errori.push(`mappa ${file}: sostituzione del carattere "${c.car}" che non è nella legenda`);
+  }
+  for (const a of m.allArrivo ?? []) if (!dialoghi[a.dialogo]) errori.push(`mappa ${file}: dialogo all'arrivo inesistente "${a.dialogo}"`);
+  if (m.musica && !musica.brani[m.musica]) errori.push(`mappa ${file}: musica inesistente "${m.musica}"`);
   const ini = m.inizio;
   const carIni = m.righe[ini.y]?.[ini.x];
   if (!carIni || tile.tile[m.legenda[carIni]]?.solido) errori.push(`mappa ${file}: il punto di inizio (${ini.x},${ini.y}) è su un tile solido o fuori mappa`);
@@ -111,6 +139,38 @@ for (const [id, passi] of Object.entries(dialoghi)) {
     if (p.dai && !oggetti.oggetti[p.dai]) errori.push(`${dove}: oggetto "${p.dai}" inesistente`);
     if (p.unisci && !personaggi.protagonisti.some((x) => x.id === p.unisci)) errori.push(`${dove}: "${p.unisci}" non è un protagonista`);
   });
+}
+
+// Battaglia: abilità, nemici e aiutanti devono puntare a cose esistenti.
+const ELEMENTI = ['fuoco', 'acqua', 'vento', 'pietra'];
+const STATI = ['stordito', 'accecato', 'scottato', 'difesa_su', 'attacco_su', 'invisibile', 'provoca'];
+for (const [id, a] of Object.entries(abilita.abilita)) {
+  if (a.elemento && !ELEMENTI.includes(a.elemento)) errori.push(`abilità ${id}: elemento "${a.elemento}" non valido`);
+  for (const k of ['stato', 'stato2']) if (a[k] && !STATI.includes(a[k].id)) errori.push(`abilità ${id}: stato "${a[k].id}" non valido`);
+}
+for (const p of personaggi.protagonisti) {
+  const e = eroi.eroi[p.id];
+  if (!e) { errori.push(`eroe ${p.id}: manca in dati/battaglia/eroi.json`); continue; }
+  for (const a of e.abilita) if (!abilita.abilita[a.id]) errori.push(`eroe ${p.id}: abilità inesistente "${a.id}"`);
+}
+if (eroi.esperienzaTotale.length < eroi.livelloMassimo) errori.push('eroi.json: esperienzaTotale più corta di livelloMassimo');
+for (const [id, n] of Object.entries(nemici.nemici)) {
+  if (!sprite.sprite[n.sprite]) errori.push(`nemico ${id}: sprite inesistente "${n.sprite}"`);
+  for (const a of n.abilita ?? []) if (!abilita.abilita[a.id]) errori.push(`nemico ${id}: abilità inesistente "${a.id}"`);
+  for (const d of n.oggetti ?? []) if (!oggetti.oggetti[d.id]) errori.push(`nemico ${id}: oggetto inesistente "${d.id}"`);
+  for (const el of [...(n.debolezze ?? []), ...(n.resistenze ?? [])]) if (!ELEMENTI.includes(el)) errori.push(`nemico ${id}: elemento "${el}" non valido`);
+}
+for (const [id, a] of Object.entries(aiutanti.aiutanti)) {
+  if (!sprite.sprite[a.sprite]) errori.push(`aiutante ${id}: sprite inesistente "${a.sprite}"`);
+  if (a.stato && !STATI.includes(a.stato.id)) errori.push(`aiutante ${id}: stato "${a.stato.id}" non valido`);
+}
+// Musica: note scritte bene (es. A4:.5, C#5:1, -:2)
+for (const [id, b] of Object.entries(musica.brani)) {
+  for (const t of ['melodia', 'basso']) {
+    for (const x of (b[t] ?? '').split(/\s+/).filter(Boolean)) {
+      if (!/^(-|[A-G](#|b)?[0-8]):(\d*\.?\d+)$/.test(x)) errori.push(`musica ${id} (${t}): nota non valida "${x}"`);
+    }
+  }
 }
 
 fine();

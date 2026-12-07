@@ -99,6 +99,28 @@
   ],
   "speciali": [
     {
+      "id": "sole",
+      "nome": "Sole",
+      "ritratto": {
+        "sprite": "sole",
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "turbine",
+      "nome": "Turbine di Sabbia",
+      "ritratto": {
+        "sprite": "turbine",
+        "x": 8,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
       "id": "liotru",
       "nome": "U Liotru",
       "ritratto": {

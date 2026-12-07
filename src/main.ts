@@ -2,6 +2,7 @@
 import Phaser from 'phaser';
 import { LARGHEZZA } from './config';
 import { Avvio } from './scene/Avvio';
+import { ScenaBattaglia } from './scene/Battaglia';
 import { Comandi } from './scene/Comandi';
 import { Dialogo } from './scene/Dialogo';
 import { Galleria } from './scene/Galleria';
@@ -29,7 +30,7 @@ const gioco = new Phaser.Game({
   input: { activePointers: 3 },
   disableContextMenu: true,
   banner: false,
-  scene: [Avvio, Titolo, Mappa, Comandi, Dialogo, MenuPausa, Galleria],
+  scene: [Avvio, Titolo, Mappa, Comandi, Dialogo, MenuPausa, ScenaBattaglia, Galleria],
 });
 
 // Quando cambia la dimensione dello schermo (rotazione, barra del browser...) ricalcoliamo la scala.

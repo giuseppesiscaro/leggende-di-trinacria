@@ -1,0 +1,247 @@
+{
+ "_nota": "Sotterranei di Catania (capitolo 1). Al buio finché Aurora non accende le torce ('t' diventano 'torcia'). Sole aspetta nella stanzetta a sinistra.",
+ "id": "sotterranei",
+ "nome": "Sotterranei di Catania",
+ "legenda": {
+  "#": "muro_lavico",
+  "t": "torcia_spenta",
+  "U": "scala_su",
+  ".": "pavimento_terme",
+  "m": "mosaico",
+  "x": "macerie",
+  "C": "colonna",
+  "w": "acqua",
+  "s": "sabbia"
+ },
+ "righe": [
+  "####################",
+  "####t##tUUt##t######",
+  "##mm..............##",
+  "##m.mmmm....mmmm..##",
+  "##..m..m....m..m..##",
+  "##..mmmm....mmmm..##",
+  "##................##",
+  "##xx...C....C...xx##",
+  "########t..t########",
+  "#########..#########",
+  "#########..#########",
+  "#########.##########",
+  "########t..t########",
+  "#t.......C..C.....t#",
+  "#..................#",
+  "#.......x..........#",
+  "#wwww.wwwwwwwww.www#",
+  "#wwww.wwwwwwwww.www#",
+  "#..................#",
+  "#....x.............#",
+  "#.###########.....##",
+  "#.#ss..s#.........t#",
+  "#.#s....#..C...C...#",
+  "#.#...s.#..........#",
+  "#......s#..C...C...#",
+  "####ss..#..........#",
+  "#########..C...C...#",
+  "#t.................#",
+  "#..........C...C...#",
+  "#########......#####",
+  "#########t..t#wwww##",
+  "##########......mw##",
+  "##########..####ww##",
+  "######t...mm...t####",
+  "######.mmmmmmmm.####",
+  "######.m......m.####",
+  "######.m......m.####",
+  "######.mmmmmmmm.####",
+  "######x........x####",
+  "####################"
+ ],
+ "inizio": {
+  "x": 8,
+  "y": 2,
+  "direzione": "giu"
+ },
+ "decorazioni": [
+  {
+   "sprite": "sole",
+   "x": 3,
+   "y": 23,
+   "condizione": "!aiutante:sole",
+   "animazione": [
+    "sole",
+    "sole_2"
+   ],
+   "solida": true
+  }
+ ],
+ "uscite": [
+  {
+   "nome": "Piazza del Duomo",
+   "x1": 8,
+   "y1": 1,
+   "x2": 9,
+   "y2": 1,
+   "attivazione": "calpesta",
+   "verso": "catania",
+   "arrivo": {
+    "x": 14,
+    "y": 17,
+    "direzione": "giu"
+   }
+  }
+ ],
+ "interazioni": [
+  {
+   "x1": 3,
+   "y1": 23,
+   "x2": 3,
+   "y2": 23,
+   "dialogo": "sole"
+  },
+  {
+   "x1": 3,
+   "y1": 21,
+   "x2": 3,
+   "y2": 21,
+   "dialogo": "scava_1"
+  },
+  {
+   "x1": 4,
+   "y1": 25,
+   "x2": 5,
+   "y2": 25,
+   "dialogo": "scava_2"
+  },
+  {
+   "x1": 17,
+   "y1": 30,
+   "x2": 17,
+   "y2": 32,
+   "dialogo": "sorgente"
+  }
+ ],
+ "npc": [],
+ "forzieri": [
+  {
+   "id": "forziere_terme",
+   "x": 17,
+   "y": 2,
+   "oggetto": "arancino",
+   "quantita": 2
+  },
+  {
+   "id": "forziere_fiume",
+   "x": 18,
+   "y": 19,
+   "oggetto": "granita",
+   "quantita": 2
+  },
+  {
+   "id": "forziere_colonne",
+   "x": 18,
+   "y": 28,
+   "oggetto": "cannolo",
+   "quantita": 1
+  }
+ ],
+ "nemici": [
+  {
+   "id": "pupi",
+   "x": 9,
+   "y": 12,
+   "sprite": "pupo_stregato",
+   "gruppo": [
+    "pupo_stregato"
+   ],
+   "movimento": "fermo",
+   "dialogoPrima": "pupi_prima",
+   "dialogoDopo": "pupi_dopo"
+  },
+  {
+   "id": "lapilli",
+   "x": 5,
+   "y": 16,
+   "sprite": "lapillo",
+   "gruppo": [
+    "lapillo",
+    "lapillo",
+    "lapillo"
+   ],
+   "movimento": "fermo"
+  },
+  {
+   "id": "coppia_fiume",
+   "x": 15,
+   "y": 16,
+   "sprite": "vampata",
+   "gruppo": [
+    "vampata",
+    "lapillo"
+   ],
+   "movimento": "fermo"
+  },
+  {
+   "id": "guardie_sole",
+   "x": 2,
+   "y": 24,
+   "sprite": "scarrafuni",
+   "gruppo": [
+    "scarrafuni",
+    "scarrafuni"
+   ],
+   "movimento": "fermo",
+   "dialogoPrima": "scarrafuni_prima"
+  },
+  {
+   "id": "vampate",
+   "x": 13,
+   "y": 24,
+   "sprite": "vampata",
+   "gruppo": [
+    "vampata",
+    "vampata"
+   ],
+   "movimento": "insegue"
+  },
+  {
+   "id": "misti",
+   "x": 11,
+   "y": 29,
+   "sprite": "scarrafuni",
+   "gruppo": [
+    "scarrafuni",
+    "vampata",
+    "lapillo"
+   ],
+   "movimento": "fermo"
+  },
+  {
+   "id": "turbine",
+   "x": 10,
+   "y": 35,
+   "sprite": "turbine",
+   "gruppo": [
+    "turbine"
+   ],
+   "movimento": "fermo",
+   "boss": true,
+   "dialogoPrima": "turbine_prima",
+   "dialogoDopo": "turbine_dopo"
+  }
+ ],
+ "sostituzioni": [
+  {
+   "condizione": "torce_accese",
+   "car": "t",
+   "tile": "torcia"
+  }
+ ],
+ "buio": "!torce_accese",
+ "allArrivo": [
+  {
+   "condizione": "!torce_accese",
+   "dialogo": "sotterranei_buio"
+  }
+ ],
+ "sfondoBattaglia": "sotterranei",
+ "musica": "sotterranei"
+}

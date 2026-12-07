@@ -23,7 +23,10 @@ export interface DefinizioneTile {
 export interface DefinizioneSprite {
   larghezza: number;
   altezza: number;
-  disegno: string[];
+  disegno?: string[];
+  /** Copia un altro sprite cambiando i colori indicati in "sostituisci". */
+  da?: string;
+  sostituisci?: Record<string, string>;
   png?: string;
 }
 
@@ -86,6 +89,8 @@ export interface Uscita extends Rettangolo {
   nome: string;
   attivazione: 'bordo' | 'calpesta';
   verso: string | null;
+  /** L'uscita funziona solo se la condizione è vera (es. "sotterranei_aperti"). */
+  condizione?: string;
   arrivo?: { x: number; y: number; direzione: Direzione };
   messaggio?: string;
 }
@@ -106,11 +111,40 @@ export interface DefinizioneMappa {
   legenda: Record<string, string>;
   righe: string[];
   inizio: { x: number; y: number; direzione: Direzione };
-  decorazioni: { sprite: string; x: number; y: number }[];
+  decorazioni: { sprite: string; x: number; y: number; condizione?: string; animazione?: string[]; /** Non ci si può camminare sopra (es. Sole). */ solida?: boolean }[];
   uscite?: Uscita[];
   interazioni?: (Rettangolo & { dialogo: string })[];
   npc?: DefinizioneNpc[];
   forzieri?: { id: string; x: number; y: number; oggetto: string; quantita: number }[];
+  nemici?: DefinizioneNemicoMappa[];
+  /** Tile che cambiano quando una condizione diventa vera (es. una scala che si apre). */
+  modifiche?: { condizione: string; x: number; y: number; tile: string }[];
+  /** Tutti i tile di un carattere cambiano quando la condizione è vera (es. torce accese). */
+  sostituzioni?: { condizione: string; car: string; tile: string }[];
+  /** Condizione per cui la mappa è al buio. */
+  buio?: string;
+  /** Dialoghi che partono da soli entrando nella mappa (se la condizione è vera). */
+  allArrivo?: { condizione: string; dialogo: string }[];
+  /** Sfondo delle battaglie in questa mappa. */
+  sfondoBattaglia?: 'sotterranei' | 'piazza';
+  /** Musica di sottofondo (vedi dati/musica.json). */
+  musica?: string;
+}
+
+export interface DefinizioneNemicoMappa {
+  id: string;
+  x: number;
+  y: number;
+  /** Sprite mostrato sulla mappa (di solito il primo nemico del gruppo). */
+  sprite: string;
+  /** Nemici che si affrontano in battaglia. */
+  gruppo: string[];
+  /** fermo | vaga | insegue (si avvicina quando l'eroe è vicino) */
+  movimento?: 'fermo' | 'vaga' | 'insegue';
+  boss?: boolean;
+  dialogoPrima?: string;
+  dialogoDopo?: string;
+  condizione?: string;
 }
 
 export interface DefinizioneOggetto {
@@ -134,6 +168,8 @@ export interface PassoDialogo {
   dai?: string;
   quantita?: number;
   evento?: string;
+  /** Cura completamente il gruppo (PV e PE). */
+  cura?: boolean;
 }
 
 export interface DatiFont {

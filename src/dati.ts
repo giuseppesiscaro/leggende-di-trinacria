@@ -12,6 +12,12 @@ import capitolo1Json from '../dati/dialoghi/capitolo1.json';
 import cataniaJson from '../dati/mappe/catania.json';
 import viaEtneaJson from '../dati/mappe/via_etnea.json';
 import bottegaJson from '../dati/mappe/bottega_pupi.json';
+import sotterraneiJson from '../dati/mappe/sotterranei.json';
+import eroiJson from '../dati/battaglia/eroi.json';
+import abilitaJson from '../dati/battaglia/abilita.json';
+import nemiciJson from '../dati/battaglia/nemici.json';
+import aiutantiJson from '../dati/battaglia/aiutanti.json';
+import type { DatiBattaglia, DefAbilita, DefAiutante, DefNemico, Statistiche } from './battaglia/motore';
 import type {
   ColorePalette,
   DatiFont,
@@ -40,8 +46,25 @@ export const DIALOGHI: Record<string, PassoDialogo[]> = {
 export const MAPPE: Record<string, DefinizioneMappa> = {
   catania: cataniaJson as unknown as DefinizioneMappa,
   via_etnea: viaEtneaJson as unknown as DefinizioneMappa,
+  sotterranei: sotterraneiJson as unknown as DefinizioneMappa,
   bottega_pupi: bottegaJson as unknown as DefinizioneMappa,
 };
+
+// ---------- Battaglia ----------
+export interface DefEroeBattaglia {
+  attacco: { nome: string };
+  base: Statistiche;
+  crescita: Statistiche;
+  abilita: { id: string; livello: number }[];
+}
+export const EROI_BATTAGLIA = eroiJson.eroi as Record<string, DefEroeBattaglia>;
+export const ESPERIENZA_TOTALE: number[] = eroiJson.esperienzaTotale;
+export const LIVELLO_MASSIMO: number = eroiJson.livelloMassimo;
+export const ABILITA = abilitaJson.abilita as unknown as Record<string, DefAbilita>;
+export const NEMICI = nemiciJson.nemici as unknown as Record<string, DefNemico>;
+export const AIUTANTI_BATTAGLIA = aiutantiJson.aiutanti as unknown as Record<string, DefAiutante>;
+export const CARICA_AIUTO: number = aiutantiJson.caricaNecessaria;
+export const DATI_BATTAGLIA: DatiBattaglia = { abilita: ABILITA, nemici: NEMICI, aiutanti: AIUTANTI_BATTAGLIA, oggetti: OGGETTI };
 
 /** Tutti i personaggi disegnabili (protagonisti, aiutanti, NPC). */
 export const TUTTI_I_PERSONAGGI = [...PROTAGONISTI, ...AIUTANTI, ...NPC];

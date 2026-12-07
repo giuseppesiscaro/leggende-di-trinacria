@@ -9,13 +9,29 @@ import { Eroe } from '../oggetti/Eroe';
 import { direzioneVerso, Figura, SPOSTAMENTO } from '../oggetti/Figura';
 import { trovaPercorso, type Punto } from '../sistemi/percorso';
 import { stato } from '../sistemi/stato';
-import type { DefinizioneMappa, DefinizioneNpc, Direzione, Uscita } from '../tipi';
+import { audio } from '../sistemi/audio';
+import type { DefinizioneMappa, DefinizioneNemicoMappa, DefinizioneNpc, Direzione, Uscita } from '../tipi';
+import type { DatiAvvioBattaglia } from './Battaglia';
 import type { Comandi } from './Comandi';
 import { toccoConsumato, type Dialogo } from './Dialogo';
 
 interface Npc {
   def: DefinizioneNpc;
   figura: Figura;
+}
+
+/** Nemico visibile sulla mappa: toccandolo (o se ti raggiunge) inizia la battaglia. */
+interface NemicoMappa {
+  def: DefinizioneNemicoMappa;
+  img: Phaser.GameObjects.Image;
+  tx: number;
+  ty: number;
+  inMovimento: boolean;
+}
+
+interface Decorazione {
+  def: DefinizioneMappa['decorazioni'][number];
+  img: Phaser.GameObjects.Image;
 }
 
 interface Forziere {
@@ -46,16 +62,30 @@ export class Mappa extends Phaser.Scene {
   private occupato = false;
   private intro = false;
   private ultimoAvvisoUscita = -Infinity;
+  private strato!: Phaser.Tilemaps.TilemapLayer;
+  private decorazioni: Decorazione[] = [];
+  private nemici: NemicoMappa[] = [];
+  private nemicoInBattaglia: NemicoMappa | null = null;
+  /** Dopo una fuga i nemici lasciano in pace il gruppo per qualche secondo. */
+  private tregua = 0;
+  private velo?: Phaser.GameObjects.Rectangle;
 
   constructor() {
     super('Mappa');
   }
 
-  init(dati: { intro?: boolean }): void {
+  private prova?: { nemici: string[]; boss: boolean };
+
+  init(dati: { intro?: boolean; prova?: { nemici: string[]; boss: boolean } }): void {
     this.intro = !!dati.intro;
+    this.prova = dati.prova;
     this.mappa = MAPPE[stato.d.mappa] ?? MAPPE.catania;
     this.npc = [];
     this.forzieri = [];
+    this.decorazioni = [];
+    this.nemici = [];
+    this.nemicoInBattaglia = null;
+    this.tregua = 0;
     this.percorso = [];
     this.interazioneInAttesa = null;
     this.occupato = false;
@@ -69,24 +99,22 @@ export class Mappa extends Phaser.Scene {
     this.dialogo = this.scene.get('Dialogo') as Dialogo;
 
     // ---- Tilemap: ogni carattere della mappa diventa l'indice del tile corrispondente
-    const indici = m.righe.map((riga, y) =>
-      [...riga].map((car, x) => {
-        const nome = m.legenda[car];
-        const i = nome !== undefined ? indiceTile.get(nome) : undefined;
-        if (i === undefined) throw new Error(`Mappa ${m.id}: carattere "${car}" sconosciuto in (${x},${y})`);
-        return i;
-      }),
-    );
+    const indici = m.righe.map((riga, y) => [...riga].map((_, x) => this.indiceIn(x, y)));
     this.solidi = indici.map((riga) => riga.map((i) => tileSolidi.has(i)));
     this.bancone = m.righe.map((riga) => [...riga].map((car) => !!DEF_TILE[m.legenda[car]]?.bancone));
     const tilemap = this.make.tilemap({ data: indici, tileWidth: TILE, tileHeight: TILE });
     const tileset = tilemap.addTilesetImage('tileset', 'tileset', TILE, TILE, 0, 0)!;
-    tilemap.createLayer(0, tileset, 0, 0)!.setDepth(-1000);
+    this.strato = tilemap.createLayer(0, tileset, 0, 0)!.setDepth(-1000);
 
     // ---- Decorazioni (es. U Liotru, i pupi): ordinate in profondità con la loro base
     for (const d of m.decorazioni) {
       const img = this.add.image(d.x * TILE, (d.y + 1) * TILE, d.sprite).setOrigin(0, 1);
       img.setDepth(img.y - 4);
+      if (d.animazione) {
+        let k = 0;
+        this.time.addEvent({ delay: 220, loop: true, callback: () => img.setTexture(d.animazione![++k % d.animazione!.length]) });
+      }
+      this.decorazioni.push({ def: d, img });
     }
 
     // ---- Forzieri
@@ -105,6 +133,10 @@ export class Mappa extends Phaser.Scene {
       this.npc.push({ def, figura });
     }
     this.time.addEvent({ delay: 1500, loop: true, callback: () => this.muoviNpc() });
+
+    // ---- Nemici visibili (quelli già sconfitti non tornano)
+    for (const def of m.nemici ?? []) this.creaNemico(def);
+    this.time.addEvent({ delay: 450, loop: true, callback: () => this.muoviNemici() });
 
     // ---- Gruppo: il primo è il capofila, gli altri lo seguono
     const d = stato.d;
@@ -150,11 +182,195 @@ export class Mappa extends Phaser.Scene {
     });
     this.comandi.setAttivo(true);
 
+    // ---- Buio (es. sotterranei prima di accendere le torce)
+    this.velo = this.add.rectangle(0, 0, this.scale.width, this.scale.height, 0x1b1622, 0.82).setOrigin(0).setScrollFactor(0).setDepth(5000);
+    this.aggiornaCondizioni();
+
+    audio.musica(m.musica ?? null);
     stato.salvaAuto();
-    if (this.intro) {
+    const arrivo = m.allArrivo?.find((a) => stato.condizione(a.condizione));
+    if (this.prova) {
+      // Battaglia di prova (?battaglia=...)
+      const p = this.prova;
+      this.prova = undefined;
+      const img = this.add.image(-50, -50, p.nemici[0]).setVisible(false);
+      this.time.delayedCall(300, () =>
+        void this.avviaBattaglia({ def: { id: 'prova', x: -9, y: -9, sprite: p.nemici[0], gruppo: p.nemici, boss: p.boss }, img, tx: -9, ty: -9, inMovimento: false }),
+      );
+    } else if (this.intro) {
       this.time.delayedCall(400, () => this.avviaDialogo('intro'));
+    } else if (arrivo) {
+      this.time.delayedCall(450, () => this.avviaDialogo(arrivo.dialogo));
     } else {
       this.mostraAvviso(m.nome, 2200);
+    }
+  }
+
+  /** Indice del tile in (x, y), tenendo conto delle modifiche attive (scale che si aprono, torce accese...). */
+  private indiceIn(x: number, y: number): number {
+    const m = this.mappa;
+    const car = m.righe[y][x];
+    let nome = m.legenda[car];
+    for (const s of m.sostituzioni ?? []) if (s.car === car && stato.condizione(s.condizione)) nome = s.tile;
+    for (const mod of m.modifiche ?? []) if (mod.x === x && mod.y === y && stato.condizione(mod.condizione)) nome = mod.tile;
+    const i = nome !== undefined ? indiceTile.get(nome) : undefined;
+    if (i === undefined) throw new Error(`Mappa ${m.id}: carattere "${car}" sconosciuto in (${x},${y})`);
+    return i;
+  }
+
+  /** Dopo un dialogo qualcosa può essere cambiato: aggiorna tile, decorazioni, persone, nemici e buio. */
+  private aggiornaCondizioni(): void {
+    const m = this.mappa;
+    const celle = new Set<string>();
+    for (const s of m.sostituzioni ?? []) m.righe.forEach((r, y) => [...r].forEach((c, x) => c === s.car && celle.add(`${x},${y}`)));
+    for (const mod of m.modifiche ?? []) celle.add(`${mod.x},${mod.y}`);
+    for (const c of celle) {
+      const [x, y] = c.split(',').map(Number);
+      const i = this.indiceIn(x, y);
+      if (this.strato.getTileAt(x, y)?.index !== i) this.strato.putTileAt(i, x, y);
+      this.solidi[y][x] = tileSolidi.has(i);
+    }
+    for (const d of this.decorazioni) d.img.setVisible(!d.def.condizione || stato.condizione(d.def.condizione));
+    // Persone che compaiono o spariscono
+    for (const def of m.npc ?? []) {
+      const deve = !def.condizione || stato.condizione(def.condizione);
+      const i = this.npc.findIndex((n) => n.def === def);
+      if (deve && i < 0 && !stato.d.gruppo.includes(def.id)) {
+        const figura = new Figura(this, def.id, def.x, def.y);
+        figura.gira(def.direzione);
+        this.npc.push({ def, figura });
+      } else if (!deve && i >= 0) {
+        this.npc[i].figura.distruggi();
+        this.npc.splice(i, 1);
+      }
+    }
+    for (const def of m.nemici ?? []) if (!this.nemici.some((n) => n.def === def)) this.creaNemico(def);
+    this.velo?.setVisible(!!m.buio && stato.condizione(m.buio));
+  }
+
+  // =====================================================================
+  // Nemici sulla mappa
+  // =====================================================================
+
+  private flagNemico(def: DefinizioneNemicoMappa): string {
+    return `nemico:${this.mappa.id}:${def.id}`;
+  }
+
+  private creaNemico(def: DefinizioneNemicoMappa): void {
+    if (stato.condizione(this.flagNemico(def))) return;
+    if (def.condizione && !stato.condizione(def.condizione)) return;
+    const img = this.add.image(def.x * TILE + TILE / 2, (def.y + 1) * TILE, def.sprite).setOrigin(0.5, 1);
+    img.setDepth(img.y - 2);
+    // Sulla mappa i nemici "respirano" saltellando un po'
+    this.tweens.add({ targets: img, scaleY: 0.9, yoyo: true, repeat: -1, duration: 300 + Math.random() * 200 });
+    this.nemici.push({ def, img, tx: def.x, ty: def.y, inMovimento: false });
+  }
+
+  private nemicoIn(x: number, y: number): NemicoMappa | undefined {
+    return this.nemici.find((n) => n.tx === x && n.ty === y);
+  }
+
+  /** I nemici che inseguono si avvicinano quando il gruppo è a 4 passi o meno. */
+  private muoviNemici(): void {
+    if (this.occupato || this.time.now < this.tregua) return;
+    for (const n of this.nemici) {
+      if (n.inMovimento) continue;
+      const dx = this.eroe.tx - n.tx;
+      const dy = this.eroe.ty - n.ty;
+      const dist = Math.abs(dx) + Math.abs(dy);
+      if (dist === 1 && !this.eroe.inMovimento && n.def.movimento === 'insegue') {
+        this.avviaBattaglia(n);
+        return;
+      }
+      let passo: [number, number] | null = null;
+      if (n.def.movimento === 'insegue' && dist <= 4) {
+        const prima: [number, number] = Math.abs(dx) >= Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)];
+        const seconda: [number, number] = Math.abs(dx) >= Math.abs(dy) ? [0, Math.sign(dy)] : [Math.sign(dx), 0];
+        for (const p of [prima, seconda]) {
+          if ((p[0] || p[1]) && this.nemicoPuoAndare(n, n.tx + p[0], n.ty + p[1])) {
+            passo = p;
+            break;
+          }
+        }
+      } else if (n.def.movimento !== 'fermo' && Math.random() < 0.3) {
+        const p = Phaser.Utils.Array.GetRandom(Object.values(SPOSTAMENTO)) as [number, number];
+        if (Math.abs(n.tx + p[0] - n.def.x) <= 2 && Math.abs(n.ty + p[1] - n.def.y) <= 2 && this.nemicoPuoAndare(n, n.tx + p[0], n.ty + p[1])) passo = p;
+      }
+      if (passo) this.muoviNemico(n, n.tx + passo[0], n.ty + passo[1]);
+    }
+  }
+
+  private nemicoPuoAndare(n: NemicoMappa, x: number, y: number): boolean {
+    if (!this.libero(x, y) || this.eroe.occupa(x, y)) return false;
+    if (this.uscitaIn(x, y, 'calpesta')) return false;
+    return Math.abs(x - n.def.x) <= 6 && Math.abs(y - n.def.y) <= 6;
+  }
+
+  private muoviNemico(n: NemicoMappa, x: number, y: number): void {
+    n.tx = x;
+    n.ty = y;
+    n.inMovimento = true;
+    if (x !== n.img.x / TILE) n.img.setFlipX(x * TILE + TILE / 2 < n.img.x);
+    this.tweens.add({
+      targets: n.img,
+      x: x * TILE + TILE / 2,
+      y: (y + 1) * TILE,
+      duration: 260,
+      onUpdate: () => n.img.setDepth(n.img.y - 2),
+      onComplete: () => (n.inMovimento = false),
+    });
+  }
+
+  /** Inizia la battaglia contro un nemico della mappa (con il dialogo prima, se è un boss). */
+  private async avviaBattaglia(n: NemicoMappa): Promise<void> {
+    if (this.occupato || this.nemicoInBattaglia) return;
+    if (n.def.dialogoPrima) {
+      await this.avviaDialogo(n.def.dialogoPrima);
+      if (this.occupato) return;
+    }
+    this.occupato = true;
+    this.percorso = [];
+    this.interazioneInAttesa = null;
+    this.segnaposto.setVisible(false);
+    this.avviso?.destroy();
+    this.comandi.setAttivo(false);
+    this.nemicoInBattaglia = n;
+    stato.salvaAuto();
+    const dati: DatiAvvioBattaglia = {
+      nemici: n.def.gruppo,
+      boss: !!n.def.boss,
+      sfondo: this.mappa.sfondoBattaglia ?? 'piazza',
+      istantanea: JSON.stringify(stato.d),
+    };
+    // Transizione: il nemico lampeggia, poi si entra in battaglia
+    this.tweens.add({ targets: n.img, alpha: 0.2, yoyo: true, repeat: 2, duration: 70 });
+    this.cameras.main.flash(300, 255, 255, 255);
+    this.time.delayedCall(350, () => {
+      this.scene.pause();
+      this.scene.launch('Battaglia', dati);
+      this.scene.bringToTop('Battaglia');
+    });
+  }
+
+  /** Chiamata dalla scena Battaglia quando finisce (vittoria o fuga). */
+  fineBattaglia(esito: 'vittoria' | 'fuga'): void {
+    this.scene.resume();
+    this.cameras.main.fadeIn(250, 27, 22, 34);
+    audio.musica(this.mappa.musica ?? null);
+    const n = this.nemicoInBattaglia;
+    this.nemicoInBattaglia = null;
+    this.occupato = false;
+    this.comandi.setAttivo(true);
+    if (esito === 'vittoria' && n) {
+      stato.imposta(this.flagNemico(n.def));
+      this.tweens.killTweensOf(n.img);
+      n.img.destroy();
+      this.nemici = this.nemici.filter((x) => x !== n);
+      stato.salvaAuto();
+      if (n.def.dialogoDopo) this.time.delayedCall(300, () => void this.avviaDialogo(n.def.dialogoDopo!));
+    } else {
+      this.tregua = this.time.now + 3000;
+      stato.salvaAuto();
     }
   }
 
@@ -165,6 +381,13 @@ export class Mappa extends Phaser.Scene {
     if (dir && !this.eroe.passo(dir)) {
       this.percorso = [];
       this.segnaposto.setVisible(false);
+      // Si va addosso a un nemico: battaglia!
+      const [dx, dy] = SPOSTAMENTO[dir];
+      const n = this.nemicoIn(this.eroe.tx + dx, this.eroe.ty + dy);
+      if (n && this.time.now >= this.tregua) {
+        void this.avviaBattaglia(n);
+        return;
+      }
       this.provaUscitaDalBordo(dir);
     }
   }
@@ -212,15 +435,25 @@ export class Mappa extends Phaser.Scene {
     return this.forzieri.find((f) => f.x === x && f.y === y);
   }
 
-  /** Un tile è libero se non è solido e non c'è un NPC o un forziere. */
+  /** Un tile è libero se non è solido e non c'è un NPC, un nemico o un forziere. */
   private libero(x: number, y: number): boolean {
     if (!this.dentro(x, y) || this.solidi[y][x]) return false;
-    return !this.npcIn(x, y) && !this.forziereIn(x, y);
+    return !this.npcIn(x, y) && !this.forziereIn(x, y) && !this.nemicoIn(x, y) && !this.decorazioneSolidaIn(x, y);
+  }
+
+  private decorazioneSolidaIn(x: number, y: number): boolean {
+    return this.decorazioni.some((d) => d.def.solida && d.img.visible && d.def.x === x && d.def.y === y);
   }
 
   private uscitaIn(x: number, y: number, attivazione: Uscita['attivazione']): Uscita | undefined {
     return this.mappa.uscite?.find(
-      (u) => u.attivazione === attivazione && x >= u.x1 && x <= u.x2 && y >= u.y1 && y <= u.y2,
+      (u) =>
+        u.attivazione === attivazione &&
+        x >= u.x1 &&
+        x <= u.x2 &&
+        y >= u.y1 &&
+        y <= u.y2 &&
+        (!u.condizione || stato.condizione(u.condizione)),
     );
   }
 
@@ -293,7 +526,10 @@ export class Mappa extends Phaser.Scene {
   private azione(): void {
     if (this.occupato || this.eroe.inMovimento) return;
     const [dx, dy] = SPOSTAMENTO[this.eroe.direzione];
-    this.interagisci(this.eroe.tx + dx, this.eroe.ty + dy);
+    if (this.interagisci(this.eroe.tx + dx, this.eroe.ty + dy)) return;
+    // Niente davanti: si guarda il tile sotto i piedi (es. la sabbia dove Sole può scavare)
+    const sotto = this.mappa.interazioni?.find((i) => this.eroe.tx >= i.x1 && this.eroe.tx <= i.x2 && this.eroe.ty >= i.y1 && this.eroe.ty <= i.y2);
+    if (sotto && !this.occupato) void this.avviaDialogo(sotto.dialogo);
   }
 
   /** Interagisce con quello che c'è nel tile (x, y): NPC, forziere, oggetto della mappa. */
@@ -308,6 +544,11 @@ export class Mappa extends Phaser.Scene {
     const f = this.forziereIn(x, y);
     if (f) {
       this.apriForziere(f);
+      return true;
+    }
+    const nem = this.nemicoIn(x, y);
+    if (nem) {
+      void this.avviaBattaglia(nem);
       return true;
     }
     // Bancone: si parla con chi sta dall'altra parte
@@ -336,6 +577,7 @@ export class Mappa extends Phaser.Scene {
     stato.imposta(flag);
     stato.dai(f.oggetto, f.quantita);
     f.img.setTexture('forziere_aperto');
+    audio.effetto('forziere');
     stato.salvaAuto();
     const nome = OGGETTI[f.oggetto]?.nome ?? f.oggetto;
     this.mostraAvviso(`Hai trovato: ${nome} x${f.quantita}!`, 2200);
@@ -353,6 +595,7 @@ export class Mappa extends Phaser.Scene {
       evento: (nome) => this.evento(nome),
       unisci: (idPg) => this.unisci(idPg),
     });
+    this.aggiornaCondizioni();
     this.comandi.setAttivo(true);
     this.occupato = false;
     stato.salvaAuto();
@@ -362,6 +605,23 @@ export class Mappa extends Phaser.Scene {
     if (nome === 'terremoto') {
       this.cameras.main.shake(700, 0.012);
       return new Promise((r) => this.time.delayedCall(800, r));
+    }
+    if (nome === 'cura') {
+      audio.effetto('cura');
+      this.cameras.main.flash(400, 120, 220, 140);
+      return new Promise((r) => this.time.delayedCall(450, r));
+    }
+    if (nome === 'fuoco') {
+      // Aurora accende le torce
+      audio.effetto('fuoco');
+      this.cameras.main.flash(500, 240, 138, 44);
+      stato.imposta('torce_accese');
+      this.aggiornaCondizioni();
+      return new Promise((r) => this.time.delayedCall(600, r));
+    }
+    if (nome === 'abbaio') {
+      audio.effetto('abbaio');
+      return new Promise((r) => this.time.delayedCall(300, r));
     }
     return Promise.resolve();
   }
@@ -399,6 +659,7 @@ export class Mappa extends Phaser.Scene {
     const interagibile =
       !!this.npcIn(tx, ty) ||
       !!this.forziereIn(tx, ty) ||
+      !!this.nemicoIn(tx, ty) ||
       !!this.mappa.interazioni?.some((i) => tx >= i.x1 && tx <= i.x2 && ty >= i.y1 && ty <= i.y2);
     if (interagibile) {
       if (Math.abs(tx - da.x) + Math.abs(ty - da.y) === 1 && !this.eroe.inMovimento) {

@@ -2,6 +2,37 @@
 
 Tutte le modifiche rilevanti al gioco, dalla più recente.
 
+## [0.3.0] - 2026-12-07 - Fase 3: battaglie
+
+### Aggiunto
+- Battaglie a turni: ordine dei turni in alto (secondo la velocità), PV e PE, Attacca / Abilità / Oggetti / Difendi / Aiuto / Fuga,
+  scelta del bersaglio dalla lista o toccando il nemico, numeri dei danni e animazioni.
+- Elementi (Fuoco, Acqua, Vento, Pietra) con debolezze e resistenze; stati (stordito, accecato, scottato, difesa su, attacco su, invisibile);
+  colpi critici e colpi mancati.
+- Abilità iniziali per tutti e quattro gli eroi, altre che si imparano salendo di livello. Isabella cura il gruppo, rianima e fa anche danni.
+- Livelli ed esperienza (fino al 30), con le statistiche che crescono.
+- Aiutanti: Sole, golden retriever trovato nei sotterranei (*Colpo di coda*, stordimento sicuro). Barra Aiuto che si riempie a ogni turno.
+  Ciro è già nei dati, ma si incontra nel capitolo 2. Gli aiutanti salgono di livello con l'uso.
+- 4 nemici (Lapillo, Vampata, Scarrafuni, Pupo stregato) e il primo Guardiano, il Turbine di Sabbia. I nemici sconfitti svaniscono o tornano buoni.
+- Guardiani: resistenza crescente agli stordimenti, effetti degli aiutanti dimezzati, niente fuga.
+- Sotterranei di Catania: buio finché Aurora non accende le torce, nemici visibili sulla mappa (fermi, vaganti o che inseguono),
+  sabbia dove Sole scava, sorgente che cura, forzieri, la sala del Guardiano.
+- Il capitolo 1 è completo, dalla piazza alla fine dopo il Guardiano (con la scelta, il momento comico e il momento di Aurora).
+- Gag: Antonio tifa Roma, a Catania. Isabella chiama tutti "Amo".
+- Audio chiptune generato dal browser: musica dei sotterranei, delle battaglie, del Guardiano e della vittoria; effetti sonori.
+  Opzione Audio sì/no nel menu.
+- Sconfitta: *Riprova la battaglia* (riparte da prima dello scontro) o *Torna al titolo*. Salvataggio automatico prima di ogni battaglia.
+- Indirizzo di prova `?battaglia=...` per provare subito una battaglia.
+- `npm run simula`: simula le battaglie del capitolo per controllare il bilanciamento; test `strumenti/prova-battaglia.mjs`;
+  `strumenti/prova-capitolo1.mjs` ora gioca anche i sotterranei e le battaglie.
+- La verifica dei dati controlla anche battaglie, nemici sulle mappe, musica e animazioni.
+
+### Modificato
+- U Liotru ora apre la scala per i sotterranei (prima il gioco si fermava lì con "Fine della Fase 2").
+  Chi ha un salvataggio della Fase 2 deve solo riparlare con U Liotru.
+- Gli sprite possono essere copie di altri sprite con i colori cambiati (`da` + `sostituisci`).
+- Le decorazioni della mappa possono essere animate, solide o comparire solo a certe condizioni.
+
 ## [0.2.0] - 2026-12-07 - Fase 2: gruppo e dialoghi
 
 ### Aggiunto

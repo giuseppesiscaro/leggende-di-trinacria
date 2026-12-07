@@ -7,6 +7,7 @@ import { chiavePngSprite, creaSprite } from '../grafica/sprite';
 import { chiavePngTile, creaTileset } from '../grafica/tile';
 import { avviaGioco } from '../sistemi/flusso';
 import { stato } from '../sistemi/stato';
+import { nuovoStatoEroe } from '../battaglia/progressione';
 
 export class Avvio extends Phaser.Scene {
   constructor() {
@@ -36,6 +37,17 @@ export class Avvio extends Phaser.Scene {
       // Scorciatoia per le prove: partita nuova, senza titolo né introduzione.
       stato.nuovaPartita('normale');
       avviaGioco(this, false);
+    } else if (parametri.has('battaglia')) {
+      // Prova di una battaglia: ?battaglia=lapillo,vampata (aggiungi &boss per un boss, &livello=5)
+      stato.nuovaPartita('normale');
+      stato.d.gruppo = ['aurora', 'carla', 'antonio', 'isabella'];
+      stato.imposta('aiutante:sole');
+      const liv = Number(parametri.get('livello')) || 1;
+      for (const id of stato.d.gruppo) stato.d.eroi[id] = nuovoStatoEroe(id, liv);
+      stato.d.inventario = { arancino: 3, cannolo: 1, granita: 2 };
+      stato.d.aiuto.carica = Number(parametri.get('aiuto')) || 0;
+      const nemici = (parametri.get('battaglia') || 'lapillo,vampata').split(',');
+      avviaGioco(this, false, { nemici, boss: parametri.has('boss') });
     } else this.scene.start('Titolo');
   }
 }

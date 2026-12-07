@@ -1,5 +1,5 @@
 {
-  "_nota": "Oggetti. tipo: cura (ridà PV), energia (ridà PE), chiave (oggetto di trama). Gli effetti in battaglia arrivano nella Fase 3.",
+  "_nota": "Oggetti. tipo: cura (ridà PV), energia (ridà PE), chiave (oggetto di trama).",
   "oggetti": {
     "arancino": {
       "nome": "Arancino",
@@ -24,6 +24,11 @@
       "tipo": "energia",
       "valore": 50,
       "descrizione": "La brioche col 'tuppo' (il ciuffo in cima, come lo chignon). Ridà 50 PE."
+    },
+    "scaglia_lavica": {
+      "nome": "Scaglia lavica",
+      "tipo": "chiave",
+      "descrizione": "Una scaglia di pietra lavica ancora calda, lasciata dal Turbine di Sabbia. U Liotru saprà cosa significa."
     }
   }
 }

@@ -1,5 +1,5 @@
 {
- "_nota": "Sprite fissi (decorazioni, oggetti). 'disegno' = righe di caratteri della palette. 'png' (facoltativo) sostituisce il disegno con un'immagine in public/.",
+ "_nota": "Sprite fissi (decorazioni, nemici, cani). 'disegno' = righe di caratteri della palette. 'da' + 'sostituisci' = copia un altro sprite cambiando i colori. 'png' (facoltativo) sostituisce il disegno con un'immagine in public/.",
  "sprite": {
   "liotru": {
    "larghezza": 32,
@@ -196,6 +196,184 @@
     "....kkkk.kkkk...",
     "................"
    ]
+  },
+  "sole": {
+   "larghezza": 16,
+   "altezza": 16,
+   "disegno": [
+    "................",
+    "................",
+    "................",
+    "................",
+    "..k.......kkkk..",
+    ".kyk.....kYyyyk.",
+    "kYk.....kyYykyyk",
+    "kyk..kkkkYYyyynk",
+    ".kykkyyyyyYyyyyk",
+    ".kyyyyyyyyyykfk.",
+    "..kyyyyyyyyykk..",
+    "..kyyyyyyyyyk...",
+    "...kYYYYYYYk....",
+    "...kykYkkykYk...",
+    "...kykYkkykYk...",
+    "....k.k..k.k...."
+   ]
+  },
+  "sole_2": {
+   "larghezza": 16,
+   "altezza": 16,
+   "disegno": [
+    "................",
+    "................",
+    "................",
+    "................",
+    "..........kkkk..",
+    ".........kYyyyk.",
+    "........kyYykyyk",
+    ".....kkkkYYyyynk",
+    "..kkkyyyyyYyyyyk",
+    ".kyyyyyyyyyykfk.",
+    "kykyyyyyyyyykk..",
+    "kykyyyyyyyyyk...",
+    "kykkYYYYYYYk....",
+    ".k.kykYkkykYk...",
+    "...kykYkkykYk...",
+    "....k.k..k.k...."
+   ]
+  },
+  "lapillo": {
+   "larghezza": 16,
+   "altezza": 16,
+   "disegno": [
+    "................",
+    "........k.......",
+    ".......kok......",
+    "......koek......",
+    ".....kroork.....",
+    "....kkkKKkkk....",
+    "...kKggggggKk...",
+    "..kKkgkggkgkKk..",
+    "..kKgeggggegKk..",
+    ".kKrgoggggogrKk.",
+    ".kKKgggggggoKKk.",
+    "..kKogRRRRoKKk..",
+    "..kKKooKKKKKKk..",
+    "...kKKKKoKKKk...",
+    "....kkkKKkkk....",
+    ".......kk......."
+   ]
+  },
+  "vampata": {
+   "larghezza": 16,
+   "altezza": 16,
+   "disegno": [
+    ".........k......",
+    "......kkkok.....",
+    ".....kookook....",
+    "....kokkookok...",
+    ".....kooooook...",
+    "....kooooooook..",
+    "...kooooeeooook.",
+    "...kookeeeekook.",
+    "...kookeeeekook.",
+    "...kooeeeeeeook.",
+    "....koeeRReeok..",
+    ".....kooeeook...",
+    "....krrooorrk...",
+    "...kookkkkkok...",
+    "..kokk.....kok..",
+    "...k........k..."
+   ]
+  },
+  "scarrafuni": {
+   "larghezza": 16,
+   "altezza": 16,
+   "disegno": [
+    "...k........k...",
+    "..kSk......kSk..",
+    "...kSk.kk.kSk...",
+    "....kSkSSkSk....",
+    ".....keSSek.....",
+    ".....kSSSSk.....",
+    ".kkkkYYSSYYkkkk.",
+    "kSSSYyySSYYYSSSk",
+    ".kkkYyySSYYYkkk.",
+    "kSSYYyySSYYYYSSk",
+    ".kkYYyySSYYYYkk.",
+    "kSSSYYYSSYYYSSSk",
+    ".kkkYYYSSYYYkkk.",
+    "....kYYSSYYk....",
+    ".....kkkkkk.....",
+    "................"
+   ]
+  },
+  "turbine": {
+   "larghezza": 32,
+   "altezza": 32,
+   "disegno": [
+    "................................",
+    "................................",
+    ".kkkkkkkkkkkkkkkkkkkkkkkkkkkkk..",
+    "kyYYYYYYYYYyyyyyyWWWWWYYYYSSSSk.",
+    ".kkYYYYYYyyyyyyWWWWWYYYYYyYYYk..",
+    "...kYYYyyyyyWWWWWYYYYYyyyySSSk..",
+    "...kYYYyyyWWWWWYYYYYyyyyyWYYkyk.",
+    "..k.kYYyyWWWWYYYYYyyyyyWWSSSkk..",
+    ".kykkYYYWWWYYYYYyyyyWWWWWYYYk...",
+    "..k.kYYYWYYYYYyyyyWWWWYYSSSk....",
+    ".....kYYYYkkyyyyWWWWYkkYYYk.....",
+    ".....kYYYYyykyWWWWYYkYySSSk.....",
+    ".....kYYyyyeeWWWYYYYeeyYYk......",
+    ".....kYYyyWoWWYYYYyyyoSSk...k...",
+    "....kkYYyWWWYYYYyyyWWWYYk..kyk..",
+    "...kykkYYWWYYYyyyWWWWSSk....k...",
+    "....k.kYYWYYYklklklkYYYk........",
+    ".......kYYYYyyRRRRRYYSk.........",
+    ".......kYYYyyyWWYYYyyYk.........",
+    "........kYYyyWWYYYyyySk.........",
+    ".........kYyWWWYYyyyWYk...k.....",
+    "......k...kYWWYYYyyWWSk..kyk....",
+    ".....kyk...kYWYYyyWWYYk...k.....",
+    "......k.....kYYYyyWWYSk.........",
+    "............kYYyyWWYYYk.......k.",
+    ".............kYyyWYYySk......kyk",
+    ".............kYyWWYyWk........k.",
+    "........k.....kyWYyWSk..k.......",
+    ".......kyk....kWYyWYk..kyk......",
+    "........k.....kYyWSk....k.......",
+    "...............kkkk.............",
+    "................................"
+   ]
+  },
+  "pupo_stregato": {
+   "larghezza": 16,
+   "altezza": 24,
+   "da": "pupo",
+   "sostituisci": {
+    "a": "u",
+    "G": "U",
+    "r": "f",
+    "R": "U",
+    "e": "o"
+   }
+  },
+  "ciro": {
+   "larghezza": 16,
+   "altezza": 16,
+   "da": "sole",
+   "sostituisci": {
+    "y": "h",
+    "Y": "H"
+   }
+  },
+  "ciro_2": {
+   "larghezza": 16,
+   "altezza": 16,
+   "da": "sole_2",
+   "sostituisci": {
+    "y": "h",
+    "Y": "H"
+   }
   }
  }
 }

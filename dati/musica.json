@@ -1,0 +1,33 @@
+{
+  "_nota": "Musiche chiptune. tempo = battiti al minuto. Ogni traccia (melodia, basso) è una sequenza di 'NOTA:durata' (durata in battiti, es. 0.5 = croma). Note: C D E F G A B con # o b e l'ottava (es. C#5, Bb2). '-' = pausa. ritmo: true = aggiunge un charleston a ogni battito. ripeti: false = suona una volta sola.",
+  "brani": {
+    "battaglia": {
+      "tempo": 150,
+      "ripeti": true,
+      "ritmo": true,
+      "melodia": "A4:.5 C5:.5 E5:.5 A5:.5 G5:.5 E5:.5 C5:.5 E5:.5 F5:.5 A5:.5 C6:.5 A5:.5 G5:1 E5:1 D5:.5 F5:.5 A5:.5 D6:.5 C6:.5 A5:.5 F5:.5 A5:.5 E5:.5 G#5:.5 B5:.5 E6:.5 D6:1 B5:1",
+      "basso": "A2:1 A3:1 A2:1 A3:1 F2:1 F3:1 F2:1 F3:1 D2:1 D3:1 D2:1 D3:1 E2:1 E3:1 E2:1 E3:1"
+    },
+    "boss": {
+      "tempo": 160,
+      "ripeti": true,
+      "ritmo": true,
+      "melodia": "D5:.5 D5:.5 F5:.5 D5:.5 A5:.5 G5:.5 F5:.5 E5:.5 D5:.5 D5:.5 F5:.5 D5:.5 C6:1 A5:1 Bb5:.5 A5:.5 G5:.5 F5:.5 G5:.5 F5:.5 E5:.5 D5:.5 C#5:1 E5:1 A5:2",
+      "basso": "D2:.5 D3:.5 D2:.5 D3:.5 D2:.5 D3:.5 D2:.5 D3:.5 D2:.5 D3:.5 D2:.5 D3:.5 D2:.5 D3:.5 D2:.5 D3:.5 Bb1:.5 Bb2:.5 Bb1:.5 Bb2:.5 Bb1:.5 Bb2:.5 Bb1:.5 Bb2:.5 A1:.5 A2:.5 A1:.5 A2:.5 A1:.5 A2:.5 A1:.5 A2:.5"
+    },
+    "vittoria": {
+      "tempo": 140,
+      "ripeti": false,
+      "ritmo": false,
+      "melodia": "C5:.5 E5:.5 G5:.5 C6:1.5 -:.5 A5:.5 B5:.5 C6:2",
+      "basso": "C3:2 F3:1.5 G3:1 C3:2"
+    },
+    "sotterranei": {
+      "tempo": 84,
+      "ripeti": true,
+      "ritmo": false,
+      "melodia": "D5:1 -:.5 F5:.5 E5:1 A4:1 D5:1 -:.5 C5:.5 A4:2 Bb4:1 -:.5 A4:.5 G4:1 Bb4:1 A4:1.5 G#4:.5 A4:2 D5:1 -:.5 F5:.5 A5:1 G5:.5 F5:.5 E5:1 -:.5 C5:.5 D5:2 F5:.5 E5:.5 D5:.5 C#5:.5 D5:2 -:4",
+      "basso": "D3:2 A2:2 D3:2 A2:2 G2:2 D3:2 A2:2 A2:2 D3:2 F2:2 C3:2 A2:2 Bb2:2 A2:2 D3:2 D3:2"
+    }
+  }
+}

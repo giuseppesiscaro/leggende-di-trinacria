@@ -12,6 +12,9 @@ export const FONT_COLORI = {
   'font-scuro': 'k',
   'font-oro': 'e',
   'font-grigio': 'a',
+  'font-verde': 'v',
+  'font-rosso': 'r',
+  'font-azzurro': 'C',
 } as const;
 export type NomeFont = keyof typeof FONT_COLORI;
 

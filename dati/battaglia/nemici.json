@@ -1,0 +1,177 @@
+{
+ "_nota": "Nemici. statistiche a difficoltà Normale (Facile e Difficile le cambiano in automatico). debolezze: danni x1,5; resistenze: danni x0,5. abilita: id e probabilità di usarla nel suo turno (altrimenti attacca). oggetti: cosa può lasciare (probabilità 0-1). boss: resiste agli stordimenti e non si può fuggire. azioni: quante volte agisce per turno. sconfitta: frase quando torna buono.",
+ "nemici": {
+  "lapillo": {
+   "nome": "Lapillo",
+   "sprite": "lapillo",
+   "statistiche": {
+    "pv": 46,
+    "pe": 0,
+    "att": 11,
+    "mag": 9,
+    "dif": 4,
+    "vel": 10
+   },
+   "elemento": "fuoco",
+   "debolezze": [
+    "acqua",
+    "pietra"
+   ],
+   "resistenze": [
+    "fuoco"
+   ],
+   "esp": 6,
+   "abilita": [
+    {
+     "id": "scintilla",
+     "probabilita": 0.3
+    }
+   ],
+   "oggetti": [
+    {
+     "id": "arancino",
+     "probabilita": 0.15
+    }
+   ],
+   "sconfitta": "{nome} si raffredda e torna un sassolino."
+  },
+  "vampata": {
+   "nome": "Vampata",
+   "sprite": "vampata",
+   "statistiche": {
+    "pv": 60,
+    "pe": 0,
+    "att": 10,
+    "mag": 13,
+    "dif": 3,
+    "vel": 15
+   },
+   "elemento": "vento",
+   "debolezze": [
+    "pietra"
+   ],
+   "resistenze": [
+    "vento"
+   ],
+   "esp": 9,
+   "abilita": [
+    {
+     "id": "folata_calda",
+     "probabilita": 0.35
+    }
+   ],
+   "oggetti": [
+    {
+     "id": "granita",
+     "probabilita": 0.2
+    }
+   ],
+   "sconfitta": "{nome} si sgonfia in una brezzolina fresca."
+  },
+  "scarrafuni": {
+   "nome": "Scarrafuni",
+   "sprite": "scarrafuni",
+   "statistiche": {
+    "pv": 70,
+    "pe": 0,
+    "att": 13,
+    "mag": 3,
+    "dif": 7,
+    "vel": 8
+   },
+   "debolezze": [
+    "fuoco",
+    "acqua"
+   ],
+   "esp": 8,
+   "abilita": [
+    {
+     "id": "sabbia_occhi",
+     "probabilita": 0.3
+    }
+   ],
+   "oggetti": [
+    {
+     "id": "brioche",
+     "probabilita": 0.12
+    }
+   ],
+   "sconfitta": "{nome} scappa via in un buco del muro."
+  },
+  "pupo_stregato": {
+   "nome": "Pupo stregato",
+   "sprite": "pupo_stregato",
+   "statistiche": {
+    "pv": 78,
+    "pe": 0,
+    "att": 15,
+    "mag": 2,
+    "dif": 12,
+    "vel": 7
+   },
+   "debolezze": [
+    "fuoco"
+   ],
+   "resistenze": [
+    "pietra"
+   ],
+   "esp": 12,
+   "abilita": [
+    {
+     "id": "fendente",
+     "probabilita": 0.3
+    }
+   ],
+   "oggetti": [
+    {
+     "id": "cannolo",
+     "probabilita": 0.15
+    }
+   ],
+   "sconfitta": "L'incantesimo si spezza: {nome} torna un pupo normale e se ne va a casa da Mastro Turi."
+  },
+  "turbine": {
+   "nome": "Turbine di Sabbia",
+   "sprite": "turbine",
+   "statistiche": {
+    "pv": 520,
+    "pe": 0,
+    "att": 12,
+    "mag": 13,
+    "dif": 10,
+    "vel": 12
+   },
+   "elemento": "vento",
+   "debolezze": [
+    "pietra"
+   ],
+   "resistenze": [
+    "vento"
+   ],
+   "esp": 80,
+   "boss": true,
+   "azioni": 2,
+   "abilita": [
+    {
+     "id": "tempesta_sabbia",
+     "probabilita": 0.3
+    },
+    {
+     "id": "risucchio",
+     "probabilita": 0.25
+    },
+    {
+     "id": "mulinello",
+     "probabilita": 0.15
+    }
+   ],
+   "oggetti": [
+    {
+     "id": "cannolo",
+     "probabilita": 1
+    }
+   ],
+   "sconfitta": "Il Turbine si affloscia in un mucchietto di sabbia... che starnutisce e scappa via."
+  }
+ }
+}

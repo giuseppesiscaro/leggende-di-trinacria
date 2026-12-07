@@ -3,7 +3,7 @@
 RPG a turni in pixel art, ambientato in una Sicilia fantasy, da giocare sul telefono.
 È una PWA: si installa sulla schermata Home e funziona anche offline.
 
-**Stato attuale: Fase 2 (gruppo e dialoghi)**: Catania (piazza del Duomo, Via Etnea, bottega dei pupi), i quattro cugini che si riuniscono, dialoghi con scelte e parole in siciliano, menu e salvataggi. I combattimenti arrivano nella Fase 3.
+**Stato attuale: Fase 3 (battaglie)**: il capitolo 1 è giocabile dall'inizio alla fine. Catania (piazza del Duomo, Via Etnea, bottega dei pupi), i quattro cugini che si riuniscono, i sotterranei con le battaglie a turni, il cane Sole come aiutante e il primo Guardiano. Musica ed effetti sonori chiptune.
 
 ---
 
@@ -16,17 +16,43 @@ RPG a turni in pixel art, ambientato in una Sicilia fantasy, da giocare sul tele
 - **Pulsante ≡** (sopra la A): menu. Nei dialoghi **tocca lo schermo** per andare avanti.
 - Sul computer: frecce + barra spaziatrice (A) + ESC (menu).
 
-**Capitolo 1 (fin dove arriva la Fase 2)**: trova Antonio, Carla e Isabella (una è in Via Etnea, a nord della piazza).
-Quando il gruppo è completo succede qualcosa in piazza... Ci sono anche la bottega dei pupi di Mastro Turi
-(la porta sotto l'insegna) e tre forzieri nascosti.
+**Capitolo 1**: trova Antonio, Carla e Isabella (una è in Via Etnea, a nord della piazza).
+Quando il gruppo è completo succede qualcosa in piazza... U Liotru apre la strada per i sotterranei:
+lì ci sono le battaglie, Sole (un golden retriever che diventa vostro aiutante), una sorgente che cura tutti
+e, in fondo, il Guardiano. Poi si torna dal Liotru per la fine del capitolo. Ci sono anche la bottega dei pupi
+di Mastro Turi (la porta sotto l'insegna) e diversi forzieri.
+
+### Le battaglie
+
+Si combatte quando si tocca un nemico sulla mappa (alcuni ti vengono incontro). I nemici non si fanno male:
+quando perdono, *svaniscono o tornano buoni*.
+
+- **In alto** c'è l'ordine dei turni: chi è più veloce agisce prima. Il ritratto illuminato è chi agisce adesso.
+- **Comandi**: *Attacca*, *Abilità* (consumano PE), *Oggetti* (arancini, granite...), *Difendi* (dimezza i danni fino al tuo prossimo turno),
+  *Aiuto* e *Fuga* (non funziona con i Guardiani). Per scegliere il bersaglio tocca la lista oppure direttamente il nemico.
+  Toccare lo schermo durante le animazioni le velocizza.
+- **PV** (punti vita) e **PE** (punti energia). Un eroe a 0 PV è KO: Isabella può rianimarlo con *Soffio vitale*.
+  Dopo una vittoria chi era KO si rialza con 1 PV.
+- **Elementi**: Fuoco, Acqua, Vento, Pietra. Ogni nemico ha debolezze (danni ×1,5) e resistenze (danni ×0,5).
+- **Stati**: stordito (salta il turno), accecato (spesso manca il colpo), scottato (perde PV ogni turno), difesa su, attacco su, invisibile.
+- **Aiutanti**: la barra *Aiuto* si riempie di uno a ogni turno; quando è piena (4) l'aiutante interviene.
+  Sole (golden retriever) dà un *Colpo di coda* che stordisce sempre un nemico. Gli aiutanti salgono di livello usandoli.
+  Ciro arriverà nel capitolo 2.
+- **Guardiani** (i boss): sono più resistenti (il primo agisce due volte per turno), dopo uno stordimento ne sono immuni per qualche turno,
+  e gli aiutanti fanno metà danni.
+- **Livelli**: vincendo si guadagna esperienza; salendo di livello aumentano le statistiche e si imparano nuove abilità.
+- **Sconfitta**: si può *riprovare la battaglia* (si riparte da com'era prima dello scontro) o tornare al titolo.
+
+Prima di ogni battaglia il gioco salva in automatico.
 
 **Menu ≡**
 - *Gruppo*: tocca un personaggio per farlo camminare davanti.
-- *Zaino*: gli oggetti raccolti, con la descrizione (si useranno in battaglia dalla Fase 3).
+- *Zaino*: gli oggetti raccolti, con la descrizione (si usano in battaglia con *Oggetti*).
 - *Dizionario*: le parole siciliane incontrate, con il significato.
 - *Salva*: 3 slot, più **Salva su file** (sul telefono apre "Condividi": puoi salvarlo in File, Drive, WhatsApp...).
 - *Carica*: salvataggio automatico, 3 slot, oppure **Carica da file**.
-- *Opzioni*: difficoltà, velocità del testo, comandi per mancini, audio (per ora il gioco è muto).
+- *Opzioni*: difficoltà, velocità del testo, comandi per mancini, audio (musica ed effetti, si/no).
+  Su iPhone, se l'interruttore laterale del silenzioso è attivo, il gioco potrebbe non suonare.
 
 **Salvataggio automatico**: avviene a ogni cambio di zona, dopo ogni dialogo, all'apertura del menu e quando
 si chiude o si nasconde l'app. Al titolo, *Continua* riprende da lì. I salvataggi stanno nel browser del telefono:
@@ -42,6 +68,10 @@ se si cancellano i dati del sito si perdono, per questo c'è *Salva su file*.
 
 - `...?salta`: salta il titolo e l'introduzione e inizia una partita di prova (attenzione: sostituisce il salvataggio automatico).
 - `...?galleria`: mostra tutti i personaggi generati, per controllare aspetto e proporzioni.
+- `...?battaglia=lapillo,vampata`: inizia subito una battaglia di prova con quei nemici (massimo 3) e il gruppo completo.
+  Si può aggiungere `&livello=5` (livello degli eroi), `&aiuto=4` (barra Aiuto già piena) e `&boss` (battaglia contro un Guardiano,
+  es. `?battaglia=turbine&boss&livello=5`). Nemici: `lapillo`, `vampata`, `scarrafuni`, `pupo_stregato`, `turbine`.
+  Anche questo sostituisce il salvataggio automatico.
 
 ---
 
@@ -65,7 +95,10 @@ Altri comandi:
 | `npm run build` | Prepara la versione da pubblicare nella cartella `dist/` |
 | `npm run anteprima` | Prova la versione di `dist/` (con modalità offline) su http://localhost:4173 |
 | `npm run icone` | Rigenera le icone dell'app dallo sprite dell'Etna |
+| `npm run simula` | Simula migliaia di battaglie del capitolo 1 per ogni difficoltà e stampa le percentuali di vittoria (per bilanciare) |
 | `node strumenti/prova-mobile.mjs` | Test automatico su telefoni simulati (serve Playwright; avvia prima `npm run anteprima`) |
+| `node strumenti/prova-capitolo1.mjs` | Gioca da solo tutto il capitolo 1, battaglie comprese (qualche minuto) |
+| `node strumenti/prova-battaglia.mjs` | Prova tre battaglie su schermi di misure diverse e salva gli screenshot |
 
 ---
 
@@ -85,7 +118,12 @@ se hai sbagliato qualcosa (una riga troppo corta, un colore inesistente...) ti d
 | `dati/dialoghi/capitolo1.json` | Tutti i dialoghi del capitolo 1 (spiegazione dei comandi nel campo `_nota`) |
 | `dati/oggetti.json` | Gli oggetti (arancino, cannolo, granita...) con nome e descrizione |
 | `dati/glossario.json` | Le parole siciliane e il loro significato |
-| `dati/mappe/*.json` | Le mappe: piazza del Duomo, Via Etnea, bottega dei pupi |
+| `dati/mappe/*.json` | Le mappe: piazza del Duomo, Via Etnea, bottega dei pupi, sotterranei (con i nemici) |
+| `dati/battaglia/eroi.json` | Statistiche degli eroi, crescita per livello, abilità e a che livello si imparano, esperienza per livello |
+| `dati/battaglia/abilita.json` | Le abilità (di eroi e nemici): costo in PE, bersaglio, potenza, elemento, stati |
+| `dati/battaglia/nemici.json` | I nemici: statistiche, debolezze, resistenze, esperienza, oggetti che lasciano |
+| `dati/battaglia/aiutanti.json` | Gli aiutanti (Sole, Ciro) e quanto serve per riempire la barra Aiuto |
+| `dati/musica.json` | Le musiche chiptune, scritte come note (es. `A4:.5`) |
 
 ### Cambiare l'aspetto di un personaggio
 
@@ -175,10 +213,11 @@ src/
   config.ts      ← costanti (risoluzione, dimensione tile, velocità)
   dati.ts        ← raccoglie i JSON
   grafica/       ← generazione della grafica in codice (palette, tile, sprite, personaggi, font)
-  scene/         ← schermate: Avvio, Titolo, Mappa, Comandi, Dialogo, MenuPausa, Galleria
+  scene/         ← schermate: Avvio, Titolo, Mappa, Comandi, Dialogo, MenuPausa, Battaglia, Galleria
+  battaglia/     ← motore delle battaglie (regole, senza grafica: si può simulare) e progressione (livelli)
   oggetti/       ← personaggi che camminano (Figura) e l'eroe con il gruppo che lo segue (Eroe)
   ui/            ← finestre e liste toccabili
-  sistemi/       ← stato e salvataggi, interprete dei dialoghi, scala, percorso, service worker
+  sistemi/       ← stato e salvataggi, interprete dei dialoghi, audio, scala, percorso, service worker
 strumenti/       ← script di supporto (verifica dati, icone, test, modello del service worker)
 ```
 

@@ -2,7 +2,8 @@
 // - Salvataggio automatico in localStorage (chiave "trinacria-auto")
 // - 3 slot manuali ("trinacria-slot-1", -2, -3)
 // - Esportazione / importazione su file .json
-import { GLOSSARIO, MAPPE, OGGETTI, PROTAGONISTI } from '../dati';
+import { AIUTANTI_BATTAGLIA, GLOSSARIO, MAPPE, OGGETTI, PROTAGONISTI } from '../dati';
+import { livelloAiutante, livelloPer, nuovoStatoEroe, statistiche, type StatoEroe } from '../battaglia/progressione';
 import type { Direzione } from '../tipi';
 
 export type Difficolta = 'facile' | 'normale' | 'difficile';
@@ -24,6 +25,10 @@ export interface DatiSalvataggio {
   data: string;
   /** Parole in dialetto già incontrate. */
   glossario: string[];
+  /** Livello, esperienza, PV e PE di ogni protagonista. */
+  eroi: Record<string, StatoEroe>;
+  /** Indicatore Aiuto (si conserva tra una battaglia e l'altra) e chiamate di ogni aiutante. */
+  aiuto: { carica: number; usi: Record<string, number> };
 }
 
 export interface Opzioni {
@@ -88,6 +93,8 @@ class Stato {
       tempo: 0,
       data: new Date().toISOString(),
       glossario: [],
+      eroi: Object.fromEntries(PROTAGONISTI.map((p) => [p.id, nuovoStatoEroe(p.id)])),
+      aiuto: { carica: 0, usi: {} },
     };
     return this.dati;
   }
@@ -120,6 +127,23 @@ class Stato {
 
   dai(oggetto: string, quantita = 1): void {
     this.d.inventario[oggetto] = (this.d.inventario[oggetto] ?? 0) + quantita;
+  }
+
+  /** Aiutanti disponibili (flag "aiutante:<id>"), al massimo 2 equipaggiati. */
+  aiutantiEquipaggiati(): { id: string; livello: number }[] {
+    return Object.keys(AIUTANTI_BATTAGLIA)
+      .filter((id) => this.d.flag[`aiutante:${id}`])
+      .slice(0, 2)
+      .map((id) => ({ id, livello: livelloAiutante(this.d.aiuto.usi[id] ?? 0) }));
+  }
+
+  /** Cura completamente il gruppo (fonti, riposo). */
+  curaTutti(): void {
+    for (const [id, e] of Object.entries(this.d.eroi)) {
+      const s = statistiche(id, e.livello);
+      e.pv = s.pv;
+      e.pe = s.pe;
+    }
   }
 
   /** Registra una parola del glossario. Restituisce true se è la prima volta. */
@@ -202,7 +226,30 @@ function valida(x: unknown): DatiSalvataggio {
     tempo: Number(d.tempo) || 0,
     data: typeof d.data === 'string' ? d.data : new Date().toISOString(),
     glossario: Array.isArray(d.glossario) ? d.glossario.filter((p) => p in GLOSSARIO) : [],
+    eroi: validaEroi(d.eroi),
+    aiuto: {
+      carica: Number(d.aiuto?.carica) || 0,
+      usi: typeof d.aiuto?.usi === 'object' && d.aiuto.usi ? d.aiuto.usi : {},
+    },
   };
+}
+
+/** Controlla i dati degli eroi; quelli mancanti (salvataggi della Fase 2) partono dal livello 1. */
+function validaEroi(x: unknown): Record<string, StatoEroe> {
+  const r: Record<string, StatoEroe> = {};
+  const src = (x && typeof x === 'object' ? x : {}) as Record<string, Partial<StatoEroe>>;
+  for (const p of PROTAGONISTI) {
+    const e = src[p.id];
+    if (!e || typeof e.esp !== 'number') {
+      r[p.id] = nuovoStatoEroe(p.id);
+      continue;
+    }
+    const livello = livelloPer(e.esp);
+    const max = statistiche(p.id, livello);
+    const num = (v: unknown, def: number) => (typeof v === 'number' && isFinite(v) ? Math.max(0, Math.min(def, Math.round(v))) : def);
+    r[p.id] = { livello, esp: e.esp, pv: num(e.pv, max.pv), pe: num(e.pe, max.pe) };
+  }
+  return r;
 }
 
 /** Riepilogo leggibile di un salvataggio, es. "Via Etnea - 0:12 - 4 eroi". */

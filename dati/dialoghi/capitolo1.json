@@ -40,6 +40,26 @@
     "testo": "Il pallone non sa che l'Etna trema. E nemmeno io, se nessuno me lo dice."
    },
    {
+    "chi": "aurora",
+    "testo": "E smettila di gridare 'Forza Roma' in piazza Duomo. Ti guardano tutti."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Che c'è di male? La Roma è la squadra più bella del mondo!"
+   },
+   {
+    "chi": "aurora",
+    "testo": "Siamo a Catania, Antonio. Qui sono tutti rossazzurri. Pure U Liotru."
+   },
+   {
+    "chi": "antonio",
+    "testo": "E io sono giallorosso. Un giallorosso in missione speciale tra gli elefanti."
+   },
+   {
+    "chi": "narratore",
+    "testo": "(I tifosi del Catania sono i 'rossazzurri', dai colori rosso e azzurro della squadra, detta anche 'gli elefanti'. Quelli della Roma sono i 'giallorossi'.)"
+   },
+   {
     "scelta": [
      {
       "testo": "Ti sfido ai palleggi!",
@@ -151,7 +171,7 @@
   "isabella": [
    {
     "chi": "isabella",
-    "testo": "Cassatella, piano! È la tua quinta granita!"
+    "testo": "Amo, piano! È la tua quinta granita!"
    },
    {
     "chi": "narratore",
@@ -163,11 +183,27 @@
    },
    {
     "chi": "isabella",
+    "testo": "Amo! Finalmente!"
+   },
+   {
+    "chi": "aurora",
+    "testo": "Aspetta: 'amo' sono io o l'unicorno?"
+   },
+   {
+    "chi": "isabella",
+    "testo": "Tutte e due, amo."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Isabella non chiama mai nessuno per nome. Nessuno ha mai capito se i nomi se li ricorda."
+   },
+   {
+    "chi": "isabella",
     "testo": "Siamo a Catania. Ieri c'era un signore con una capra sul motorino."
    },
    {
     "chi": "isabella",
-    "testo": "Don Saro dice che le granite si sciolgono appena le fa. Cassatella lo aiuta a finirle prima."
+    "testo": "Don Saro dice che le granite si sciolgono appena le fa. Amo... cioè lei, lo aiuta a finirle prima."
    },
    {
     "scelta": [
@@ -201,7 +237,7 @@
   "isabella_unisce": [
    {
     "chi": "isabella",
-    "testo": "Io e Cassatella siamo pronte! Vero, sciatu meu?",
+    "testo": "Siamo pronte! Vero, amo? Vero, sciatu meu?",
     "glossa": [
      "sciatu meu"
     ]
@@ -235,7 +271,15 @@
    },
    {
     "chi": "isabella",
-    "testo": "Cassatella ha paura! Cos'era quel verso?"
+    "testo": "Amo ha paura! Cos'era quel verso?"
+   },
+   {
+    "chi": "carla",
+    "testo": "Quale amo? Quella col corno o quella con gli occhiali?"
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo. Ovvio."
    },
    {
     "chi": "antonio",
@@ -343,6 +387,9 @@
    {
     "chi": "carla",
     "testo": "Mai vista prima. Bel pesce, comunque."
+   },
+   {
+    "vai": "gnazio_tifo"
    }
   ],
   "gnazio_prima": [
@@ -361,9 +408,16 @@
    {
     "chi": "aurora",
     "testo": "(Mi sa che è mia cugina...)"
+   },
+   {
+    "vai": "gnazio_tifo"
    }
   ],
   "mastro_turi": [
+   {
+    "se": "pupi_salvati",
+    "vai": "turi_grazie"
+   },
    {
     "chi": "mastro_turi",
     "testo": "Benvenuti nella bottega dei pupi! Io sono Mastro Turi, puparo da quarant'anni."
@@ -474,12 +528,35 @@
     ]
    },
    {
+    "chi": "liotru",
+    "testo": "E tu, picciotto col pallone. Per chi tifi?"
+   },
+   {
+    "chi": "antonio",
+    "testo": "Roma!"
+   },
+   {
+    "evento": "terremoto"
+   },
+   {
+    "chi": "narratore",
+    "testo": "La piazza trema. Un pochino. Forse è l'Etna. Forse no."
+   },
+   {
+    "chi": "liotru",
+    "testo": "...Facciamo finta che non l'ho sentito."
+   },
+   {
     "chi": "carla",
     "testo": "Ok. Io me ne vado. Ciao a tutti."
    },
    {
     "chi": "isabella",
-    "testo": "Carla, aspetta! È gentile, guarda come sorride!"
+    "testo": "Amo, aspetta! È gentile, guarda come sorride!"
+   },
+   {
+    "chi": "carla",
+    "testo": "Se mi chiami 'amo' davanti a un elefante che parla, me ne vado due volte."
    },
    {
     "chi": "liotru",
@@ -533,17 +610,32 @@
     "testo": "Bravi. Vi aprirò io la strada. Ma state attenti: laggiù non sarete soli."
    },
    {
+    "chi": "liotru",
+    "testo": "Se incontrate qualcosa di stregato, non abbiate paura. Battetelo, e l'incantesimo si scioglie."
+   },
+   {
     "imposta": "fase2_fine"
    },
    {
-    "chi": "narratore",
-    "testo": "FINE DELLA FASE 2! L'avventura continua nella Fase 3: i sotterranei di Catania e le prime battaglie."
+    "vai": "liotru_apre"
    }
   ],
   "liotru_dopo": [
    {
+    "se": "capitolo1_fine",
+    "vai": "liotru_finale_dopo"
+   },
+   {
+    "se": "turbine_sconfitto",
+    "vai": "liotru_finale"
+   },
+   {
+    "se": "!sotterranei_aperti",
+    "vai": "liotru_apre"
+   },
+   {
     "chi": "liotru",
-    "testo": "I sotterranei vi aspettano, picciotti. Si apriranno nella Fase 3!"
+    "testo": "La scala è lì, accanto alla fontana. Coraggio! E se siete stanchi, cercate l'acqua buona laggiù."
    }
   ],
   "duomo_porta": [
@@ -574,6 +666,425 @@
    {
     "chi": "narratore",
     "testo": "OPERA DEI PUPI di Mastro Turi. Spettacoli tutti i giorni (tranne quando il puparo dorme)."
+   }
+  ],
+  "gnazio_tifo": [
+   {
+    "se": "!gruppo:antonio",
+    "fine": true
+   },
+   {
+    "se": "gnazio_tifo",
+    "fine": true
+   },
+   {
+    "chi": "gnazio",
+    "testo": "E tu, picciotto col pallone! Tifi Catania, vero? Forza elefanti!"
+   },
+   {
+    "chi": "antonio",
+    "testo": "Forza Roma!"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Un pesce spada cade per terra. Tutta la Pescheria si gira a guardare."
+   },
+   {
+    "chi": "gnazio",
+    "testo": "...Ti perdono solo perché porti la maglia rossazzurra."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Me l'ha regalata nonno. Ma il cuore è giallorosso!"
+   },
+   {
+    "chi": "aurora",
+    "testo": "Antonio, scappa. Ha in mano un pesce spada."
+   },
+   {
+    "imposta": "gnazio_tifo"
+   }
+  ],
+  "liotru_apre": [
+   {
+    "imposta": "sotterranei_aperti"
+   },
+   {
+    "evento": "terremoto"
+   },
+   {
+    "chi": "narratore",
+    "testo": "U Liotru batte una zampa di pietra. Accanto alla fontana si apre una scala che scende nel buio!"
+   },
+   {
+    "chi": "liotru",
+    "testo": "Sotto la piazza ci sono le terme degli antichi Romani. Il ladro è passato da lì."
+   },
+   {
+    "chi": "liotru",
+    "testo": "Tornate da me quando avete scoperto qualcosa. Amunì, picciotti!",
+    "glossa": [
+     "amunì",
+     "picciotti"
+    ]
+   }
+  ],
+  "sotterranei_buio": [
+   {
+    "chi": "narratore",
+    "testo": "Buio pesto. Si sente l'acqua che gocciola... e qualcosa che sfrigola, come olio in padella."
+   },
+   {
+    "chi": "carla",
+    "testo": "Non vedo niente. Ed è la prima volta in vita mia che mi lamento del buio."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Qualcuno ha portato una torcia?"
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo! Ma tu fai il fuoco con le mani!"
+   },
+   {
+    "chi": "aurora",
+    "testo": "...Ah. Giusto. Lo sapevo, eh. Stavo solo aspettando il momento giusto."
+   },
+   {
+    "evento": "fuoco"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Aurora schiocca le dita: una fiammella salta da una torcia all'altra e i sotterranei si illuminano!"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Sono le antiche terme romane di Catania, sepolte sotto la città."
+   },
+   {
+    "chi": "aurora",
+    "testo": "Visto? Il fuoco non serve solo a bruciare i toast."
+   },
+   {
+    "chi": "carla",
+    "testo": "Lo ammetto: stavolta sei stata utile."
+   }
+  ],
+  "pupi_prima": [
+   {
+    "chi": "narratore",
+    "testo": "Due pupi sbarrano la strada. Spade di latta, armature lucide... e occhi rossi come brace."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Ma sono i pupi di Mastro Turi! Che ci fanno quaggiù?"
+   },
+   {
+    "chi": "carla",
+    "testo": "Non credo che vogliano fare due chiacchiere."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Si combatte! In alto vedi l'ordine dei turni. Tocca un comando, poi tocca il nemico da colpire."
+   }
+  ],
+  "pupi_dopo": [
+   {
+    "chi": "narratore",
+    "testo": "Senza l'incantesimo i pupi sono di nuovo buoni. Fanno un inchino e se ne tornano a casa, clac clac clac."
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo, ma li hai visti? Che educati!"
+   },
+   {
+    "imposta": "pupi_salvati"
+   }
+  ],
+  "scarrafuni_prima": [
+   {
+    "chi": "narratore",
+    "testo": "Due scarrafuni grossi come cuscini fanno la guardia. Dietro di loro qualcosa uggiola...",
+    "glossa": [
+     "scarrafuni"
+    ]
+   },
+   {
+    "chi": "carla",
+    "testo": "Scarafaggi giganti. Perfetto. Proprio quello che mi mancava oggi."
+   }
+  ],
+  "sole": [
+   {
+    "evento": "abbaio"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Un golden retriever! Ha il pelo color miele e un collare con una medaglietta: SOLE."
+   },
+   {
+    "chi": "sole",
+    "testo": "Bau!"
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo! Amo! Possiamo tenerlo? Ti prego ti prego ti prego!"
+   },
+   {
+    "chi": "aurora",
+    "testo": "A chi lo stai chiedendo, a me o a lui?"
+   },
+   {
+    "chi": "isabella",
+    "testo": "A tutti e due, amo."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Ha un collare: qualcuno lo starà cercando. Intanto viene con noi, così non resta solo."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Sole scodinzola così forte che per poco non decolla."
+   },
+   {
+    "imposta": "aiutante:sole"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Sole è il vostro aiutante! In battaglia la barra Aiuto si riempie a ogni turno: quando è piena tocca Aiuto, e Sole colpisce con la coda."
+   },
+   {
+    "chi": "narratore",
+    "testo": "E ha un gran naso: dove la sabbia è smossa, Sole può scavare."
+   }
+  ],
+  "scava_1": [
+   {
+    "se": "scavato_1",
+    "vai": "sabbia_vuota"
+   },
+   {
+    "se": "!aiutante:sole",
+    "vai": "sabbia_smossa"
+   },
+   {
+    "evento": "abbaio"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Sole annusa, annusa... e si mette a scavare come un matto!"
+   },
+   {
+    "dai": "granita",
+    "quantita": 2
+   },
+   {
+    "imposta": "scavato_1"
+   },
+   {
+    "chi": "sole",
+    "testo": "Bau! Bau!"
+   }
+  ],
+  "scava_2": [
+   {
+    "se": "scavato_2",
+    "vai": "sabbia_vuota"
+   },
+   {
+    "se": "!aiutante:sole",
+    "vai": "sabbia_smossa"
+   },
+   {
+    "evento": "abbaio"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Sole annusa, annusa... e si mette a scavare come un matto!"
+   },
+   {
+    "dai": "arancino",
+    "quantita": 2
+   },
+   {
+    "imposta": "scavato_2"
+   },
+   {
+    "chi": "sole",
+    "testo": "Bau! Bau!"
+   }
+  ],
+  "sabbia_smossa": [
+   {
+    "chi": "narratore",
+    "testo": "Qui la sabbia è smossa. Chissà cosa c'è sotto... ci vorrebbe un buon naso."
+   }
+  ],
+  "sabbia_vuota": [
+   {
+    "chi": "narratore",
+    "testo": "Solo sabbia. Sole ci ha già pensato."
+   }
+  ],
+  "sorgente": [
+   {
+    "chi": "narratore",
+    "testo": "Una sorgente d'acqua limpida e fresca. Bevete un sorso..."
+   },
+   {
+    "cura": true
+   },
+   {
+    "chi": "narratore",
+    "testo": "Tutti i PV e i PE tornano al massimo! Puoi tornare qui quando vuoi."
+   }
+  ],
+  "turbine_prima": [
+   {
+    "chi": "narratore",
+    "testo": "Al centro della sala gira un vortice di sabbia rossa e aria rovente."
+   },
+   {
+    "chi": "turbine",
+    "testo": "Ssssss... Il padrone mi ha detto di aspettare qualcuno. Non pensavo foste così piccoli."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Piccolo a chi? Io sono alto un metro e... tanto."
+   },
+   {
+    "chi": "aurora",
+    "testo": "Chi è il tuo padrone? Chi ha rubato il Cuore dell'Etna?"
+   },
+   {
+    "chi": "turbine",
+    "testo": "Il vento soffia dove vuole. E adesso soffia su di voi!"
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo, stai dietro di me. Io ho il corno."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Battaglia contro un Guardiano! I Guardiani si stordiscono a fatica e gli aiutanti fanno meno effetto. Da qui non si scappa."
+   }
+  ],
+  "turbine_dopo": [
+   {
+    "chi": "narratore",
+    "testo": "In mezzo alla sabbia brilla qualcosa: una scaglia di pietra lavica, ancora calda."
+   },
+   {
+    "dai": "scaglia_lavica",
+    "quantita": 1
+   },
+   {
+    "chi": "carla",
+    "testo": "È un pezzo del Cuore?"
+   },
+   {
+    "chi": "aurora",
+    "testo": "No... è troppo piccola. Ma scotta come il fuoco."
+   },
+   {
+    "imposta": "turbine_sconfitto"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Meglio tornare da U Liotru: lui saprà cosa vuol dire."
+   }
+  ],
+  "liotru_finale": [
+   {
+    "chi": "liotru",
+    "testo": "Siete tornati! E tutti interi. Lo sapevo, picciotti.",
+    "glossa": [
+     "picciotti"
+    ]
+   },
+   {
+    "chi": "aurora",
+    "testo": "Laggiù c'era un turbine di sabbia. Ha lasciato questa."
+   },
+   {
+    "chi": "liotru",
+    "testo": "Sabbia rossa e una scaglia calda... È lo Scirocco, il vento caldo che arriva dal mare. Qualcuno l'ha messo al suo servizio.",
+    "glossa": [
+     "scirocco"
+    ]
+   },
+   {
+    "chi": "liotru",
+    "testo": "La traccia va verso nord, lungo la costa: ad Aci Trezza, dove gli scogli escono dal mare."
+   },
+   {
+    "chi": "antonio",
+    "testo": "I faraglioni! Quelli che il ciclope Polifemo tirò contro Ulisse!"
+   },
+   {
+    "chi": "carla",
+    "testo": "Questo te lo ricordi e la tabellina del sette no?"
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo, non essere cattiva. ...Però è vero."
+   },
+   {
+    "evento": "abbaio"
+   },
+   {
+    "chi": "sole",
+    "testo": "Bau!"
+   },
+   {
+    "chi": "liotru",
+    "testo": "Riposatevi stanotte. Domani si parte."
+   },
+   {
+    "imposta": "capitolo1_fine"
+   },
+   {
+    "chi": "narratore",
+    "testo": "FINE DEL CAPITOLO 1! Il viaggio verso Aci Trezza continua nel capitolo 2, nella prossima fase del gioco."
+   }
+  ],
+  "liotru_finale_dopo": [
+   {
+    "chi": "liotru",
+    "testo": "Aci Trezza vi aspetta. Il capitolo 2 arriverà presto, picciotti!",
+    "glossa": [
+     "picciotti"
+    ]
+   }
+  ],
+  "turi_grazie": [
+   {
+    "se": "turi_ringraziato",
+    "vai": "turi_dopo"
+   },
+   {
+    "chi": "mastro_turi",
+    "testo": "I miei pupi! Sono tornati da soli, camminando. Mi è venuto un colpo!"
+   },
+   {
+    "chi": "mastro_turi",
+    "testo": "Stregati, dite? Mizzica... Grazie, picciotti. Prendete, per il viaggio.",
+    "glossa": [
+     "mizzica"
+    ]
+   },
+   {
+    "dai": "cannolo",
+    "quantita": 1
+   },
+   {
+    "imposta": "turi_ringraziato"
+   }
+  ],
+  "turi_dopo": [
+   {
+    "chi": "mastro_turi",
+    "testo": "I pupi riposano. Ma stanotte li chiudo a chiave, non si sa mai."
    }
   ]
  }

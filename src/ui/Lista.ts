@@ -29,30 +29,34 @@ export class Lista extends Phaser.GameObjects.Container {
     private readonly larghezza: number,
     private readonly voci: VoceLista[],
     conFinestra = true,
+    /** Numero di colonne (es. 2 per i comandi di battaglia). */
+    private readonly colonne = 1,
   ) {
     super(scena, x, y);
-    const h = voci.length * ALTEZZA_RIGA + 6;
+    const h = Math.ceil(voci.length / colonne) * ALTEZZA_RIGA + 6;
+    const wCella = Math.floor((larghezza - 6) / colonne);
     if (conFinestra) this.add(disegnaFinestra(scena.add.graphics(), 0, 0, larghezza, h));
-    this.evidenzia = scena.add.rectangle(3, 3, larghezza - 6, ALTEZZA_RIGA, COLORE_EVIDENZIA).setOrigin(0);
+    this.evidenzia = scena.add.rectangle(3, 3, wCella, ALTEZZA_RIGA, COLORE_EVIDENZIA).setOrigin(0);
     this.add(this.evidenzia);
     voci.forEach((v, i) => {
-      const yRiga = 3 + i * ALTEZZA_RIGA;
-      let xTesto = 9;
+      const yRiga = 3 + Math.floor(i / colonne) * ALTEZZA_RIGA;
+      const xCella = 3 + (i % colonne) * wCella;
+      let xTesto = xCella + 6;
       if (v.icona) {
-        const img = scena.add.image(6, yRiga + ALTEZZA_RIGA / 2, v.icona.chiave, v.icona.frame).setOrigin(0, 0.5);
+        const img = scena.add.image(xCella + 3, yRiga + ALTEZZA_RIGA / 2, v.icona.chiave, v.icona.frame).setOrigin(0, 0.5);
         img.setScale(v.icona.scala ?? 1);
         this.add(img);
-        xTesto = 8 + img.displayWidth + 3;
+        xTesto = xCella + 5 + img.displayWidth + 3;
       }
       const font: NomeFont = v.disabilitata ? 'font-grigio' : 'font-chiaro';
       this.add(testo(scena, xTesto, yRiga + 5, v.testo, font));
       if (v.destra) {
         const t = testo(scena, 0, yRiga + 5, v.destra, v.disabilitata ? 'font-grigio' : 'font-oro');
-        t.setX(larghezza - 8 - t.width);
+        t.setX(xCella + wCella - 5 - t.width);
         this.add(t);
       }
       // Zona toccabile della riga
-      const zona = scena.add.zone(3, yRiga, larghezza - 6, ALTEZZA_RIGA).setOrigin(0).setInteractive();
+      const zona = scena.add.zone(xCella, yRiga, wCella, ALTEZZA_RIGA).setOrigin(0).setInteractive();
       zona.on('pointerdown', () => {
         this.premuta = i;
         this.seleziona(i);
@@ -68,22 +72,35 @@ export class Lista extends Phaser.GameObjects.Container {
   }
 
   get altezza(): number {
-    return this.voci.length * ALTEZZA_RIGA + 6;
+    return Math.ceil(this.voci.length / this.colonne) * ALTEZZA_RIGA + 6;
+  }
+
+  get indice(): number {
+    return this.selezionata;
   }
 
   seleziona(i: number): void {
     if (this.voci.length === 0) return;
     this.selezionata = Phaser.Math.Wrap(i, 0, this.voci.length);
-    this.evidenzia.setY(3 + this.selezionata * ALTEZZA_RIGA);
+    const wCella = Math.floor((this.larghezza - 6) / this.colonne);
+    this.evidenzia.setPosition(3 + (this.selezionata % this.colonne) * wCella, 3 + Math.floor(this.selezionata / this.colonne) * ALTEZZA_RIGA);
     this.onEvidenzia(this.selezionata);
   }
 
   su(): void {
-    this.seleziona(this.selezionata - 1);
+    this.seleziona(this.selezionata - this.colonne);
   }
 
   giu(): void {
-    this.seleziona(this.selezionata + 1);
+    this.seleziona(this.selezionata + this.colonne);
+  }
+
+  sinistra(): void {
+    if (this.colonne > 1) this.seleziona(this.selezionata - 1);
+  }
+
+  destra(): void {
+    if (this.colonne > 1) this.seleziona(this.selezionata + 1);
   }
 
   conferma(): void {

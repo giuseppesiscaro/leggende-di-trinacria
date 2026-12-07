@@ -4,6 +4,7 @@ import Phaser from 'phaser';
 import { GLOSSARIO, OGGETTI, PROTAGONISTI, nomeDi } from '../dati';
 import { testo } from '../grafica/font';
 import { ritratto } from '../grafica/ritratti';
+import { audio } from '../sistemi/audio';
 import { avviaGioco, tornaAlTitolo } from '../sistemi/flusso';
 import { CHIAVE_AUTO, chiaveSlot, riepilogo, stato, type Difficolta } from '../sistemi/stato';
 import { avvolgiTesto, disegnaFinestra } from '../ui/finestra';
@@ -358,7 +359,7 @@ export class MenuPausa extends Phaser.Scene {
         {
           testo: 'Difficoltà',
           destra: NOMI_DIFFICOLTA[stato.d.difficolta],
-          descrizione: 'Quanto sono forti i nemici (dalla Fase 3). Si può cambiare quando vuoi.',
+          descrizione: 'Quanto sono forti i nemici in battaglia. Si può cambiare quando vuoi.',
           azione: () => {
             stato.d.difficolta = giro<Difficolta>(['facile', 'normale', 'difficile'], stato.d.difficolta);
             stato.salvaAuto();
@@ -386,10 +387,12 @@ export class MenuPausa extends Phaser.Scene {
         {
           testo: 'Audio',
           destra: o.audio ? 'Sì' : 'No',
-          descrizione: 'Musica ed effetti sonori. (I suoni arriveranno nella Fase 3: per ora il gioco è muto.)',
+          descrizione: 'Musica ed effetti sonori. Su iPhone, se il telefono è in modalità silenziosa, l\'audio non si sente.',
           azione: () => {
             o.audio = !o.audio;
             aggiorna();
+            audio.aggiorna();
+            audio.effetto('conferma');
           },
         },
       ],

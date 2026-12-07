@@ -1,0 +1,214 @@
+{
+ "_nota": "Statistiche dei protagonisti in battaglia. base = livello 1; crescita = quanto aumenta ogni livello (anche con decimali: il valore viene arrotondato per difetto). pv = punti vita, pe = punti energia, att = attacco, mag = magia (danni magici e cure), dif = difesa, vel = velocità (chi è più veloce agisce prima). abilita: id (vedi abilita.json) e livello a cui si impara. esperienzaTotale[n] = esperienza necessaria per arrivare al livello n+1.",
+ "livelloMassimo": 30,
+ "esperienzaTotale": [
+  0,
+  15,
+  42,
+  81,
+  132,
+  195,
+  270,
+  357,
+  456,
+  567,
+  690,
+  825,
+  972,
+  1131,
+  1302,
+  1485,
+  1680,
+  1887,
+  2106,
+  2337,
+  2580,
+  2835,
+  3102,
+  3381,
+  3672,
+  3975,
+  4290,
+  4617,
+  4956,
+  5307
+ ],
+ "eroi": {
+  "aurora": {
+   "attacco": {
+    "nome": "Bastonata magica"
+   },
+   "base": {
+    "pv": 34,
+    "pe": 30,
+    "att": 6,
+    "mag": 15,
+    "dif": 4,
+    "vel": 9
+   },
+   "crescita": {
+    "pv": 5,
+    "pe": 4,
+    "att": 1,
+    "mag": 3,
+    "dif": 1,
+    "vel": 1
+   },
+   "abilita": [
+    {
+     "id": "fiammata",
+     "livello": 1
+    },
+    {
+     "id": "pioggia_lapilli",
+     "livello": 3
+    },
+    {
+     "id": "vampa",
+     "livello": 5
+    },
+    {
+     "id": "colata",
+     "livello": 8
+    },
+    {
+     "id": "eruzione",
+     "livello": 14
+    }
+   ]
+  },
+  "carla": {
+   "attacco": {
+    "nome": "Colpo rapido"
+   },
+   "base": {
+    "pv": 40,
+    "pe": 16,
+    "att": 12,
+    "mag": 4,
+    "dif": 6,
+    "vel": 16
+   },
+   "crescita": {
+    "pv": 6,
+    "pe": 2,
+    "att": 2.5,
+    "mag": 1,
+    "dif": 1.2,
+    "vel": 2
+   },
+   "abilita": [
+    {
+     "id": "colpo_furtivo",
+     "livello": 1
+    },
+    {
+     "id": "ruba",
+     "livello": 1
+    },
+    {
+     "id": "ombra",
+     "livello": 3
+    },
+    {
+     "id": "fumogeno",
+     "livello": 5
+    },
+    {
+     "id": "mille_sassolini",
+     "livello": 9
+    }
+   ]
+  },
+  "antonio": {
+   "attacco": {
+    "nome": "Pallonata"
+   },
+   "base": {
+    "pv": 46,
+    "pe": 20,
+    "att": 11,
+    "mag": 6,
+    "dif": 8,
+    "vel": 11
+   },
+   "crescita": {
+    "pv": 7,
+    "pe": 3,
+    "att": 2.2,
+    "mag": 1,
+    "dif": 1.6,
+    "vel": 1.3
+   },
+   "abilita": [
+    {
+     "id": "tiro_a_giro",
+     "livello": 1
+    },
+    {
+     "id": "palleggi",
+     "livello": 2
+    },
+    {
+     "id": "windmill",
+     "livello": 4
+    },
+    {
+     "id": "freeze",
+     "livello": 5
+    },
+    {
+     "id": "rovesciata",
+     "livello": 9
+    }
+   ]
+  },
+  "isabella": {
+   "attacco": {
+    "nome": "Cornata"
+   },
+   "base": {
+    "pv": 58,
+    "pe": 24,
+    "att": 9,
+    "mag": 10,
+    "dif": 12,
+    "vel": 6
+   },
+   "crescita": {
+    "pv": 8,
+    "pe": 3.5,
+    "att": 1.6,
+    "mag": 2,
+    "dif": 2.2,
+    "vel": 0.8
+   },
+   "abilita": [
+    {
+     "id": "corno_curativo",
+     "livello": 1
+    },
+    {
+     "id": "carica_unicorno",
+     "livello": 1
+    },
+    {
+     "id": "guardia",
+     "livello": 2
+    },
+    {
+     "id": "starnuto",
+     "livello": 3
+    },
+    {
+     "id": "soffio_vitale",
+     "livello": 4
+    },
+    {
+     "id": "arcobaleno",
+     "livello": 5
+    }
+   ]
+  }
+ }
+}

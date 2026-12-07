@@ -53,6 +53,10 @@ export async function eseguiDialogo(id: string, ui: InterfacciaDialogo): Promise
       const nome = OGGETTI[p.dai]?.nome ?? p.dai;
       await ui.battuta('narratore', `Hai ricevuto: ${nome} x${q}!`, []);
     }
+    if (p.cura) {
+      stato.curaTutti();
+      await ui.evento('cura');
+    }
     if (p.evento) await ui.evento(p.evento);
     if (p.testo !== undefined) await ui.battuta(p.chi ?? 'narratore', p.testo, p.glossa ?? []);
     if (p.scelta) {

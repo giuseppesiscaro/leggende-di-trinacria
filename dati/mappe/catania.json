@@ -107,6 +107,21 @@
         "y": 9,
         "direzione": "su"
       }
+    },
+    {
+      "nome": "Sotterranei",
+      "x1": 14,
+      "y1": 16,
+      "x2": 14,
+      "y2": 16,
+      "attivazione": "calpesta",
+      "verso": "sotterranei",
+      "arrivo": {
+        "x": 8,
+        "y": 2,
+        "direzione": "giu"
+      },
+      "condizione": "sotterranei_aperti"
     }
   ],
   "interazioni": [
@@ -186,6 +201,14 @@
       "y": 25,
       "oggetto": "arancino",
       "quantita": 2
+    }
+  ],
+  "modifiche": [
+    {
+      "condizione": "sotterranei_aperti",
+      "x": 14,
+      "y": 16,
+      "tile": "scala_giu"
     }
   ]
 }

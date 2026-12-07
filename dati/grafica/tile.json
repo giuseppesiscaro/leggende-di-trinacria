@@ -490,6 +490,217 @@
         "s": "R",
         "S": "r"
       }
+    },
+    "muro_lavico": {
+      "solido": true,
+      "disegno": [
+        "kkkkkkkkkkkkkkkk",
+        "KggKKKKkKggKKKKK",
+        "KgKKKKggKKKKKgKK",
+        "KKKKKKKkKKgKKKKK",
+        "KKKKKKKkKKKKKKKK",
+        "kkkkkkkkkkkkkkkk",
+        "KggkKggKKKKKkggK",
+        "KKKgKKKKKKKKkKKK",
+        "KKgkKKKKKKKKkKKK",
+        "KKKkKKKKKKKKkKKK",
+        "kkkkkkkkkkkkkkkk",
+        "KggKKKKkKggKKKKK",
+        "KgKKKKKkKKKKKKKK",
+        "KKKKKKKkKKKKgKKK",
+        "KKKKKKKkKKKKKKKK",
+        "kkkkkkkkkkkkkkkk"
+      ]
+    },
+    "torcia": {
+      "solido": true,
+      "disegno": [
+        "kkkkkkkkkkkkkkkk",
+        "KggKKKKkKggKKKKK",
+        "KgKKKKggoKKKKgKK",
+        "KKKKKKKoeKgKKKKK",
+        "KKKKKKKeoKKKKKKK",
+        "kkkkkkroorkkkkkk",
+        "KggkKgssssKKkggK",
+        "KKKgKKKSSKKKkKKK",
+        "KKgkKKKSSKKKkKKK",
+        "KKKkKKKSSKKKkKKK",
+        "kkkkkkkSSkkkkkkk",
+        "KggKKKKSSggKKKKK",
+        "KgKKKKKkKKKKKKKK",
+        "KKKKKKKkKKKKgKKK",
+        "KKKKKKKkKKKKKKKK",
+        "kkkkkkkkkkkkkkkk"
+      ]
+    },
+    "torcia_spenta": {
+      "solido": true,
+      "disegno": [
+        "kkkkkkkkkkkkkkkk",
+        "KggKKKKkKggKKKKK",
+        "KgKKKKggKKKKKgKK",
+        "KKKKKKKkKKgKKKKK",
+        "KKKKKKKkKKKKKKKK",
+        "kkkkkkkkkkkkkkkk",
+        "KggkKgssssKKkggK",
+        "KKKgKKKSSKKKkKKK",
+        "KKgkKKKSSKKKkKKK",
+        "KKKkKKKSSKKKkKKK",
+        "kkkkkkkSSkkkkkkk",
+        "KggKKKKSSggKKKKK",
+        "KgKKKKKkKKKKKKKK",
+        "KKKKKKKkKKKKgKKK",
+        "KKKKKKKkKKKKKKKK",
+        "kkkkkkkkkkkkkkkk"
+      ]
+    },
+    "pavimento_terme": {
+      "solido": false,
+      "disegno": [
+        "aaaaagaaaaaaaaaa",
+        "aaaaagaaaaaaaaaa",
+        "aaaaagaaaaaaaaaa",
+        "aaaaGgaaaaaaaaaa",
+        "aGaaagaaaaaaaaaa",
+        "aaaaagaaaGaaaaaa",
+        "aaaGagaaaaaaaaaa",
+        "gGgGgggggggggggg",
+        "aaaaaaaaaaaagaaa",
+        "aaaaaaaaaaaagaaa",
+        "aaaaaaaaaaaagaaa",
+        "aaaaaaaaaaaagaaa",
+        "aGaaaaaaaaaagaaa",
+        "aaaaaaaaaGaagaaa",
+        "aaaaaaaaaaaagaaa",
+        "gggggggggggggggg"
+      ]
+    },
+    "mosaico": {
+      "solido": false,
+      "disegno": [
+        "aaaaagaaaaaaaaaa",
+        "atttttttttttttta",
+        "atwwwwwwwwwwwwta",
+        "atwwwwwwwwwwwwta",
+        "atwwwwwkkwwwwwta",
+        "atwwwwwwwwwwwwta",
+        "atwwwwttttwwwwta",
+        "gtwwkwteetwkwwtg",
+        "atwwkwteetwkwwta",
+        "atwwwwttttwwwwta",
+        "atwwwwwwwwwwwwta",
+        "atwwwwwkkwwwwwta",
+        "atwwwwwwwwwwwwta",
+        "atwwwwwwwwwwwwta",
+        "atttttttttttttta",
+        "gggggggggggggggg"
+      ]
+    },
+    "colonna": {
+      "solido": true,
+      "disegno": [
+        "aaallllllllllaaa",
+        "aaaWWWWWWWWWWaaa",
+        "aaaalwWwWwWWaaaa",
+        "aaaalwWwWwWWaaaa",
+        "aGaalwWwWwWWaaaa",
+        "aaaalwWwWwWWaaaa",
+        "aaaGlwWwWwWWaaaa",
+        "gGgGlwWwWwWWgggg",
+        "aaaalwWwWwWWgaaa",
+        "aaaalwWwWwWWgaaa",
+        "aaaalwWwWwWWgaaa",
+        "aaaalwWwWwWWgaaa",
+        "aGaalwWwWwWWgaaa",
+        "aaallllllllllaaa",
+        "aaaWWWWWWWWWWaaa",
+        "gggWWWWWWWWWWggg"
+      ]
+    },
+    "macerie": {
+      "solido": true,
+      "disegno": [
+        "aaaaagaaaaaaaaaa",
+        "aaaaagaaaaaaaaaa",
+        "aaaaagaaaaaaaaaa",
+        "aaaaGgaaaaaaaaaa",
+        "aGaaagagggaaaaaa",
+        "aaaaaggGgggaaaaa",
+        "aaaGagggggggaaaa",
+        "gGgggggggggggggg",
+        "aaggGGggggaggaaa",
+        "agggggggggggggaa",
+        "aaggggggggGgggga",
+        "aaagggggggggggga",
+        "aGaaagaaggggggga",
+        "aaaaaaaaagggggaa",
+        "aaaaaaaaaaaggaaa",
+        "gggggggggggggggg"
+      ]
+    },
+    "sabbia": {
+      "solido": false,
+      "disegno": [
+        "aaaaagaaaaaaaaaa",
+        "aaaaagaaaaaaaaaa",
+        "aaaaagaaayaaaaaa",
+        "aaaaGgaaaaaaayaa",
+        "aGyaagaaaaaaaaaa",
+        "aaaaagaaaGaaaaaa",
+        "aaaGagaayaaaaaaa",
+        "gGgGyyyyyeyyyggg",
+        "aayyyyeeeeYeeyya",
+        "aayyyeeeeeeeeeya",
+        "ayyyyyeeeeeeeyyy",
+        "aayYyyyyyeyyyyya",
+        "aGyyyyYyyyyyYyya",
+        "aaaayyyyyyyyyaaa",
+        "aaaaaaaayaaagaaa",
+        "gggggggggggggggg"
+      ]
+    },
+    "scala_giu": {
+      "solido": false,
+      "base": "basolato",
+      "disegno": [
+        "................",
+        ".aaaaaaaaaaaaaG.",
+        ".akkkkkkkkkkkkG.",
+        ".aGGGGGGGGGGGGG.",
+        ".aggggggggggggG.",
+        ".akkkkkkkkkkkkG.",
+        ".akkkkkkkkkkkkG.",
+        ".akggggggggggkG.",
+        ".akKKKKKKKKKKkG.",
+        ".akkkkkkkkkkkkG.",
+        ".akkkkkkkkkkkkG.",
+        ".akkKKKKKKKKkkG.",
+        ".akkkkkkkkkkkkG.",
+        ".akkkkkkkkkkkkG.",
+        ".akkkkkkkkkkkkG.",
+        "................"
+      ]
+    },
+    "scala_su": {
+      "solido": false,
+      "disegno": [
+        "aaaaagaaaaaaaaaa",
+        "alllllllllllllla",
+        "awwwwwwwwwwwwwwa",
+        "awwwwwwwwwwwwwwa",
+        "agggggggggggggga",
+        "awwwwwwwwwwwwwwa",
+        "aWWWWWWWWWWWWWWa",
+        "gWWWWWWWWWWWWWWg",
+        "agggggggggggggga",
+        "awwwwwwwwwwwwwwa",
+        "aWWWWWWWWWWWWWWa",
+        "aWWWWWWWWWWWWWWa",
+        "agggggggggggggga",
+        "awwwwwwwwwwwwwwa",
+        "aaaaaaaaaaaaaaaa",
+        "gaaaaaaaaaaaaaag"
+      ]
     }
   }
 }
