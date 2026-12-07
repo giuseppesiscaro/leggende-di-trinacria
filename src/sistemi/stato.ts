@@ -2,8 +2,10 @@
 // - Salvataggio automatico in localStorage (chiave "trinacria-auto")
 // - 3 slot manuali ("trinacria-slot-1", -2, -3)
 // - Esportazione / importazione su file .json
-import { AIUTANTI_BATTAGLIA, GLOSSARIO, MAPPE, OGGETTI, PROTAGONISTI } from '../dati';
-import { livelloAiutante, livelloPer, nuovoStatoEroe, statistiche, type StatoEroe } from '../battaglia/progressione';
+import { AIUTANTI_BATTAGLIA, EQUIPAGGIAMENTO, GLOSSARIO, MAPPE, OGGETTI, PROTAGONISTI, prezzoDi } from '../dati';
+import { limitaAlMassimo, livelloAiutante, livelloPer, nuovoStatoEroe, puoIndossare, statisticheEroe, TIPI_EQUIP, type StatoEroe } from '../battaglia/progressione';
+import type { TipoEquip } from '../tipi';
+import { completamento } from './completamento';
 import type { Direzione } from '../tipi';
 
 export type Difficolta = 'facile' | 'normale' | 'difficile';
@@ -29,6 +31,8 @@ export interface DatiSalvataggio {
   eroi: Record<string, StatoEroe>;
   /** Indicatore Aiuto (si conserva tra una battaglia e l'altra) e chiamate di ogni aiutante. */
   aiuto: { carica: number; usi: Record<string, number> };
+  /** Monete (tarì). */
+  tari: number;
 }
 
 export interface Opzioni {
@@ -95,6 +99,7 @@ class Stato {
       glossario: [],
       eroi: Object.fromEntries(PROTAGONISTI.map((p) => [p.id, nuovoStatoEroe(p.id)])),
       aiuto: { carica: 0, usi: {} },
+      tari: 0,
     };
     return this.dati;
   }
@@ -125,8 +130,62 @@ class Stato {
     if (!this.d.gruppo.includes(id)) this.d.gruppo.push(id);
   }
 
+  /** Aggiunge un oggetto (o equipaggiamento) allo zaino; "tari" aggiunge monete. */
   dai(oggetto: string, quantita = 1): void {
+    if (oggetto === 'tari') {
+      this.d.tari += quantita;
+      return;
+    }
     this.d.inventario[oggetto] = (this.d.inventario[oggetto] ?? 0) + quantita;
+  }
+
+  /** Toglie un oggetto dallo zaino (se c'è). */
+  togli(oggetto: string, quantita = 1): boolean {
+    const n = this.d.inventario[oggetto] ?? 0;
+    if (n < quantita) return false;
+    if (n === quantita) delete this.d.inventario[oggetto];
+    else this.d.inventario[oggetto] = n - quantita;
+    return true;
+  }
+
+  // ---------- negozio ed equipaggiamento ----------
+
+  compra(id: string): boolean {
+    const prezzo = prezzoDi(id);
+    if (prezzo <= 0 || this.d.tari < prezzo) return false;
+    this.d.tari -= prezzo;
+    this.dai(id, 1);
+    return true;
+  }
+
+  /** Si rivende a metà prezzo (solo ciò che è nello zaino, non quello indossato). */
+  vendi(id: string): boolean {
+    if (!this.togli(id, 1)) return false;
+    this.d.tari += Math.floor(prezzoDi(id) / 2);
+    return true;
+  }
+
+  /** Indossa un equipaggiamento dallo zaino; quello di prima torna nello zaino. */
+  equipaggia(idEroe: string, idEquip: string): boolean {
+    const e = EQUIPAGGIAMENTO[idEquip];
+    const eroe = this.d.eroi[idEroe];
+    if (!e || !eroe || !puoIndossare(idEroe, idEquip) || !this.togli(idEquip, 1)) return false;
+    eroe.equip ??= {};
+    const vecchio = eroe.equip[e.tipo];
+    if (vecchio) this.dai(vecchio, 1);
+    eroe.equip[e.tipo] = idEquip;
+    limitaAlMassimo(idEroe, eroe);
+    return true;
+  }
+
+  /** Toglie l'equipaggiamento di un tipo e lo rimette nello zaino. */
+  spoglia(idEroe: string, tipo: TipoEquip): void {
+    const eroe = this.d.eroi[idEroe];
+    const vecchio = eroe?.equip?.[tipo];
+    if (!vecchio) return;
+    delete eroe.equip![tipo];
+    this.dai(vecchio, 1);
+    limitaAlMassimo(idEroe, eroe);
   }
 
   /** Aiutanti disponibili (flag "aiutante:<id>"), al massimo 2 equipaggiati. */
@@ -140,7 +199,7 @@ class Stato {
   /** Cura completamente il gruppo (fonti, riposo). */
   curaTutti(): void {
     for (const [id, e] of Object.entries(this.d.eroi)) {
-      const s = statistiche(id, e.livello);
+      const s = statisticheEroe(id, e);
       e.pv = s.pv;
       e.pe = s.pe;
     }
@@ -212,7 +271,7 @@ function valida(x: unknown): DatiSalvataggio {
   if (!Array.isArray(d.gruppo) || d.gruppo.length === 0) throw new Error('Salvataggio senza gruppo.');
   const ids = PROTAGONISTI.map((p) => p.id);
   const inventario: Record<string, number> = {};
-  for (const [k, v] of Object.entries(d.inventario ?? {})) if (OGGETTI[k] && typeof v === 'number' && v > 0) inventario[k] = Math.floor(v);
+  for (const [k, v] of Object.entries(d.inventario ?? {})) if ((OGGETTI[k] || EQUIPAGGIAMENTO[k]) && typeof v === 'number' && v > 0) inventario[k] = Math.floor(v);
   return {
     versione: 1,
     mappa: d.mappa,
@@ -231,6 +290,7 @@ function valida(x: unknown): DatiSalvataggio {
       carica: Number(d.aiuto?.carica) || 0,
       usi: typeof d.aiuto?.usi === 'object' && d.aiuto.usi ? d.aiuto.usi : {},
     },
+    tari: Math.max(0, Math.floor(Number(d.tari) || 0)),
   };
 }
 
@@ -245,19 +305,29 @@ function validaEroi(x: unknown): Record<string, StatoEroe> {
       continue;
     }
     const livello = livelloPer(e.esp);
-    const max = statistiche(p.id, livello);
+    // Equipaggiamento: si tengono solo oggetti esistenti, del tipo giusto e adatti all'eroe
+    const equip: Partial<Record<TipoEquip, string>> = {};
+    for (const t of TIPI_EQUIP) {
+      const id = e.equip?.[t];
+      if (typeof id === 'string' && EQUIPAGGIAMENTO[id]?.tipo === t && puoIndossare(p.id, id)) equip[t] = id;
+    }
+    const max = statisticheEroe(p.id, { livello, esp: e.esp, pv: 0, pe: 0, equip });
     const num = (v: unknown, def: number) => (typeof v === 'number' && isFinite(v) ? Math.max(0, Math.min(def, Math.round(v))) : def);
-    r[p.id] = { livello, esp: e.esp, pv: num(e.pv, max.pv), pe: num(e.pe, max.pe) };
+    r[p.id] = { livello, esp: e.esp, pv: num(e.pv, max.pv), pe: num(e.pe, max.pe), equip };
   }
   return r;
 }
 
 /** Riepilogo leggibile di un salvataggio, es. "Via Etnea - 0:12 - 4 eroi". */
-export function riepilogo(d: DatiSalvataggio): string {
+export function riepilogo(d: DatiSalvataggio, completo = false): string {
   const ore = Math.floor(d.tempo / 3600);
   const min = Math.floor((d.tempo % 3600) / 60);
   const nomeMappa = MAPPE[d.mappa]?.nome.replace('Catania - ', '') ?? d.mappa;
-  return `${nomeMappa.slice(0, 16)} ${ore}:${String(min).padStart(2, '0')}`;
+  const tempo = `${ore}:${String(min).padStart(2, '0')}`;
+  const perc = completamento(d).totale;
+  // Versione completa (schermata del titolo) o accorciata (righe degli slot)
+  if (completo) return `${nomeMappa}, tempo di gioco ${tempo}, completamento ${perc}%`;
+  return `${nomeMappa.slice(0, 14)} ${tempo} ${perc}%`;
 }
 
 export const stato = new Stato();

@@ -95,6 +95,25 @@
         "pantaloni": "ocra",
         "scarpe": "bianco"
       }
+    },
+    {
+      "id": "mastro_nino",
+      "nome": "Mastro Nino",
+      "aspetto": {
+        "altezza": 26,
+        "corporatura": "robusta",
+        "capelli": "calvo",
+        "coloreCapelli": "grigio_pietra",
+        "pelle": "pelle",
+        "occhiali": null,
+        "barba": true,
+        "vestito": "maglia",
+        "coloreVestito": "legno_scuro",
+        "dettaglio": "oro",
+        "righe": false,
+        "pantaloni": "basalto_scuro",
+        "scarpe": "contorno"
+      }
     }
   ],
   "speciali": [

@@ -92,7 +92,7 @@ export class Titolo extends Phaser.Scene {
     if (auto) {
       voci.push({
         testo: 'Continua',
-        descrizione: `Riprendi da dove eri rimasto: ${riepilogo(auto)}.`,
+        descrizione: `Riprendi da dove eri rimasto: ${riepilogo(auto, true)}.`,
         azione: () => {
           if (stato.carica(CHIAVE_AUTO)) avviaGioco(this, false);
         },

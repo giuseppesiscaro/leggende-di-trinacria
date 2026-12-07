@@ -1,7 +1,11 @@
 // Menu di pausa: gruppo, zaino, dizionario, salvataggi, opzioni.
 // Si apre con il pulsante ≡ (o ESC). Dal titolo si apre direttamente alla pagina "Carica".
 import Phaser from 'phaser';
-import { GLOSSARIO, OGGETTI, PROTAGONISTI, nomeDi } from '../dati';
+import { EQUIPAGGIAMENTO, GLOSSARIO, NEGOZI, OGGETTI, PROTAGONISTI, nomeDi, nomeOggetto, prezzoDi } from '../dati';
+import { TIPI_EQUIP, puoIndossare, statisticheEroe, type StatoEroe } from '../battaglia/progressione';
+import type { Statistiche } from '../battaglia/motore';
+import type { TipoEquip } from '../tipi';
+import { completamento } from '../sistemi/completamento';
 import { testo } from '../grafica/font';
 import { ritratto } from '../grafica/ritratti';
 import { audio } from '../sistemi/audio';
@@ -13,6 +17,27 @@ import type { Mappa } from './Mappa';
 
 const NOMI_DIFFICOLTA: Record<Difficolta, string> = { facile: 'Facile', normale: 'Normale', difficile: 'Difficile' };
 const NOMI_VELOCITA = { lenta: 'Lenta', normale: 'Normale', veloce: 'Veloce' } as const;
+const NOMI_TIPO: Record<TipoEquip, string> = { arma: 'Arma', armatura: 'Armatura', accessorio: 'Accessorio' };
+const SIGLE: Record<keyof Statistiche, string> = { pv: 'PV', pe: 'PE', att: 'ATT', mag: 'MAG', dif: 'DIF', vel: 'VEL' };
+
+/** "ATT+4 VEL+1" */
+function testoBonus(b: Partial<Statistiche>): string {
+  return (Object.keys(SIGLE) as (keyof Statistiche)[])
+    .filter((k) => b[k])
+    .map((k) => `${SIGLE[k]}${b[k]! > 0 ? '+' : ''}${b[k]}`)
+    .join(' ');
+}
+
+/** Come cambiano le statistiche di un eroe indossando un oggetto: "MAG 18>22 PE 30>36". */
+function confronto(idEroe: string, e: StatoEroe, idEquip: string | null, tipo: TipoEquip): string {
+  const prima = statisticheEroe(idEroe, e);
+  const prova: StatoEroe = { ...e, equip: { ...e.equip } };
+  if (idEquip) prova.equip![tipo] = idEquip;
+  else delete prova.equip![tipo];
+  const dopo = statisticheEroe(idEroe, prova);
+  const diff = (Object.keys(SIGLE) as (keyof Statistiche)[]).filter((k) => prima[k] !== dopo[k]).map((k) => `${SIGLE[k]} ${prima[k]}>${dopo[k]}`);
+  return diff.length ? diff.join(' ') : 'nessun cambiamento';
+}
 
 /** Una voce di menu con la sua azione e la descrizione mostrata in basso. */
 interface Voce extends VoceLista {
@@ -29,6 +54,8 @@ interface Pagina {
 
 export class MenuPausa extends Phaser.Scene {
   private daTitolo = false;
+  /** Se aperto da un negozio: id del negozio (alla chiusura si torna al dialogo). */
+  private negozio: string | null = null;
   private pila: Pagina[] = [];
   private oggetti: Phaser.GameObjects.GameObject[] = [];
   private lista: Lista | null = null;
@@ -40,8 +67,9 @@ export class MenuPausa extends Phaser.Scene {
     super('MenuPausa');
   }
 
-  init(dati: { daTitolo?: boolean }): void {
+  init(dati: { daTitolo?: boolean; negozio?: string }): void {
     this.daTitolo = !!dati.daTitolo;
+    this.negozio = dati.negozio ?? null;
     this.pila = [];
     this.oggetti = [];
     this.lista = null;
@@ -64,6 +92,7 @@ export class MenuPausa extends Phaser.Scene {
     });
 
     if (this.daTitolo) this.apri(this.paginaCarica());
+    else if (this.negozio) this.apri(this.paginaNegozio(this.negozio));
     else this.apri(this.paginaPrincipale());
   }
 
@@ -84,6 +113,11 @@ export class MenuPausa extends Phaser.Scene {
   }
 
   private chiudi(): void {
+    if (this.negozio) {
+      this.scene.stop();
+      this.game.events.emit('negozio-chiuso');
+      return;
+    }
     if (this.daTitolo) {
       this.scene.stop();
       this.scene.resume('Titolo');
@@ -196,7 +230,17 @@ export class MenuPausa extends Phaser.Scene {
       titolo: 'Menu',
       voci: () => [
         { testo: 'Gruppo', descrizione: 'Chi viaggia con te. Puoi scegliere chi cammina davanti.', azione: () => this.apri(this.paginaGruppo()) },
-        { testo: 'Zaino', destra: String(Object.keys(stato.d.inventario).length), descrizione: 'Gli oggetti che hai raccolto.', azione: () => this.apri(this.paginaZaino()) },
+        { testo: 'Zaino', destra: `${stato.d.tari} tarì`, descrizione: 'Gli oggetti che hai raccolto e i tarì (le monete) che hai in tasca.', azione: () => this.apri(this.paginaZaino()) },
+        { testo: 'Equipaggia', descrizione: 'Armi, armature e accessori: rendono più forti i personaggi. Si comprano all\'armeria.', azione: () => this.apri(this.paginaEquipEroi()) },
+        {
+          testo: 'Mappa',
+          destra: `${completamento(stato.d).totale}%`,
+          descrizione: 'La Sicilia: dove sei, dove sei stato, cosa fare adesso e quanto hai completato del gioco.',
+          azione: () => {
+            this.scene.launch('MappaMondo');
+            this.scene.pause();
+          },
+        },
         { testo: 'Dizionario', destra: String(stato.d.glossario.length), descrizione: 'Le parole siciliane che hai imparato.', azione: () => this.apri(this.paginaDizionario()) },
         { testo: 'Salva', descrizione: 'Salva in uno dei 3 slot, oppure su un file. Il gioco salva anche da solo.', azione: () => this.apri(this.paginaSalva()) },
         { testo: 'Carica', descrizione: 'Riprendi una partita salvata.', azione: () => this.apri(this.paginaCarica()) },
@@ -225,7 +269,7 @@ export class MenuPausa extends Phaser.Scene {
             testo: nomeDi(id),
             destra: i === 0 ? 'Davanti' : undefined,
             icona: chiave ? { chiave, scala: 0.5 } : undefined,
-            descrizione: `${def?.classe ?? ''}. ${i === 0 ? 'Cammina davanti al gruppo.' : 'Tocca per farla/o camminare davanti.'}`,
+            descrizione: `${def?.classe ?? ''}, livello ${stato.d.eroi[id].livello}. ${this.riassuntoStat(id)}. ${i === 0 ? 'Cammina davanti.' : 'Tocca: cammina davanti.'}`,
             azione: () => {
               if (i === 0) return;
               const g = stato.d.gruppo;
@@ -244,15 +288,199 @@ export class MenuPausa extends Phaser.Scene {
     return {
       titolo: 'Zaino',
       voci: () => {
-        const voci: Voce[] = Object.entries(stato.d.inventario)
-          .filter(([, n]) => n > 0)
-          .map(([id, n]) => ({
-            testo: OGGETTI[id]?.nome ?? id,
+        const voci: Voce[] = [
+          { testo: 'Tarì', destra: String(stato.d.tari), descrizione: 'Le monete dell\'antico Regno di Sicilia. Le lasciano i nemici quando tornano buoni.', azione: () => {} },
+        ];
+        for (const [id, n] of Object.entries(stato.d.inventario)) {
+          if (n <= 0) continue;
+          const eq = EQUIPAGGIAMENTO[id];
+          voci.push({
+            testo: nomeOggetto(id),
             destra: `x${n}`,
-            descrizione: OGGETTI[id]?.descrizione ?? '',
+            descrizione: eq ? `${NOMI_TIPO[eq.tipo]}: ${testoBonus(eq.bonus)}. ${eq.descrizione}` : OGGETTI[id]?.descrizione ?? '',
             azione: () => {},
+          });
+        }
+        if (voci.length === 1) voci.push({ testo: 'Lo zaino è vuoto', disabilitata: true, descrizione: 'Cerca nei forzieri e parla con tutti!' });
+        return voci;
+      },
+    };
+  }
+
+  /** "PV 40/52 ATT 12 MAG 6 DIF 8 VEL 14" */
+  private riassuntoStat(id: string): string {
+    const e = stato.d.eroi[id];
+    const m = statisticheEroe(id, e);
+    return `PV ${e.pv}/${m.pv} PE ${e.pe}/${m.pe} ATT ${m.att} MAG ${m.mag} DIF ${m.dif} VEL ${m.vel}`;
+  }
+
+  // ---------- Equipaggiamento ----------
+
+  private paginaEquipEroi(): Pagina {
+    return {
+      titolo: 'Equipaggia',
+      voci: () =>
+        stato.d.gruppo.map((id) => {
+          const chiave = ritratto(this, id);
+          return {
+            testo: nomeDi(id),
+            icona: chiave ? { chiave, scala: 0.5 } : undefined,
+            descrizione: this.riassuntoStat(id),
+            azione: () => this.apri(this.paginaEquipSlot(id)),
+          };
+        }),
+    };
+  }
+
+  private paginaEquipSlot(idEroe: string): Pagina {
+    return {
+      titolo: nomeDi(idEroe),
+      voci: () =>
+        TIPI_EQUIP.map((t) => {
+          const id = stato.d.eroi[idEroe].equip?.[t];
+          const eq = id ? EQUIPAGGIAMENTO[id] : undefined;
+          return {
+            testo: `${NOMI_TIPO[t]}: ${eq ? eq.nome : '-'}`,
+            descrizione: eq ? `${testoBonus(eq.bonus)}. ${eq.descrizione}` : `Nessun${t === 'armatura' ? 'a' : ''} ${NOMI_TIPO[t].toLowerCase()}. Tocca per sceglierne uno dallo zaino.`,
+            azione: () => this.apri(this.paginaEquipScelta(idEroe, t)),
+          };
+        }),
+    };
+  }
+
+  private paginaEquipScelta(idEroe: string, tipo: TipoEquip): Pagina {
+    return {
+      titolo: NOMI_TIPO[tipo],
+      voci: () => {
+        const e = stato.d.eroi[idEroe];
+        const voci: Voce[] = Object.keys(stato.d.inventario)
+          .filter((id) => EQUIPAGGIAMENTO[id]?.tipo === tipo && puoIndossare(idEroe, id))
+          .map((id) => ({
+            testo: EQUIPAGGIAMENTO[id].nome,
+            destra: `x${stato.d.inventario[id]}`,
+            descrizione: `${confronto(idEroe, e, id, tipo)}. ${EQUIPAGGIAMENTO[id].descrizione}`,
+            azione: () => {
+              stato.equipaggia(idEroe, id);
+              audio.effetto('conferma');
+              this.indietro();
+            },
           }));
-        if (voci.length === 0) voci.push({ testo: 'Lo zaino è vuoto', disabilitata: true, descrizione: 'Cerca nei forzieri e parla con tutti!' });
+        if (e.equip?.[tipo]) {
+          voci.push({
+            testo: 'Togli',
+            descrizione: `Rimette ${EQUIPAGGIAMENTO[e.equip[tipo]!].nome} nello zaino. ${confronto(idEroe, e, null, tipo)}.`,
+            azione: () => {
+              stato.spoglia(idEroe, tipo);
+              this.indietro();
+            },
+          });
+        }
+        if (voci.length === 0) voci.push({ testo: 'Niente da indossare', disabilitata: true, descrizione: `Nello zaino non c'è niente di adatto a ${nomeDi(idEroe)}. Passa dall'armeria in piazza!` });
+        return voci;
+      },
+    };
+  }
+
+  // ---------- Negozio ----------
+
+  private paginaNegozio(idNegozio: string): Pagina {
+    const n = NEGOZI[idNegozio];
+    return {
+      titolo: n.nome.length > 20 ? 'Negozio' : n.nome,
+      voci: () => [
+        { testo: 'Compra', destra: `${stato.d.tari} tarì`, descrizione: `${n.nome}. Hai ${stato.d.tari} tarì.`, azione: () => this.apri(this.paginaCompra(idNegozio)) },
+        { testo: 'Vendi', descrizione: 'Rivendi quello che non ti serve, a metà prezzo. (Ciò che è indossato non si vende: prima toglilo.)', azione: () => this.apri(this.paginaVendi()) },
+        { testo: 'Equipaggia', descrizione: 'Prova subito quello che hai comprato.', azione: () => this.apri(this.paginaEquipEroi()) },
+        { testo: 'Esci', descrizione: 'Arrivederci!', azione: () => this.chiudi() },
+      ],
+    };
+  }
+
+  /** Descrizione di un articolo in vendita: effetto e confronto per chi lo può usare. */
+  private descrizioneArticolo(id: string): string {
+    const eq = EQUIPAGGIAMENTO[id];
+    if (!eq) return OGGETTI[id]?.descrizione ?? '';
+    const chi = stato.d.gruppo.filter((g) => puoIndossare(g, id));
+    const confr = chi.map((g) => `${nomeDi(g)}: ${confronto(g, stato.d.eroi[g], id, eq.tipo)}`).join('. ');
+    const perChi = eq.chi ? `Solo per ${eq.chi.map(nomeDi).join(', ')}.` : 'Per tutti.';
+    return `${NOMI_TIPO[eq.tipo]} ${testoBonus(eq.bonus)}. ${perChi} ${confr || eq.descrizione}`;
+  }
+
+  private paginaCompra(idNegozio: string): Pagina {
+    return {
+      titolo: `Hai ${stato.d.tari} tarì`,
+      voci: () =>
+        NEGOZI[idNegozio].merce
+          .filter((m) => !m.condizione || stato.condizione(m.condizione))
+          .map((m) => {
+            const prezzo = prezzoDi(m.id);
+            const n = stato.d.inventario[m.id] ?? 0;
+            return {
+              testo: nomeOggetto(m.id),
+              destra: String(prezzo),
+              disabilitata: stato.d.tari < prezzo,
+              descrizione: `${this.descrizioneArticolo(m.id)}${n ? ` (Nello zaino: ${n})` : ''}`,
+              azione: () => this.compra(m.id),
+            };
+          }),
+    };
+  }
+
+  private compra(id: string): void {
+    const prezzo = prezzoDi(id);
+    this.conferma(`Comprare ${nomeOggetto(id)} per ${prezzo} tarì? Ne hai ${stato.d.tari}.`, 'Sì, lo compro', () => {
+      if (!stato.compra(id)) {
+        this.avviso('Non hai abbastanza tarì!');
+        return;
+      }
+      audio.effetto('forziere');
+      stato.salvaAuto();
+      this.pila[this.pila.length - 1].titolo = `Hai ${stato.d.tari} tarì`;
+      const eq = EQUIPAGGIAMENTO[id];
+      const chi = eq ? stato.d.gruppo.filter((g) => puoIndossare(g, id)) : [];
+      if (chi.length === 0) {
+        this.disegna();
+        return;
+      }
+      // Equipaggiarlo subito?
+      this.apri({
+        titolo: 'Indossarlo ora?',
+        voci: () => [
+          ...chi.map((g) => ({
+            testo: nomeDi(g),
+            descrizione: confronto(g, stato.d.eroi[g], id, eq!.tipo),
+            azione: () => {
+              stato.equipaggia(g, id);
+              audio.effetto('conferma');
+              stato.salvaAuto();
+              this.indietro();
+            },
+          })),
+          { testo: 'Più tardi', descrizione: 'Resta nello zaino. Si indossa dal menu: Equipaggia.', azione: () => this.indietro() },
+        ],
+      });
+    });
+  }
+
+  private paginaVendi(): Pagina {
+    return {
+      titolo: 'Vendi',
+      voci: () => {
+        const voci: Voce[] = Object.entries(stato.d.inventario)
+          .filter(([id, n]) => n > 0 && prezzoDi(id) > 0)
+          .map(([id, n]) => ({
+            testo: nomeOggetto(id),
+            destra: `${Math.floor(prezzoDi(id) / 2)} x${n}`,
+            descrizione: `Lo rivendi per ${Math.floor(prezzoDi(id) / 2)} tarì.`,
+            azione: () =>
+              this.conferma(`Vendere ${nomeOggetto(id)} per ${Math.floor(prezzoDi(id) / 2)} tarì?`, 'Sì, vendi', () => {
+                stato.vendi(id);
+                audio.effetto('forziere');
+                stato.salvaAuto();
+                this.disegna();
+              }),
+          }));
+        if (voci.length === 0) voci.push({ testo: 'Niente da vendere', disabilitata: true, descrizione: 'Gli oggetti di trama non si vendono.' });
         return voci;
       },
     };

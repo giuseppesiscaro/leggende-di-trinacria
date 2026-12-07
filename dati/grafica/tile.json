@@ -701,6 +701,70 @@
         "aaaaaaaaaaaaaaaa",
         "gaaaaaaaaaaaaaag"
       ]
+    },
+    "insegna_armeria": {
+      "solido": true,
+      "disegno": [
+        "WWWWWWWWWWWWWWWW",
+        "wwwwwwwwwwwwwwww",
+        "YYYYYYYYYYYYYYYY",
+        "yyyKyyyyyyyyKyyy",
+        "yySSSSSSSSSSSSyy",
+        "yySssssssslssSyy",
+        "yySserresslssSyy",
+        "yySsreersslssSyy",
+        "yySsrRRrsslssSyy",
+        "yySsrrrrseeesSyy",
+        "yySssrrsssSssSyy",
+        "yySsssssssessSyy",
+        "yySSSSSSSSSSSSyy",
+        "yyyyyyyyyYyyyyyy",
+        "yyyyyyyyyyyyyyyy",
+        "YYYYYYYYYYYYYYYY"
+      ]
+    },
+    "bancone_legno": {
+      "solido": true,
+      "bancone": true,
+      "disegno": [
+        "ssssssssSsssssss",
+        "ssssssssSsssssss",
+        "ssssssssSsssssss",
+        "SSSSSSSSSSSSSSSS",
+        "ssssssssssssssss",
+        "sssssssssssYssss",
+        "ssssYsssssssssss",
+        "sssssssessssssss",
+        "ssssssssssssssss",
+        "ssssssssssssssss",
+        "KSSSKSSSKSSSKSSS",
+        "KSSSKSSSKSSSKSSS",
+        "KSSSKSSSKSSSKSSS",
+        "KSSSKSSSKSSSKSSS",
+        "kkkkkkkkkkkkkkkk",
+        "SSSSSSSSSSSSSSSS"
+      ]
+    },
+    "rastrelliera": {
+      "solido": true,
+      "disegno": [
+        "SSSSSSSSSSSSSSSS",
+        "sssssssssssssssS",
+        "RRRRRRRRRRRRRRRR",
+        "rSSeSSSSSSSSeSSr",
+        "rrrlrrarrlrRarrr",
+        "rrrlrrarrlrRarrr",
+        "rrrlrrarrlrRarrr",
+        "rrrlrrarrlrRarrr",
+        "rrrlrrarrlrRarrr",
+        "rreleeaeeleeaerr",
+        "RRRSRRSRRSRRSRRR",
+        "sssSssSssSssSsss",
+        "sSSSSSSSSSSSSSSs",
+        "ssssssssssssssss",
+        "SSSSSSSSSSSSSSSS",
+        "kkkkkkkkkkkkkkkk"
+      ]
     }
   }
 }

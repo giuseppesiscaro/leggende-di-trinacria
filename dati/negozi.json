@@ -1,0 +1,25 @@
+{
+ "_nota": "Negozi. merce: oggetti (da oggetti.json) o equipaggiamento (da equipaggiamento.json). condizione (facoltativa): la merce compare solo se è vera, es. dopo un capitolo. Il prezzo del cibo è in 'prezzi'.",
+ "prezzi": { "arancino": 15, "granita": 20, "cannolo": 40, "brioche": 30 },
+ "negozi": {
+  "armeria": {
+   "nome": "Armeria di Mastro Nino",
+   "merce": [
+    { "id": "bastone_ulivo" }, { "id": "fionda_carrubo" }, { "id": "pallone_cuoio" }, { "id": "ferri_argento" },
+    { "id": "gilet_lino" }, { "id": "mantello_madonie" }, { "id": "coppola" }, { "id": "spilla_moro" },
+    { "id": "arancino" }, { "id": "granita" },
+    { "id": "bacchetta_ossidiana", "condizione": "capitolo1_fine" }, { "id": "pugnale_corallo", "condizione": "capitolo1_fine" },
+    { "id": "pallone_rossazzurro", "condizione": "capitolo1_fine" }, { "id": "cappuccio_corno", "condizione": "capitolo1_fine" },
+    { "id": "corazza_pupo", "condizione": "capitolo1_fine" }, { "id": "trinacria_argento", "condizione": "capitolo1_fine" },
+    { "id": "cannolo", "condizione": "capitolo1_fine" }
+   ]
+  },
+  "bottega_trezza": {
+   "nome": "Bottega di Za' Concetta",
+   "merce": [
+    { "id": "arancino" }, { "id": "granita" }, { "id": "cannolo" }, { "id": "brioche" },
+    { "id": "conchiglia_trezza" }, { "id": "mantello_madonie" }, { "id": "trinacria_argento" }
+   ]
+  }
+ }
+}

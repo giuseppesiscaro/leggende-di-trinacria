@@ -1,0 +1,150 @@
+{
+ "_nota": "Mappa della Sicilia nel menu. luoghi: x,y in pixel sullo sprite 'sicilia'; mappe: le zone del gioco che appartengono al luogo (il luogo è 'visitato' se ci sei stato). capitolo: in quale capitolo si visita. obiettivi: il primo la cui condizione è vera viene mostrato (dall'alto verso il basso). completamento: 'capitoli' sono i flag di fine capitolo (storia = pesoStoria %), il resto (forzieri, dizionario, aiutanti) vale pesoExtra %.",
+ "luoghi": [
+  {
+   "id": "catania",
+   "nome": "Catania",
+   "x": 128,
+   "y": 71,
+   "capitolo": 1,
+   "mappe": [
+    "catania",
+    "via_etnea",
+    "bottega_pupi",
+    "armeria",
+    "sotterranei"
+   ]
+  },
+  {
+   "id": "aci_trezza",
+   "nome": "Aci Trezza",
+   "x": 133,
+   "y": 66,
+   "capitolo": 2,
+   "mappe": [
+    "aci_trezza",
+    "scogliera"
+   ]
+  },
+  {
+   "id": "taormina",
+   "nome": "Taormina",
+   "x": 137,
+   "y": 53,
+   "capitolo": 3,
+   "mappe": []
+  },
+  {
+   "id": "stretto",
+   "nome": "Stretto di Messina",
+   "x": 151,
+   "y": 34,
+   "capitolo": 4,
+   "mappe": []
+  },
+  {
+   "id": "fondali",
+   "nome": "I fondali",
+   "x": 157,
+   "y": 48,
+   "capitolo": 5,
+   "mappe": []
+  },
+  {
+   "id": "eolie",
+   "nome": "Isole Eolie",
+   "x": 121,
+   "y": 20,
+   "capitolo": 6,
+   "mappe": []
+  },
+  {
+   "id": "siracusa",
+   "nome": "Siracusa",
+   "x": 137,
+   "y": 93,
+   "capitolo": 7,
+   "mappe": []
+  },
+  {
+   "id": "etna",
+   "nome": "Etna",
+   "x": 123,
+   "y": 56,
+   "capitolo": 8,
+   "mappe": []
+  }
+ ],
+ "obiettivi": [
+  {
+   "condizione": "capitolo2_fine",
+   "testo": "Torna da U Liotru a Catania: il capitolo 3 arriverà presto!"
+  },
+  {
+   "condizione": "polifemo_amico",
+   "testo": "Polifemo è dalla vostra parte! Torna dai pescatori di Aci Trezza."
+  },
+  {
+   "condizione": "aiutante:ciro",
+   "testo": "Sali sulla scogliera a nord e trova Polifemo."
+  },
+  {
+   "condizione": "arrivati_trezza",
+   "testo": "Parla con i pescatori di Aci Trezza: cosa sta succedendo?"
+  },
+  {
+   "condizione": "capitolo1_fine",
+   "testo": "Parla con U Liotru: vi porterà ad Aci Trezza. (Prima, magari, un salto all'armeria!)"
+  },
+  {
+   "condizione": "turbine_sconfitto",
+   "testo": "Torna da U Liotru in piazza del Duomo e mostragli la scaglia."
+  },
+  {
+   "condizione": "aiutante:sole",
+   "testo": "Raggiungi il fondo dei sotterranei: c'è qualcosa che soffia..."
+  },
+  {
+   "condizione": "torce_accese",
+   "testo": "Esplora i sotterranei. Qualcuno sta uggiolando, a sinistra del fiume..."
+  },
+  {
+   "condizione": "sotterranei_aperti",
+   "testo": "Scendi la scala accanto alla fontana dell'elefante."
+  },
+  {
+   "condizione": "richiamo_liotru",
+   "testo": "Torna in piazza del Duomo: U Liotru vi aspetta!"
+  },
+  {
+   "condizione": "tutti",
+   "testo": "Il gruppo è completo! Succede qualcosa..."
+  },
+  {
+   "condizione": "!tutti",
+   "testo": "Trova i tuoi cugini Antonio, Carla e Isabella. Una è in Via Etnea, a nord della piazza."
+  }
+ ],
+ "completamento": {
+  "capitoli": [
+   "capitolo1_fine",
+   "capitolo2_fine",
+   "capitolo3_fine",
+   "capitolo4_fine",
+   "capitolo5_fine",
+   "capitolo6_fine",
+   "capitolo7_fine",
+   "capitolo8_fine"
+  ],
+  "aiutantiTotali": [
+   "sole",
+   "ciro",
+   "zio_ale",
+   "zia_sarah",
+   "zia_vale",
+   "zio_peppe"
+  ],
+  "pesoStoria": 80,
+  "pesoExtra": 20
+ }
+}

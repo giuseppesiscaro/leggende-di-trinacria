@@ -1,7 +1,7 @@
 // Scena di esplorazione: mappa a tile, gruppo, NPC, forzieri, uscite verso altre mappe.
 import Phaser from 'phaser';
 import { TILE } from '../config';
-import { MAPPE, OGGETTI, TILE as DEF_TILE } from '../dati';
+import { MAPPE, OGGETTI, TILE as DEF_TILE, nomeOggetto } from '../dati';
 import { indiceTile, tileSolidi } from '../grafica/tile';
 import { testo } from '../grafica/font';
 import { hexDi } from '../grafica/palette';
@@ -191,6 +191,7 @@ export class Mappa extends Phaser.Scene {
     this.aggiornaCondizioni();
 
     audio.musica(m.musica ?? null);
+    stato.imposta(`visto:${m.id}`);
     stato.salvaAuto();
     const arrivo = m.allArrivo?.find((a) => stato.condizione(a.condizione));
     if (this.prova) {
@@ -587,7 +588,7 @@ export class Mappa extends Phaser.Scene {
     f.img.setTexture('forziere_aperto');
     audio.effetto('forziere');
     stato.salvaAuto();
-    const nome = OGGETTI[f.oggetto]?.nome ?? f.oggetto;
+    const nome = nomeOggetto(f.oggetto);
     this.mostraAvviso(`Hai trovato: ${nome} x${f.quantita}!`, 2200);
   }
 
@@ -610,6 +611,14 @@ export class Mappa extends Phaser.Scene {
   }
 
   private evento(nome: string): Promise<void> {
+    if (nome.startsWith('negozio:')) {
+      // Apre il negozio (pagine del menu); il dialogo riprende quando si esce.
+      return new Promise((r) => {
+        this.game.events.once('negozio-chiuso', () => r());
+        this.scene.launch('MenuPausa', { negozio: nome.slice(8) });
+        this.scene.bringToTop('MenuPausa');
+      });
+    }
     if (nome === 'terremoto') {
       this.cameras.main.shake(700, 0.012);
       return new Promise((r) => this.time.delayedCall(800, r));

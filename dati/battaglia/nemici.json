@@ -1,5 +1,5 @@
 {
- "_nota": "Nemici. statistiche a difficoltà Normale (Facile e Difficile le cambiano in automatico). debolezze: danni x1,5; resistenze: danni x0,5. abilita: id e probabilità di usarla nel suo turno (altrimenti attacca). oggetti: cosa può lasciare (probabilità 0-1). boss: resiste agli stordimenti e non si può fuggire. azioni: quante volte agisce per turno. sconfitta: frase quando torna buono.",
+ "_nota": "Nemici. statistiche a difficoltà Normale (Facile e Difficile le cambiano in automatico). debolezze: danni x1,5; resistenze: danni x0,5. abilita: id e probabilità di usarla nel suo turno (altrimenti attacca). oggetti: cosa può lasciare (probabilità 0-1). boss: resiste agli stordimenti e non si può fuggire. azioni: quante volte agisce per turno. tari: monete lasciate (un po' a caso). sconfitta: frase quando torna buono.",
  "nemici": {
   "lapillo": {
    "nome": "Lapillo",
@@ -33,7 +33,8 @@
      "probabilita": 0.15
     }
    ],
-   "sconfitta": "{nome} si raffredda e torna un sassolino."
+   "sconfitta": "{nome} si raffredda e torna un sassolino.",
+   "tari": 8
   },
   "vampata": {
    "nome": "Vampata",
@@ -66,7 +67,8 @@
      "probabilita": 0.2
     }
    ],
-   "sconfitta": "{nome} si sgonfia in una brezzolina fresca."
+   "sconfitta": "{nome} si sgonfia in una brezzolina fresca.",
+   "tari": 12
   },
   "scarrafuni": {
    "nome": "Scarrafuni",
@@ -96,7 +98,8 @@
      "probabilita": 0.12
     }
    ],
-   "sconfitta": "{nome} scappa via in un buco del muro."
+   "sconfitta": "{nome} scappa via in un buco del muro.",
+   "tari": 10
   },
   "pupo_stregato": {
    "nome": "Pupo stregato",
@@ -128,7 +131,8 @@
      "probabilita": 0.15
     }
    ],
-   "sconfitta": "L'incantesimo si spezza: {nome} torna un pupo normale e se ne va a casa da Mastro Turi."
+   "sconfitta": "L'incantesimo si spezza: {nome} torna un pupo normale e se ne va a casa da Mastro Turi.",
+   "tari": 15
   },
   "turbine": {
    "nome": "Turbine di Sabbia",
@@ -171,7 +175,8 @@
      "probabilita": 1
     }
    ],
-   "sconfitta": "Il Turbine si affloscia in un mucchietto di sabbia... che starnutisce e scappa via."
+   "sconfitta": "Il Turbine si affloscia in un mucchietto di sabbia... che starnutisce e scappa via.",
+   "tari": 120
   }
  }
 }

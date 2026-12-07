@@ -97,9 +97,17 @@ await tapRiga('MenuPausa', 0); await page.waitForTimeout(200); await shot('08-gr
 await tapRiga('MenuPausa', 1); await page.waitForTimeout(200); // Antonio davanti
 await shot('08b-gruppo-antonio-davanti');
 await page.keyboard.press('Escape'); await page.waitForTimeout(150);
-await tapRiga('MenuPausa', 2); await page.waitForTimeout(200); await shot('09-dizionario');
+// Ordine del menu: Gruppo, Zaino, Equipaggia, Mappa, Dizionario, Salva, Carica, Opzioni, Torna al titolo
+await tapRiga('MenuPausa', 2); await page.waitForTimeout(200); await shot('08c-equipaggia');
 await page.keyboard.press('Escape'); await page.waitForTimeout(150);
-await tapRiga('MenuPausa', 3); await page.waitForTimeout(200);
+await tapRiga('MenuPausa', 3); await page.waitForTimeout(400);
+ok(await page.evaluate(() => window.__trinacria.scene.isActive('MappaMondo')), 'mappa della Sicilia aperta');
+await shot('08d-mappa');
+await page.keyboard.press('Escape'); await page.waitForTimeout(300);
+ok(await page.evaluate(() => window.__trinacria.scene.isActive('MenuPausa') && !window.__trinacria.scene.isActive('MappaMondo')), 'mappa chiusa, menu ripreso');
+await tapRiga('MenuPausa', 4); await page.waitForTimeout(200); await shot('09-dizionario');
+await page.keyboard.press('Escape'); await page.waitForTimeout(150);
+await tapRiga('MenuPausa', 5); await page.waitForTimeout(200);
 await tapRiga('MenuPausa', 0); await page.waitForTimeout(200); await shot('10-salvato-slot1');
 await tapRiga('MenuPausa', 0); await page.waitForTimeout(200); // OK
 // Salva su file
@@ -113,7 +121,7 @@ await page.waitForTimeout(200);
 await shot('11-file');
 await tapRiga('MenuPausa', 0); await page.waitForTimeout(150);
 await page.keyboard.press('Escape'); await page.waitForTimeout(150);
-await tapRiga('MenuPausa', 5); await page.waitForTimeout(200); await shot('12-opzioni');
+await tapRiga('MenuPausa', 7); await page.waitForTimeout(200); await shot('12-opzioni');
 await tapRiga('MenuPausa', 2); await page.waitForTimeout(200); // comandi invertiti
 await page.keyboard.press('Escape'); await page.waitForTimeout(150);
 await page.keyboard.press('Escape'); await page.waitForTimeout(400);

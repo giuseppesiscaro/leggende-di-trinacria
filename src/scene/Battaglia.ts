@@ -3,7 +3,7 @@
 // i PV/PE di ognuno e i comandi (Attacca, Abilità, Oggetti, Difendi, Aiuto, Fuga).
 // Le regole stanno in src/battaglia/motore.ts: questa scena le "mette in scena".
 import Phaser from 'phaser';
-import { AIUTANTI_BATTAGLIA, CARICA_AIUTO, DATI_BATTAGLIA, NEMICI, OGGETTI } from '../dati';
+import { AIUTANTI_BATTAGLIA, CARICA_AIUTO, DATI_BATTAGLIA, NEMICI, OGGETTI, nomeOggetto } from '../dati';
 import {
   Battaglia as Motore,
   type Azione,
@@ -136,8 +136,8 @@ export class ScenaBattaglia extends Phaser.Scene implements Regia {
     kb.on('keydown-DOWN', () => this.lista?.giu());
     kb.on('keydown-LEFT', () => this.lista?.sinistra());
     kb.on('keydown-RIGHT', () => this.lista?.destra());
-    kb.on('keydown-ENTER', () => this.lista?.conferma());
-    kb.on('keydown-SPACE', () => {
+    // Invio e Spazio: confermano nel menu, altrimenti vanno avanti come un tocco.
+    const conferma = () => {
       if (this.lista) this.lista.conferma();
       else {
         this.fretta = true;
@@ -145,7 +145,9 @@ export class ScenaBattaglia extends Phaser.Scene implements Regia {
         this.attesaTocco = null;
         a?.();
       }
-    });
+    };
+    kb.on('keydown-ENTER', conferma);
+    kb.on('keydown-SPACE', conferma);
 
     audio.musica(this.dati.boss ? 'boss' : 'battaglia');
     this.cameras.main.flash(250, 255, 255, 255);
@@ -745,13 +747,20 @@ export class ScenaBattaglia extends Phaser.Scene implements Regia {
         await this.messaggioFinale(m);
       }
     }
+    // Tarì lasciati dai nemici (un po' a caso)
+    const tari = this.motore.nemici.reduce((t, n) => t + Math.round((NEMICI[n.id].tari ?? 0) * (0.8 + Math.random() * 0.4)), 0);
+    if (tari > 0) {
+      stato.dai('tari', tari);
+      audio.effetto('forziere');
+      await this.messaggioFinale(`Trovati ${tari} tarì! (In tasca: ${stato.d.tari})`);
+    }
     // Oggetti lasciati dai nemici e rubati
     const trovati = [...this.motore.bottino];
     for (const n of this.motore.nemici) for (const o of NEMICI[n.id].oggetti ?? []) if (Math.random() < o.probabilita) trovati.push(o.id);
     for (const id of trovati) {
       stato.dai(id, 1);
       audio.effetto('forziere');
-      await this.messaggioFinale(`Trovato: ${OGGETTI[id]?.nome ?? id}!`);
+      await this.messaggioFinale(`Trovato: ${nomeOggetto(id)}!`);
     }
     for (const m of msg) await this.messaggioFinale(m);
     this.fine('vittoria');

@@ -12,16 +12,21 @@ import capitolo1Json from '../dati/dialoghi/capitolo1.json';
 import cataniaJson from '../dati/mappe/catania.json';
 import viaEtneaJson from '../dati/mappe/via_etnea.json';
 import bottegaJson from '../dati/mappe/bottega_pupi.json';
+import armeriaJson from '../dati/mappe/armeria.json';
 import sotterraneiJson from '../dati/mappe/sotterranei.json';
 import eroiJson from '../dati/battaglia/eroi.json';
 import abilitaJson from '../dati/battaglia/abilita.json';
 import nemiciJson from '../dati/battaglia/nemici.json';
 import aiutantiJson from '../dati/battaglia/aiutanti.json';
+import equipJson from '../dati/equipaggiamento.json';
+import negoziJson from '../dati/negozi.json';
 import type { DatiBattaglia, DefAbilita, DefAiutante, DefNemico, Statistiche } from './battaglia/motore';
 import type {
   ColorePalette,
   DatiFont,
+  DefinizioneEquip,
   DefinizioneMappa,
+  DefinizioneNegozio,
   DefinizioneOggetto,
   DefinizionePersonaggio,
   DefinizioneSprite,
@@ -40,6 +45,20 @@ export const NPC = npcJson.personaggi as DefinizionePersonaggio[];
 export const SPECIALI = npcJson.speciali as PersonaggioSpeciale[];
 export const OGGETTI: Record<string, DefinizioneOggetto> = oggettiJson.oggetti as Record<string, DefinizioneOggetto>;
 export const GLOSSARIO: Record<string, string> = glossarioJson.parole;
+export const EQUIPAGGIAMENTO = equipJson.equipaggiamento as unknown as Record<string, DefinizioneEquip>;
+export const NEGOZI = negoziJson.negozi as unknown as Record<string, DefinizioneNegozio>;
+export const PREZZI_CIBO: Record<string, number> = negoziJson.prezzi;
+
+/** Nome leggibile di un oggetto, di un equipaggiamento o dei tarì. */
+export function nomeOggetto(id: string): string {
+  if (id === 'tari') return 'tarì';
+  return OGGETTI[id]?.nome ?? EQUIPAGGIAMENTO[id]?.nome ?? id;
+}
+
+/** Prezzo d'acquisto (cibo o equipaggiamento). */
+export function prezzoDi(id: string): number {
+  return EQUIPAGGIAMENTO[id]?.prezzo ?? PREZZI_CIBO[id] ?? 0;
+}
 export const DIALOGHI: Record<string, PassoDialogo[]> = {
   ...(capitolo1Json.dialoghi as unknown as Record<string, PassoDialogo[]>),
 };
@@ -48,6 +67,7 @@ export const MAPPE: Record<string, DefinizioneMappa> = {
   via_etnea: viaEtneaJson as unknown as DefinizioneMappa,
   sotterranei: sotterraneiJson as unknown as DefinizioneMappa,
   bottega_pupi: bottegaJson as unknown as DefinizioneMappa,
+  armeria: armeriaJson as unknown as DefinizioneMappa,
 };
 
 // ---------- Battaglia ----------

@@ -1086,6 +1086,143 @@
     "chi": "mastro_turi",
     "testo": "I pupi riposano. Ma stanotte li chiudo a chiave, non si sa mai."
    }
+  ],
+  "mastro_nino": [
+   {
+    "se": "nino_conosciuto",
+    "vai": "mastro_nino_negozio"
+   },
+   {
+    "chi": "mastro_nino",
+    "testo": "Benvenuti all'armeria! Mastro Nino, al vostro servizio. Spade, scudi, armature... e arancini."
+   },
+   {
+    "chi": "carla",
+    "testo": "Arancini? In un'armeria?"
+   },
+   {
+    "chi": "mastro_nino",
+    "testo": "Picciridda, una spada a stomaco vuoto non la regge nessuno.",
+    "glossa": [
+     "picciridda"
+    ]
+   },
+   {
+    "chi": "mastro_nino",
+    "testo": "Qui si paga in tarì. I mostri, quando tornano buoni, lasciano sempre qualche moneta."
+   },
+   {
+    "se": "!gruppo:antonio",
+    "vai": "mastro_nino_fine_intro"
+   },
+   {
+    "chi": "mastro_nino",
+    "testo": "Ah, e per te, picciotto, ho un pallone rossazzurro: quello del Catania!",
+    "glossa": [
+     "picciotti"
+    ]
+   },
+   {
+    "chi": "antonio",
+    "testo": "Ce l'avete giallorosso?"
+   },
+   {
+    "chi": "mastro_nino",
+    "testo": "...Giallorosso. A Catania. Ma mi vuoi far venire un colpo?"
+   },
+   {
+    "se": "gruppo:isabella",
+    "vai": "mastro_nino_isabella"
+   },
+   {
+    "vai": "mastro_nino_fine_intro"
+   }
+  ],
+  "mastro_nino_isabella": [
+   {
+    "chi": "isabella",
+    "testo": "Amo, non fare così, è un signore gentile."
+   },
+   {
+    "vai": "mastro_nino_fine_intro"
+   }
+  ],
+  "mastro_nino_fine_intro": [
+   {
+    "imposta": "nino_conosciuto"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Nel negozio puoi comprare, vendere e far indossare subito quello che compri. Più tardi lo trovi nel menu: Equipaggia."
+   },
+   {
+    "vai": "mastro_nino_negozio"
+   }
+  ],
+  "mastro_nino_negozio": [
+   {
+    "se": "capitolo1_fine",
+    "vai": "mastro_nino_merce_nuova"
+   },
+   {
+    "chi": "mastro_nino",
+    "testo": "Cosa vi serve, picciotti?",
+    "glossa": [
+     "picciotti"
+    ]
+   },
+   {
+    "evento": "negozio:armeria"
+   },
+   {
+    "chi": "mastro_nino",
+    "testo": "Tornate quando volete!"
+   }
+  ],
+  "mastro_nino_merce_nuova": [
+   {
+    "se": "nino_merce_vista",
+    "vai": "mastro_nino_negozio_2"
+   },
+   {
+    "imposta": "nino_merce_vista"
+   },
+   {
+    "chi": "mastro_nino",
+    "testo": "Ho sentito del Turbine nei sotterranei! Per eroi come voi è arrivata merce nuova: roba seria."
+   },
+   {
+    "vai": "mastro_nino_negozio_2"
+   }
+  ],
+  "mastro_nino_negozio_2": [
+   {
+    "evento": "negozio:armeria"
+   },
+   {
+    "chi": "mastro_nino",
+    "testo": "Mi raccomando: tornate interi!"
+   }
+  ],
+  "rastrelliera": [
+   {
+    "chi": "narratore",
+    "testo": "Spade di latta, scudi dipinti, perfino una lancia da paladino. Mastro Nino ha tutto."
+   },
+   {
+    "se": "gruppo:antonio",
+    "vai": "rastrelliera_antonio"
+   }
+  ],
+  "rastrelliera_antonio": [
+   {
+    "chi": "antonio",
+    "testo": "Una spada vera! Posso...?"
+   },
+   {
+    "chi": "mastro_nino",
+    "testo": "No."
+   }
   ]
  }
 }

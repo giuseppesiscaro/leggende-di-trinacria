@@ -147,6 +147,23 @@ export interface DefinizioneNemicoMappa {
   condizione?: string;
 }
 
+export type TipoEquip = 'arma' | 'armatura' | 'accessorio';
+
+export interface DefinizioneEquip {
+  nome: string;
+  tipo: TipoEquip;
+  /** Chi lo può usare (se manca: tutti). */
+  chi?: string[];
+  bonus: Partial<Record<'pv' | 'pe' | 'att' | 'mag' | 'dif' | 'vel', number>>;
+  prezzo: number;
+  descrizione: string;
+}
+
+export interface DefinizioneNegozio {
+  nome: string;
+  merce: { id: string; condizione?: string }[];
+}
+
 export interface DefinizioneOggetto {
   nome: string;
   tipo: 'cura' | 'energia' | 'chiave';

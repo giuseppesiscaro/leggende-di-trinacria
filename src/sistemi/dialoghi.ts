@@ -1,7 +1,7 @@
 // Interprete dei dialoghi scritti in dati/dialoghi/*.json.
 // Esegue i passi uno dopo l'altro; per mostrare testo e scelte usa un'"interfaccia"
 // (la scena Dialogo), così la logica resta separata dalla grafica.
-import { DIALOGHI, OGGETTI } from '../dati';
+import { DIALOGHI, nomeOggetto } from '../dati';
 import { stato } from './stato';
 
 export interface InterfacciaDialogo {
@@ -50,7 +50,7 @@ export async function eseguiDialogo(id: string, ui: InterfacciaDialogo): Promise
     if (p.dai) {
       const q = p.quantita ?? 1;
       stato.dai(p.dai, q);
-      const nome = OGGETTI[p.dai]?.nome ?? p.dai;
+      const nome = nomeOggetto(p.dai);
       await ui.battuta('narratore', `Hai ricevuto: ${nome} x${q}!`, []);
     }
     if (p.cura) {

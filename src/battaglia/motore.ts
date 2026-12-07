@@ -47,6 +47,8 @@ export interface DefNemico {
   debolezze?: Elemento[];
   resistenze?: Elemento[];
   esp: number;
+  /** Tarì lasciati quando torna buono. */
+  tari?: number;
   abilita?: { id: string; probabilita: number }[];
   oggetti?: { id: string; probabilita: number }[];
   boss?: boolean;

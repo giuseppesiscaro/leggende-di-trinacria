@@ -1,0 +1,20 @@
+{
+ "_nota": "Equipaggiamento. tipo: arma | armatura | accessorio (ogni eroe ne porta uno per tipo). chi: chi lo può usare (se manca: tutti). bonus: statistiche aggiunte (pv, pe, att, mag, dif, vel; anche negative). prezzo in tarì (si rivende a metà).",
+ "equipaggiamento": {
+  "bastone_ulivo": { "nome": "Bastone d'ulivo", "tipo": "arma", "chi": ["aurora"], "bonus": { "mag": 4 }, "prezzo": 60, "descrizione": "Legno di un ulivo di cent'anni. La magia ci scorre dentro come l'olio." },
+  "bacchetta_ossidiana": { "nome": "Bacchetta di ossidiana", "tipo": "arma", "chi": ["aurora"], "bonus": { "mag": 9, "pe": 6 }, "prezzo": 190, "descrizione": "Vetro nero di vulcano, dalle isole Eolie. Scotta un pochino." },
+  "fionda_carrubo": { "nome": "Fionda di carrubo", "tipo": "arma", "chi": ["carla"], "bonus": { "att": 3, "vel": 1 }, "prezzo": 60, "descrizione": "Ramo di carrubo e un elastico. Silenziosa come Carla quando non vuole parlare." },
+  "pugnale_corallo": { "nome": "Pugnaletto di corallo", "tipo": "arma", "chi": ["carla"], "bonus": { "att": 7, "vel": 2 }, "prezzo": 190, "descrizione": "Corallo rosso di Sciacca. Leggerissimo e velocissimo." },
+  "pallone_cuoio": { "nome": "Pallone di cuoio", "tipo": "arma", "chi": ["antonio"], "bonus": { "att": 4 }, "prezzo": 60, "descrizione": "Un pallone vero, di quelli di una volta. Pesa, ma colpisce forte." },
+  "pallone_rossazzurro": { "nome": "Pallone rossazzurro", "tipo": "arma", "chi": ["antonio"], "bonus": { "att": 8, "vel": 1 }, "prezzo": 190, "descrizione": "Con i colori del Catania. Antonio lo usa... ma solo perché è più forte. Dice lui." },
+  "ferri_argento": { "nome": "Ferri d'argento", "tipo": "arma", "chi": ["isabella"], "bonus": { "att": 2, "mag": 2 }, "prezzo": 60, "descrizione": "Ferri di cavallo d'argento per Cassatella. Portano fortuna e fanno 'clinc'." },
+  "cappuccio_corno": { "nome": "Cappuccio per il corno", "tipo": "arma", "chi": ["isabella"], "bonus": { "att": 4, "mag": 5 }, "prezzo": 190, "descrizione": "Un cappuccio dorato per il corno di Cassatella. Le cure brillano di più." },
+  "gilet_lino": { "nome": "Gilet di lino", "tipo": "armatura", "bonus": { "dif": 2 }, "prezzo": 40, "descrizione": "Fresco e leggero. Perfetto con questo caldo strano." },
+  "mantello_madonie": { "nome": "Mantello delle Madonie", "tipo": "armatura", "bonus": { "dif": 4, "pv": 8 }, "prezzo": 120, "descrizione": "Lana delle pecore delle Madonie. Tiene caldo anche quando non serve." },
+  "corazza_pupo": { "nome": "Corazza da pupo", "tipo": "armatura", "bonus": { "dif": 7, "pv": 15, "vel": -1 }, "prezzo": 260, "descrizione": "Latta lucida come quella dei paladini di Mastro Turi. Fa un po' di rumore quando corri." },
+  "coppola": { "nome": "Coppola", "tipo": "accessorio", "bonus": { "dif": 1, "vel": 1 }, "prezzo": 45, "descrizione": "Il berretto siciliano per eccellenza. Ti fa sembrare più grande (e più sveglio)." },
+  "spilla_moro": { "nome": "Spilla della Testa di Moro", "tipo": "accessorio", "bonus": { "mag": 2, "pe": 5 }, "prezzo": 90, "descrizione": "Come i vasi di ceramica di Caltagirone. Chi la porta ha più energia." },
+  "trinacria_argento": { "nome": "Trinacria d'argento", "tipo": "accessorio", "bonus": { "vel": 3, "pv": 5 }, "prezzo": 130, "descrizione": "Il simbolo della Sicilia: tre gambe che corrono. Indovina a cosa serve." },
+  "conchiglia_trezza": { "nome": "Conchiglia di Aci Trezza", "tipo": "accessorio", "bonus": { "dif": 2, "mag": 2, "pv": 6 }, "prezzo": 150, "descrizione": "Se l'avvicini all'orecchio senti il mare. E qualche volta un ciclope che piange." }
+ }
+}

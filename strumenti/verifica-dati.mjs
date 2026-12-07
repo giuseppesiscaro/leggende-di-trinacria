@@ -21,9 +21,13 @@ const abilita = leggi('dati/battaglia/abilita.json');
 const nemici = leggi('dati/battaglia/nemici.json');
 const aiutanti = leggi('dati/battaglia/aiutanti.json');
 const musica = leggi('dati/musica.json');
+const equip = leggi('dati/equipaggiamento.json');
+const negozi = leggi('dati/negozi.json');
 const dialoghi = {};
 for (const f of readdirSync('dati/dialoghi')) Object.assign(dialoghi, leggi(`dati/dialoghi/${f}`)?.dialoghi ?? {});
 if (errori.length) fine();
+// Oggetti validi in forzieri e dialoghi: oggetti, equipaggiamento e i tarì
+const esiste = (id) => id === 'tari' || !!oggetti.oggetti[id] || !!equip.equipaggiamento[id];
 
 const caratteri = new Set(palette.colori.map((c) => c.car));
 const nomi = new Set(palette.colori.map((c) => c.nome));
@@ -103,7 +107,7 @@ for (const file of readdirSync('dati/mappe')) {
     if (solido(n.x, n.y)) errori.push(`mappa ${file}: NPC "${n.id}" su un tile solido (${n.x},${n.y})`);
   }
   for (const f of m.forzieri ?? []) {
-    if (!oggetti.oggetti[f.oggetto]) errori.push(`mappa ${file}: forziere "${f.id}" contiene l'oggetto inesistente "${f.oggetto}"`);
+    if (!esiste(f.oggetto)) errori.push(`mappa ${file}: forziere "${f.id}" contiene l'oggetto inesistente "${f.oggetto}"`);
     if (solido(f.x, f.y)) errori.push(`mappa ${file}: forziere "${f.id}" su un tile solido`);
   }
   for (const i of m.interazioni ?? []) if (!dialoghi[i.dialogo]) errori.push(`mappa ${file}: interazione con il dialogo inesistente "${i.dialogo}"`);
@@ -136,7 +140,7 @@ for (const [id, passi] of Object.entries(dialoghi)) {
     for (const g of p.glossa ?? []) if (!(g in glossario.parole)) errori.push(`${dove}: parola "${g}" non nel glossario`);
     if (p.vai && !dialoghi[p.vai]) errori.push(`${dove}: "vai" verso il dialogo inesistente "${p.vai}"`);
     for (const s of p.scelta ?? []) if (s.vai && !dialoghi[s.vai]) errori.push(`${dove}: scelta verso il dialogo inesistente "${s.vai}"`);
-    if (p.dai && !oggetti.oggetti[p.dai]) errori.push(`${dove}: oggetto "${p.dai}" inesistente`);
+    if (p.dai && !esiste(p.dai)) errori.push(`${dove}: oggetto "${p.dai}" inesistente`);
     if (p.unisci && !personaggi.protagonisti.some((x) => x.id === p.unisci)) errori.push(`${dove}: "${p.unisci}" non è un protagonista`);
   });
 }
@@ -164,6 +168,25 @@ for (const [id, a] of Object.entries(aiutanti.aiutanti)) {
   if (!sprite.sprite[a.sprite]) errori.push(`aiutante ${id}: sprite inesistente "${a.sprite}"`);
   if (a.stato && !STATI.includes(a.stato.id)) errori.push(`aiutante ${id}: stato "${a.stato.id}" non valido`);
 }
+// Equipaggiamento e negozi
+const STAT = ['pv', 'pe', 'att', 'mag', 'dif', 'vel'];
+for (const [id, e] of Object.entries(equip.equipaggiamento)) {
+  if (!['arma', 'armatura', 'accessorio'].includes(e.tipo)) errori.push(`equipaggiamento ${id}: tipo "${e.tipo}" non valido`);
+  for (const k of Object.keys(e.bonus ?? {})) if (!STAT.includes(k)) errori.push(`equipaggiamento ${id}: statistica "${k}" non valida`);
+  for (const c of e.chi ?? []) if (!personaggi.protagonisti.some((p) => p.id === c)) errori.push(`equipaggiamento ${id}: "${c}" non è un protagonista`);
+  if (!(e.prezzo > 0)) errori.push(`equipaggiamento ${id}: prezzo mancante`);
+  if (oggetti.oggetti[id]) errori.push(`equipaggiamento ${id}: stesso id di un oggetto`);
+}
+for (const [id, n] of Object.entries(negozi.negozi)) {
+  for (const m of n.merce) {
+    if (!equip.equipaggiamento[m.id] && !oggetti.oggetti[m.id]) errori.push(`negozio ${id}: merce inesistente "${m.id}"`);
+    else if (!equip.equipaggiamento[m.id] && !(negozi.prezzi[m.id] > 0)) errori.push(`negozio ${id}: manca il prezzo di "${m.id}" in "prezzi"`);
+  }
+}
+for (const [id, passi] of Object.entries(dialoghi)) for (const p of passi) {
+  if (p.evento?.startsWith('negozio:') && !negozi.negozi[p.evento.slice(8)]) errori.push(`dialogo "${id}": negozio inesistente "${p.evento.slice(8)}"`);
+}
+
 // Musica: note scritte bene (es. A4:.5, C#5:1, -:2)
 for (const [id, b] of Object.entries(musica.brani)) {
   for (const t of ['melodia', 'basso']) {

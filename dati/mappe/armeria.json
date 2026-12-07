@@ -1,0 +1,73 @@
+{
+  "_nota": "Armeria di Mastro Nino, in piazza del Duomo. Si compra parlando con Mastro Nino da dietro il bancone.",
+  "id": "armeria",
+  "nome": "Armeria di Mastro Nino",
+  "legenda": {
+    "N": "muro_interno",
+    "R": "rastrelliera",
+    "k": "buio",
+    "p": "pavimento",
+    "z": "zerbino",
+    "B": "bancone_legno"
+  },
+  "righe": [
+    "NNNNNNNNNNNN",
+    "NNRRRNNRRRNN",
+    "kppppppppppk",
+    "kBBBBBBBpppk",
+    "kppppppppppk",
+    "kppppppppppk",
+    "kppppppppppk",
+    "kppppppppppk",
+    "kkkkkzzkkkkk"
+  ],
+  "inizio": {
+    "x": 5,
+    "y": 7,
+    "direzione": "su"
+  },
+  "decorazioni": [],
+  "uscite": [
+    {
+      "nome": "Piazza del Duomo",
+      "x1": 5,
+      "y1": 8,
+      "x2": 6,
+      "y2": 8,
+      "attivazione": "calpesta",
+      "verso": "catania",
+      "arrivo": {
+        "x": 21,
+        "y": 15,
+        "direzione": "giu"
+      }
+    }
+  ],
+  "interazioni": [
+    {
+      "x1": 2,
+      "y1": 1,
+      "x2": 9,
+      "y2": 1,
+      "dialogo": "rastrelliera"
+    }
+  ],
+  "npc": [
+    {
+      "id": "mastro_nino",
+      "x": 4,
+      "y": 2,
+      "direzione": "giu",
+      "dialogo": "mastro_nino"
+    }
+  ],
+  "forzieri": [
+    {
+      "id": "forziere_armeria",
+      "x": 10,
+      "y": 2,
+      "oggetto": "tari",
+      "quantita": 30
+    }
+  ]
+}

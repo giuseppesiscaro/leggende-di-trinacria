@@ -20,7 +20,8 @@
     "c": "cassette",
     "I": "insegna_pupi",
     "L": "lampione",
-    "E": "ingresso"
+    "E": "ingresso",
+    "A": "insegna_armeria"
   },
   "righe": [
     "TTTTTTDDDDDDDDDDDDT...TT",
@@ -36,8 +37,8 @@
     "TTTT...,........,...TTTT",
     "TTTT...,........,...TTTT",
     "TTTT...,..bbbb..,...TTTT",
-    "MFMF...,..bbbb..,...FMFM",
-    "FMPM...,........,...MPMF",
+    "MFMF...,..bbbb..,...FMAM",
+    "FMPM...,........,...MEMF",
     ".......,........,.......",
     ".......,........,.......",
     "....,,,,,,,,,,,,,,,,....",
@@ -122,6 +123,20 @@
         "direzione": "giu"
       },
       "condizione": "sotterranei_aperti"
+    },
+    {
+      "nome": "Armeria",
+      "x1": 21,
+      "y1": 14,
+      "x2": 21,
+      "y2": 14,
+      "attivazione": "calpesta",
+      "verso": "armeria",
+      "arrivo": {
+        "x": 5,
+        "y": 7,
+        "direzione": "su"
+      }
     }
   ],
   "interazioni": [
