@@ -765,6 +765,258 @@
         "SSSSSSSSSSSSSSSS",
         "kkkkkkkkkkkkkkkk"
       ]
+    },
+    "mare": {
+      "solido": true,
+      "disegno": [
+        "bbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbb",
+        "bbcccbbbbbbbbbbb",
+        "bbbbbbBbbbbbbccc",
+        "bbbbbbbbbbbbbbbb",
+        "bbbbbbbbbcccbbbb",
+        "bbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbBbbbb",
+        "bbbbcccbbbbbbbbb",
+        "bbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbcccb",
+        "bBbbbbbbbbbbbbbb",
+        "bbbbbbbcccbbbbbb",
+        "bbbbbbbbbbbbbbbb"
+      ]
+    },
+    "ciottoli": {
+      "solido": false,
+      "disegno": [
+        "gGGggggggKKGGggg",
+        "gKgggggggggKgggg",
+        "ggggggggggggggaa",
+        "gggggggaagggggKg",
+        "gggggggKgggggggg",
+        "gggggggggggggggg",
+        "ggggggggggaagggg",
+        "ggggggggggKggggg",
+        "ggggGGKKgggggggg",
+        "gggGKggKKgGGgggg",
+        "gggGGgGGggKggggg",
+        "gggKKgKKgggggggg",
+        "ggGGGGgggggKKggg",
+        "ggKgKgggKKgggaag",
+        "gggggKKggggggKKg",
+        "gggggggggggggggg"
+      ]
+    },
+    "scoglio": {
+      "solido": true,
+      "disegno": [
+        "bbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbb",
+        "bbcccbbbbbbbbbbb",
+        "bbbbbbgggKbbbccc",
+        "bbbbgaGGgggKbbbb",
+        "bbbgGGGGGgggKbbb",
+        "bbKgGGGGGgggKKbb",
+        "bbKggGGGggggKKbb",
+        "bbKgggggggggKKCb",
+        "bCKgggggggggKKbb",
+        "bbKKgggggggKKKbb",
+        "bbbKKKgggKKKKbbb",
+        "bbbbKKKKKKKKcCcb",
+        "bBCbbbKKKKbbbbbb",
+        "bbbbCbbcccbCbbbb",
+        "bbbbbbbbbbbbbbbb"
+      ]
+    },
+    "pontile": {
+      "solido": false,
+      "disegno": [
+        "SssssssssssssssS",
+        "SsssSssssssssssS",
+        "SKsssssssssSssKS",
+        "SSSSSSSSSSSSSSSS",
+        "SssssssssssssssS",
+        "SsssSssssssssssS",
+        "SssssssssssSsssS",
+        "SSSSSSSSSSSSSSSS",
+        "SssssssssssssssS",
+        "SsssSssssssssssS",
+        "SKsssssssssSssKS",
+        "SSSSSSSSSSSSSSSS",
+        "SssssssssssssssS",
+        "SsssSssssssssssS",
+        "SssssssssssSsssS",
+        "SSSSSSSSSSSSSSSS"
+      ]
+    },
+    "barca": {
+      "solido": true,
+      "disegno": [
+        "bbbbbbbbbbbbbbbb",
+        "bbbbbbbvvbbbbbbb",
+        "bbcccbleelbbbbbb",
+        "bbbbbkkeekkbbccc",
+        "bbbbkeesseekbbbb",
+        "bbbbkessssekbbbb",
+        "bbbbkessssekbbbb",
+        "bbbbeSSSSSSebbbb",
+        "bbbkeesssseekbbb",
+        "bbbbrrssssrrbbbb",
+        "bbbbkrssssrkbbbb",
+        "bbbbkSSSSSSkbbbb",
+        "bbbbkessssekcccb",
+        "bBbbbkessekbbbbb",
+        "bbbbbbkeekbbbbbb",
+        "bbbbbbbkkbbbbbbb"
+      ]
+    },
+    "parete_roccia": {
+      "solido": true,
+      "disegno": [
+        "GGGGGGGGGGGGGGGG",
+        "gKKgggGggggggggg",
+        "GgKgggggggGggggg",
+        "ggKggGgggggggggg",
+        "gggKgggggKKggggg",
+        "gggKggGgggKggggg",
+        "ggGKggggggKggggg",
+        "gggggggggggKgggg",
+        "gggggggggggKgggg",
+        "gggggKgGgggKgggg",
+        "gggggKggKgggKggg",
+        "gggggKggggggKggg",
+        "gGgGggKggKggKggg",
+        "ggggGgKgKggggKgg",
+        "ggggggKgggKggKGg",
+        "KKKKKKKKKKKKKKKK"
+      ]
+    },
+    "sentiero_roccia": {
+      "solido": false,
+      "disegno": [
+        "GGGGGGGGGGGGGGGG",
+        "GGGGGGGGGGGGGGGG",
+        "GGGGGGGGGGGGGGGG",
+        "GGGGGGGGGGaGGGGG",
+        "GGGGGaGaGGGaGaGG",
+        "GGGGGGgGGGGGGGaG",
+        "GGGGGGGgGGGGGGGG",
+        "GGGGggGGGGGaGGGg",
+        "aGaGGGGGGGGaGGaG",
+        "GGGGGGaGgGGGGGGG",
+        "GGGGGGGGGGGGGGGG",
+        "GGGGGGGGGGGGGaGG",
+        "GGGGGGGGaGGGGGGG",
+        "aGGGGGGGGGGGGGGG",
+        "GGGGgGGGgGGGGaGG",
+        "GGGGGGGGGGGGGGGG"
+      ]
+    },
+    "ficodindia": {
+      "solido": true,
+      "disegno": [
+        "GGGGGGGGGGGGGGGG",
+        "GGGGGGGGrGGGGGGG",
+        "GGGGGGGvvvGGGGGG",
+        "GGGGGGGvvvarGoGG",
+        "GGGoVrGVvVVvvVGG",
+        "GGGvvvgGVGvvvvaG",
+        "GGVvvvVgGVvvvvVG",
+        "GGVvvvVGGGvvlvGg",
+        "aGVlvvVGGGVVVVaG",
+        "GGGVVVaGgGGGGGGG",
+        "GGGGVGlvvvGGGGGG",
+        "GGGGGVvvvvVGGaGG",
+        "GGGGGVvvvvVGGGGG",
+        "aGGGGVvvvlVGGGGG",
+        "GGGGgGVVVVGGGaGG",
+        "GGGGGGGGGGGGGGGG"
+      ]
+    },
+    "reti": {
+      "solido": false,
+      "disegno": [
+        "gGGggggggKKGGggg",
+        "YKYgggYgYggKYgYg",
+        "ggoogYgggYgYgooY",
+        "ggggYggaagYgggKg",
+        "gggYgYgKgYgYgggY",
+        "YgYgggYgYgggYgYg",
+        "gYgggggYggaagYgg",
+        "YgYgggYoogKgYgYg",
+        "gggYGYKKgYgYgggY",
+        "gggGYggKKgYGgggg",
+        "gggYGYGGgYKYgggY",
+        "YgYKKgYKYgggYgYg",
+        "gYGGGGgYgggKKYgg",
+        "YgooKgYgYKggYoog",
+        "gggYgYKggYgYgKKY",
+        "gggggggggggggggg"
+      ]
+    },
+    "grotta": {
+      "solido": true,
+      "disegno": [
+        "GGGGGGGGGGGGGGGG",
+        "gKKgggGggggggggg",
+        "GgKgggggggGggggg",
+        "ggKggGgggggggggg",
+        "gggKgKKKKKKggggg",
+        "gggKgKKKKKKggggg",
+        "ggGKKKkkkkKKgggg",
+        "gggKKkkkkkkKKggg",
+        "gggKKkkkkkkKKggg",
+        "gggKkkkkkkkkKggg",
+        "gggKkkkkkkkkKggg",
+        "gggKkkkkkkkkKggg",
+        "gGKKkkkkkkkkKKgg",
+        "gggKkkkkkkkkKKgg",
+        "gggKkkkkkkkkKKGg",
+        "KKKKkkkkkkkkKKKK"
+      ]
+    },
+    "masso": {
+      "solido": true,
+      "disegno": [
+        "GGGGGGGGGGGGGGGG",
+        "GGGGGGGGGGGGGGGG",
+        "GGGGGGGGGGGGGGGG",
+        "GGGGGGGGGGaGGGGG",
+        "GGGGGkggggkaGaGG",
+        "GGGkGaaGGgggkGaG",
+        "GGkGGGGGGGgggkGG",
+        "GGkGGGGGGGgggkGg",
+        "akgGGGGGGGggggkG",
+        "GkggGGGGGgggggkG",
+        "GkkggggggggKgkkG",
+        "GGkgggggggKggkGG",
+        "GGkkggggggggkkGG",
+        "aGGkkkggggkkkGGG",
+        "GGGGgkkkkkkGGaGG",
+        "GGGGGGGGGGGGGGGG"
+      ]
+    },
+    "riva": {
+      "solido": true,
+      "disegno": [
+        "gGGggggggKKGGggg",
+        "gKgggggggggKgggg",
+        "ggggggggggggggaa",
+        "gggggggaagggggKg",
+        "gggggggKgggggggg",
+        "gggggggggggggggg",
+        "ggggggggggaagggg",
+        "ggggggggggKggggg",
+        "ggggGGKKgggggggg",
+        "CCCCCCCCCCCCCCCC",
+        "lCClCClCClCClCCl",
+        "bCbbCbbCbbCbbCbb",
+        "bbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbb"
+      ]
     }
   }
 }

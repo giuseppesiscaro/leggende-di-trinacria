@@ -9,11 +9,14 @@ import npcJson from '../dati/npc.json';
 import oggettiJson from '../dati/oggetti.json';
 import glossarioJson from '../dati/glossario.json';
 import capitolo1Json from '../dati/dialoghi/capitolo1.json';
+import capitolo2Json from '../dati/dialoghi/capitolo2.json';
 import cataniaJson from '../dati/mappe/catania.json';
 import viaEtneaJson from '../dati/mappe/via_etnea.json';
 import bottegaJson from '../dati/mappe/bottega_pupi.json';
 import armeriaJson from '../dati/mappe/armeria.json';
 import sotterraneiJson from '../dati/mappe/sotterranei.json';
+import aciTrezzaJson from '../dati/mappe/aci_trezza.json';
+import scoglieraJson from '../dati/mappe/scogliera.json';
 import eroiJson from '../dati/battaglia/eroi.json';
 import abilitaJson from '../dati/battaglia/abilita.json';
 import nemiciJson from '../dati/battaglia/nemici.json';
@@ -61,6 +64,7 @@ export function prezzoDi(id: string): number {
 }
 export const DIALOGHI: Record<string, PassoDialogo[]> = {
   ...(capitolo1Json.dialoghi as unknown as Record<string, PassoDialogo[]>),
+  ...(capitolo2Json.dialoghi as unknown as Record<string, PassoDialogo[]>),
 };
 export const MAPPE: Record<string, DefinizioneMappa> = {
   catania: cataniaJson as unknown as DefinizioneMappa,
@@ -68,6 +72,8 @@ export const MAPPE: Record<string, DefinizioneMappa> = {
   sotterranei: sotterraneiJson as unknown as DefinizioneMappa,
   bottega_pupi: bottegaJson as unknown as DefinizioneMappa,
   armeria: armeriaJson as unknown as DefinizioneMappa,
+  aci_trezza: aciTrezzaJson as unknown as DefinizioneMappa,
+  scogliera: scoglieraJson as unknown as DefinizioneMappa,
 };
 
 // ---------- Battaglia ----------

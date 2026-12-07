@@ -27,7 +27,7 @@ import type { Mappa } from './Mappa';
 export interface DatiAvvioBattaglia {
   nemici: string[];
   boss?: boolean;
-  sfondo?: 'sotterranei' | 'piazza';
+  sfondo?: 'sotterranei' | 'piazza' | 'mare';
   /** Copia dello stato prima della battaglia (per "Riprova"). */
   istantanea: string;
 }
@@ -183,8 +183,24 @@ export class ScenaBattaglia extends Phaser.Scene implements Regia {
     const muro = Phaser.Display.Color.HexStringToColor(hexDi('K')!).color;
     const chiaro = Phaser.Display.Color.HexStringToColor(hexDi('g')!).color;
     g.fillStyle(scuro, 1).fillRect(0, 0, W, this.scale.height);
+    const col = (c: string) => Phaser.Display.Color.HexStringToColor(hexDi(c)!).color;
     if (this.dati.sfondo === 'piazza') {
-      g.fillStyle(Phaser.Display.Color.HexStringToColor(hexDi('B')!).color, 1).fillRect(0, 20, W, this.yMsg - 20);
+      g.fillStyle(col('B'), 1).fillRect(0, 20, W, this.yMsg - 20);
+    } else if (this.dati.sfondo === 'mare') {
+      // Cielo, mare con le onde, faraglioni all'orizzonte e scoglio sotto i nemici
+      const orizzonte = 20 + Math.floor((this.yMsg - 20) * 0.35);
+      g.fillStyle(col('C'), 1).fillRect(0, 20, W, orizzonte - 20);
+      g.fillStyle(col('c'), 1).fillRect(0, orizzonte, W, this.yMsg - orizzonte);
+      g.fillStyle(col('K'), 1);
+      g.fillTriangle(W - 58, orizzonte, W - 48, orizzonte - 22, W - 38, orizzonte);
+      g.fillTriangle(W - 34, orizzonte, W - 27, orizzonte - 14, W - 20, orizzonte);
+      g.fillTriangle(18, orizzonte, 24, orizzonte - 9, 30, orizzonte);
+      g.fillStyle(col('C'), 1);
+      for (let y = orizzonte + 6, r = 0; y < this.yMsg; y += 8, r++) {
+        for (let x = (r % 2) * 14; x < W; x += 28) g.fillRect(x, y, 6, 1);
+      }
+      g.fillStyle(col('g'), 1).fillEllipse(W / 2, this.yNemici - 2, W - 10, 22);
+      g.fillStyle(col('K'), 1).fillEllipse(W / 2, this.yNemici + 2, W - 30, 10);
     } else {
       // Muro di pietra lavica dei sotterranei
       g.fillStyle(muro, 1).fillRect(0, 20, W, this.yMsg - 20);
@@ -333,7 +349,8 @@ export class ScenaBattaglia extends Phaser.Scene implements Regia {
       } else {
         const src = this.textures.get(c.sprite).getSourceImage();
         img = this.add.image(x, 3, c.sprite).setOrigin(0);
-        if (src.width >= 32) img.setScale(0.5);
+        // Sprite grandi (Guardiani): metà grandezza, solo la parte alta (es. Polifemo è alto 40)
+        if (src.width >= 32) img.setScale(0.5).setCrop(0, 0, src.width, 32);
         else img.setCrop(0, 0, 16, 16);
       }
       if (i < passato) img.setAlpha(0.4);

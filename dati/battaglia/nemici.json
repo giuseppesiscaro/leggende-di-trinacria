@@ -177,6 +177,176 @@
    ],
    "sconfitta": "Il Turbine si affloscia in un mucchietto di sabbia... che starnutisce e scappa via.",
    "tari": 120
+  },
+  "granchio": {
+   "nome": "Granchio",
+   "sprite": "granchio",
+   "statistiche": {
+    "pv": 95,
+    "pe": 0,
+    "att": 17,
+    "mag": 2,
+    "dif": 15,
+    "vel": 6
+   },
+   "elemento": "acqua",
+   "debolezze": [
+    "pietra"
+   ],
+   "resistenze": [
+    "acqua"
+   ],
+   "esp": 14,
+   "abilita": [
+    {
+     "id": "chela",
+     "probabilita": 0.35
+    }
+   ],
+   "oggetti": [
+    {
+     "id": "arancino",
+     "probabilita": 0.15
+    }
+   ],
+   "sconfitta": "{nome} se ne torna in mare camminando di lato, tutto contento.",
+   "tari": 14
+  },
+  "gabbiano": {
+   "nome": "Gabbiano ladro",
+   "sprite": "gabbiano",
+   "statistiche": {
+    "pv": 68,
+    "pe": 0,
+    "att": 14,
+    "mag": 4,
+    "dif": 6,
+    "vel": 18
+   },
+   "elemento": "vento",
+   "debolezze": [
+    "pietra"
+   ],
+   "resistenze": [
+    "vento"
+   ],
+   "esp": 11,
+   "abilita": [
+    {
+     "id": "picchiata",
+     "probabilita": 0.35
+    }
+   ],
+   "oggetti": [
+    {
+     "id": "arancino",
+     "probabilita": 0.3
+    }
+   ],
+   "sconfitta": "{nome} restituisce un arancino rubato e vola via.",
+   "tari": 12
+  },
+  "riccio": {
+   "nome": "Riccio di mare",
+   "sprite": "riccio",
+   "statistiche": {
+    "pv": 80,
+    "pe": 0,
+    "att": 12,
+    "mag": 12,
+    "dif": 22,
+    "vel": 4
+   },
+   "elemento": "acqua",
+   "debolezze": [
+    "fuoco"
+   ],
+   "resistenze": [
+    "acqua"
+   ],
+   "esp": 15,
+   "abilita": [
+    {
+     "id": "aculei",
+     "probabilita": 0.3
+    },
+    {
+     "id": "spruzzo",
+     "probabilita": 0.2
+    }
+   ],
+   "oggetti": [
+    {
+     "id": "granita",
+     "probabilita": 0.2
+    }
+   ],
+   "sconfitta": "{nome} rotola giù dallo scoglio e torna a dormire in fondo al mare.",
+   "tari": 16
+  },
+  "pecora": {
+   "nome": "Pecora di Polifemo",
+   "sprite": "pecora",
+   "statistiche": {
+    "pv": 62,
+    "pe": 0,
+    "att": 12,
+    "mag": 2,
+    "dif": 8,
+    "vel": 9
+   },
+   "esp": 9,
+   "abilita": [
+    {
+     "id": "testata",
+     "probabilita": 0.3
+    }
+   ],
+   "oggetti": [
+    {
+     "id": "brioche",
+     "probabilita": 0.1
+    }
+   ],
+   "sconfitta": "{nome} fa «beee» e torna al pascolo.",
+   "tari": 8
+  },
+  "polifemo": {
+   "nome": "Polifemo",
+   "sprite": "polifemo",
+   "statistiche": {
+    "pv": 700,
+    "pe": 0,
+    "att": 19,
+    "mag": 10,
+    "dif": 13,
+    "vel": 7
+   },
+   "esp": 140,
+   "boss": true,
+   "azioni": 2,
+   "abilita": [
+    {
+     "id": "masso",
+     "probabilita": 0.3
+    },
+    {
+     "id": "pestone",
+     "probabilita": 0.2
+    },
+    {
+     "id": "lacrimone",
+     "probabilita": 0.15
+    }
+   ],
+   "oggetti": [
+    {
+     "id": "cannolo",
+     "probabilita": 1
+    }
+   ],
+   "sconfitta": "Polifemo si siede per terra con un tonfo... e scoppia a piangere.",
+   "tari": 200
   }
  }
 }

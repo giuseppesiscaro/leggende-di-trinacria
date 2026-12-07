@@ -1,0 +1,839 @@
+{
+ "_nota": "Dialoghi del capitolo 2 (Aci Trezza). Stesso formato di capitolo1.json.",
+ "dialoghi": {
+  "trezza_arrivo": [
+   {
+    "chi": "narratore",
+    "testo": "Dopo tre ore di carretto (e venti minuti di strada vera), ecco Aci Trezza: il paese dei pescatori."
+   },
+   {
+    "chi": "zu_tano",
+    "testo": "Arrivati! Ferrari ha fatto il tempo record.",
+    "glossa": [
+     "zu"
+    ]
+   },
+   {
+    "chi": "carla",
+    "testo": "Ci hanno superato due lumache e una nonna in bicicletta."
+   },
+   {
+    "chi": "zu_tano",
+    "testo": "La nonna era forte, però."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Davanti al porto spuntano dal mare i faraglioni: grandi scogli di pietra lavica, appuntiti come denti."
+   },
+   {
+    "evento": "terremoto"
+   },
+   {
+    "chi": "narratore",
+    "testo": "SPLASH! Un masso enorme piomba in mare, a due passi dalle barche!"
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo! Il cielo piove sassi!"
+   },
+   {
+    "chi": "antonio",
+    "testo": "Sassi? Quello era grande come una macchina!"
+   },
+   {
+    "chi": "zu_tano",
+    "testo": "È così da tre giorni. Parlate con Zu Alfio, sul pontile: è il capo dei pescatori."
+   },
+   {
+    "imposta": "arrivati_trezza"
+   }
+  ],
+  "zu_tano": [
+   {
+    "chi": "zu_tano",
+    "testo": "Il carretto è pronto. Ferrari pure, più o meno."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Tornare a Catania?"
+   },
+   {
+    "scelta": [
+     {
+      "testo": "Sì, a Catania",
+      "vai": "zu_tano_parti"
+     },
+     {
+      "testo": "Restiamo qui",
+      "vai": "zu_tano_resta"
+     }
+    ]
+   }
+  ],
+  "zu_tano_parti": [
+   {
+    "chi": "narratore",
+    "testo": "Il carretto riparte verso Catania. Piano. Molto piano."
+   },
+   {
+    "evento": "viaggio:catania:12:16:su"
+   }
+  ],
+  "zu_tano_resta": [
+   {
+    "chi": "zu_tano",
+    "testo": "Quando volete. Io e Ferrari non abbiamo mai fretta."
+   }
+  ],
+  "zu_alfio": [
+   {
+    "se": "capitolo2_fine",
+    "vai": "zu_alfio_fine_dopo"
+   },
+   {
+    "se": "polifemo_amico",
+    "vai": "zu_alfio_finale"
+   },
+   {
+    "se": "aiutante:ciro",
+    "vai": "zu_alfio_ciro"
+   },
+   {
+    "se": "pescatori_parlato",
+    "vai": "zu_alfio_dopo"
+   },
+   {
+    "chi": "zu_alfio",
+    "testo": "Picciotti, statevi attenti. Da tre giorni nessuno esce in mare.",
+    "glossa": [
+     "picciotti"
+    ]
+   },
+   {
+    "chi": "zu_alfio",
+    "testo": "Lassù, sulla scogliera, vive Polifemo, il ciclope. Era sempre stato un gigante buono: pascolava le pecore e ci salutava dalla cima."
+   },
+   {
+    "chi": "zu_alfio",
+    "testo": "Ora lancia massi su ogni varca che si muove. Con un occhio solo non ne prende neanche una... ma noi non ci fidiamo.",
+    "glossa": [
+     "varca"
+    ]
+   },
+   {
+    "chi": "aurora",
+    "testo": "E perché lo fa?"
+   },
+   {
+    "chi": "zu_alfio",
+    "testo": "Una notte è arrivato un vento caldo, pieno di sabbia rossa. Da allora Polifemo è cambiato."
+   },
+   {
+    "chi": "carla",
+    "testo": "Sabbia rossa. Scirocco. Ovviamente."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Andiamo lassù e gli parliamo noi!"
+   },
+   {
+    "chi": "zu_alfio",
+    "testo": "Il sentiero per la scogliera è un labirinto di rocce. Lo conosce solo Ciro, il cane di Nedda: ci andava sempre a giocare con le pecore."
+   },
+   {
+    "chi": "zu_alfio",
+    "testo": "Ma da quando cadono i massi Ciro si è nascosto e non esce più. Chiedete a Nedda, la picciridda coi capelli neri.",
+    "glossa": [
+     "picciridda"
+    ]
+   },
+   {
+    "imposta": "pescatori_parlato"
+   }
+  ],
+  "zu_alfio_dopo": [
+   {
+    "chi": "zu_alfio",
+    "testo": "Ciro si è nascosto vicino alle reti, sulla spiaggia. Senza di lui, sulla scogliera vi perdete."
+   }
+  ],
+  "zu_alfio_ciro": [
+   {
+    "chi": "zu_alfio",
+    "testo": "Ciro è con voi! Allora il sentiero ve lo trova lui: a nord, oltre i fichi d'india. Statevi attenti!"
+   }
+  ],
+  "zu_alfio_finale": [
+   {
+    "chi": "zu_alfio",
+    "testo": "Picciotti! Avete visto? Polifemo è sceso dalla scogliera e ha tolto tutti i massi dal porto. Con una mano sola!",
+    "glossa": [
+     "picciotti"
+    ]
+   },
+   {
+    "chi": "zu_alfio",
+    "testo": "Poi gli abbiamo detto grazie e si è messo a piangere. Tre barche si sono riempite d'acqua."
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo, è un tenerone."
+   },
+   {
+    "chi": "zu_alfio",
+    "testo": "Da domenica viene a cena da noi. Abbiamo già ordinato una sedia rinforzata."
+   },
+   {
+    "chi": "zu_alfio",
+    "testo": "Questi sono per voi, da parte di tutto il paese."
+   },
+   {
+    "dai": "tari",
+    "quantita": 150
+   },
+   {
+    "dai": "cannolo",
+    "quantita": 2
+   },
+   {
+    "chi": "aurora",
+    "testo": "Grazie! Ma Scirocco è ancora là fuori. E va verso Taormina."
+   },
+   {
+    "chi": "carla",
+    "testo": "E noi gli andiamo dietro. Ovviamente."
+   },
+   {
+    "evento": "abbaio"
+   },
+   {
+    "chi": "ciro",
+    "testo": "WOOF! (Traduzione: «Io vengo con voi!»)"
+   },
+   {
+    "chi": "antonio",
+    "testo": "Ciro è dei nostri. Ha tirato fuori il coraggio... grazie al calcio."
+   },
+   {
+    "imposta": "capitolo2_fine"
+   },
+   {
+    "chi": "narratore",
+    "testo": "FINE DEL CAPITOLO 2! Ciro resta con voi. Il viaggio verso Taormina continua nel capitolo 3, nella prossima fase del gioco."
+   }
+  ],
+  "zu_alfio_fine_dopo": [
+   {
+    "chi": "zu_alfio",
+    "testo": "Grazie ancora, picciotti. Il mare è di nuovo nostro!",
+    "glossa": [
+     "picciotti"
+    ]
+   }
+  ],
+  "nedda": [
+   {
+    "se": "aiutante:ciro",
+    "vai": "nedda_dopo"
+   },
+   {
+    "chi": "nedda",
+    "testo": "Avete visto il mio cane? Si chiama Ciro. Da quando cadono i massi si è nascosto sotto le reti e non esce più."
+   },
+   {
+    "chi": "nedda",
+    "testo": "Gli ho portato la pappa, gli ho cantato una canzone... niente."
+   },
+   {
+    "chi": "carla",
+    "testo": "Forse il problema era la canzone."
+   },
+   {
+    "chi": "nedda",
+    "testo": "...Era una bella canzone."
+   },
+   {
+    "chi": "nedda",
+    "testo": "Le reti sono sulla spiaggia, vicino al pontile. Provateci voi!"
+   }
+  ],
+  "nedda_dopo": [
+   {
+    "chi": "nedda",
+    "testo": "Ciro è coraggiosissimo, sapete? Solo che a volte se lo dimentica. Trattatemelo bene!"
+   }
+  ],
+  "ciro_nascosto": [
+   {
+    "chi": "narratore",
+    "testo": "Sotto le reti spuntano due orecchie e un naso. Ciro trema come una foglia."
+   },
+   {
+    "chi": "ciro",
+    "testo": "Grrr... (Traduzione: «Andate via, ho paura.»)"
+   },
+   {
+    "chi": "sole",
+    "testo": "Bau! (Traduzione: «Dai, esci, è divertente!»)"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Come convincerlo a uscire?"
+   },
+   {
+    "scelta": [
+     {
+      "testo": "Chiamarlo dolcemente",
+      "vai": "ciro_dolce"
+     },
+     {
+      "testo": "Offrirgli un arancino",
+      "vai": "ciro_arancino"
+     },
+     {
+      "testo": "Antonio, il pallone!",
+      "vai": "ciro_pallone"
+     }
+    ]
+   }
+  ],
+  "ciro_dolce": [
+   {
+    "chi": "isabella",
+    "testo": "Ciro... amo... vieni qui, dai..."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Ciro si gira dall'altra parte."
+   },
+   {
+    "chi": "carla",
+    "testo": "Hai chiamato «amo» pure il cane."
+   },
+   {
+    "chi": "isabella",
+    "testo": "Chiamo tutti «amo». Così non sbaglio mai nome."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Ciro non si muove. Forse serve qualcos'altro..."
+   }
+  ],
+  "ciro_arancino": [
+   {
+    "chi": "carla",
+    "testo": "Tieni, Ciro. Un bell'arancino."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Una zampa esce dalle reti, afferra l'arancino e rientra. Gnam."
+   },
+   {
+    "chi": "carla",
+    "testo": "...Se l'è mangiato e basta."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Furbo, il cane. Mi piace già."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Ciro non si muove. Forse serve qualcos'altro..."
+   }
+  ],
+  "ciro_pallone": [
+   {
+    "chi": "antonio",
+    "testo": "Lasciate fare al campione."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Antonio palleggia: uno, due, dieci, venti..."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Le orecchie di Ciro si alzano. Gli occhi seguono il pallone: su, giù, su, giù."
+   },
+   {
+    "chi": "antonio",
+    "testo": "E adesso... il colpo segreto: il tiro a giro!"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Il pallone vola, rimbalza su una barca, poi sul pontile, poi sulla testa di Carla..."
+   },
+   {
+    "chi": "carla",
+    "testo": "AHIA!"
+   },
+   {
+    "chi": "narratore",
+    "testo": "...e Ciro schizza fuori dalle reti come un razzo, prende il pallone al volo e lo riporta ad Antonio, scodinzolando."
+   },
+   {
+    "evento": "abbaio"
+   },
+   {
+    "chi": "ciro",
+    "testo": "WOOF! (Traduzione: «Ancora! Ancora!»)"
+   },
+   {
+    "chi": "antonio",
+    "testo": "Visto? Coi cani e col calcio ci vuole talento."
+   },
+   {
+    "chi": "carla",
+    "testo": "Mi hai preso in testa."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Con talento, però."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Nedda arriva di corsa."
+   },
+   {
+    "chi": "nedda",
+    "testo": "Ciro! Sei uscito! Lo sapevo che eri coraggioso!"
+   },
+   {
+    "chi": "nedda",
+    "testo": "Portatelo con voi sulla scogliera: conosce il sentiero a memoria. E quando abbaia forte, gli animali scappano!"
+   },
+   {
+    "imposta": "aiutante:ciro"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Ciro si unisce al gruppo! In battaglia può usare l'Abbaio tonante (tasto Aiuto). Sulla mappa, il suo abbaio fa scappare i nemici più deboli."
+   }
+  ],
+  "ciro_abbaia": [
+   {
+    "chi": "ciro",
+    "testo": "Grrr... (Ciro ringhia: è pronto ad abbaiare.)"
+   },
+   {
+    "scelta": [
+     {
+      "testo": "Abbaia, Ciro!",
+      "imposta": "ciro_scaccia"
+     },
+     {
+      "testo": "Combattiamo"
+     }
+    ]
+   }
+  ],
+  "za_concetta": [
+   {
+    "se": "concetta_conosciuta",
+    "vai": "za_concetta_2"
+   },
+   {
+    "chi": "za_concetta",
+    "testo": "Venite, picciotti! Pesce fresco... cioè no, niente pesce: da tre giorni non pesca nessuno.",
+    "glossa": [
+     "picciotti"
+    ]
+   },
+   {
+    "chi": "za_concetta",
+    "testo": "Però ho granite, arancini e qualche cosa per viaggiare. Mio nonno era un pirata. Forse."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Avete sciarpe della Roma?"
+   },
+   {
+    "chi": "za_concetta",
+    "testo": "Picciotto, qui vendiamo cose utili."
+   },
+   {
+    "imposta": "concetta_conosciuta"
+   },
+   {
+    "vai": "za_concetta_2"
+   }
+  ],
+  "za_concetta_2": [
+   {
+    "chi": "za_concetta",
+    "testo": "Cosa vi serve?"
+   },
+   {
+    "evento": "negozio:bottega_trezza"
+   },
+   {
+    "se": "polifemo_amico",
+    "vai": "za_concetta_fine"
+   },
+   {
+    "chi": "za_concetta",
+    "testo": "Se vedete Polifemo, salutatemelo. Una volta mi ha aggiustato il tetto senza scala."
+   }
+  ],
+  "za_concetta_fine": [
+   {
+    "chi": "za_concetta",
+    "testo": "Domenica Polifemo viene a cena. Sto preparando cento cannoli. Forse non bastano."
+   }
+  ],
+  "pescatore": [
+   {
+    "se": "polifemo_amico",
+    "vai": "pescatore_fine"
+   },
+   {
+    "chi": "pescatore",
+    "testo": "Ieri un masso mi è passato così vicino che mi ha pettinato."
+   },
+   {
+    "chi": "carla",
+    "testo": "Si vede."
+   }
+  ],
+  "pescatore_fine": [
+   {
+    "chi": "pescatore",
+    "testo": "Si torna a pescare! Stasera masculini fritti per tutti!",
+    "glossa": [
+     "masculini"
+    ]
+   }
+  ],
+  "porta_trezza": [
+   {
+    "se": "polifemo_amico",
+    "vai": "porta_trezza_fine"
+   },
+   {
+    "chi": "narratore",
+    "testo": "La porta è chiusa. Da dentro qualcuno grida: «Non apro! Piovono massi!»"
+   }
+  ],
+  "porta_trezza_fine": [
+   {
+    "chi": "narratore",
+    "testo": "La porta è chiusa, ma da dentro arriva un profumino di pesce fritto."
+   }
+  ],
+  "barca_trezza": [
+   {
+    "chi": "narratore",
+    "testo": "Una varca dipinta di giallo e rosso, con un occhio disegnato sulla prua: dicono che serva a vedere i pericoli in mare.",
+    "glossa": [
+     "varca"
+    ]
+   },
+   {
+    "chi": "antonio",
+    "testo": "Pure la barca ha un occhio solo. Come Polifemo."
+   }
+  ],
+  "gabbiani_porto": [
+   {
+    "chi": "narratore",
+    "testo": "Due gabbiani si litigano un arancino rubato. Quando vi vedono, gonfiano le piume."
+   },
+   {
+    "chi": "carla",
+    "testo": "Quell'arancino è di Za' Concetta. Riconosco la forma."
+   }
+  ],
+  "scogliera_arrivo": [
+   {
+    "imposta": "scogliera_vista"
+   },
+   {
+    "chi": "ciro",
+    "testo": "Woof! (Ciro annusa l'aria e punta deciso verso l'alto.)"
+   },
+   {
+    "chi": "aurora",
+    "testo": "Ciro sa la strada. Seguiamolo!"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Se un nemico debole vi sbarra il passo, Ciro può farlo scappare con un abbaio. Niente battaglia... ma niente esperienza."
+   }
+  ],
+  "granchi_prima": [
+   {
+    "chi": "narratore",
+    "testo": "Due granchi enormi bloccano il passaggio tra le rocce, chele in alto."
+   },
+   {
+    "chi": "carla",
+    "testo": "Di lato. Camminano di lato. E noi dobbiamo passare dritti."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Con Ciro? No, questi non hanno paura dei cani. Si combatte!"
+   }
+  ],
+  "guardia_prima": [
+   {
+    "chi": "narratore",
+    "testo": "Sotto la grotta, un riccio di mare, un granchio e un gabbiano fanno la guardia. Polifemo deve essere vicino."
+   },
+   {
+    "chi": "aurora",
+    "testo": "Il riccio è pieno di aculei: meglio il fuoco che i pugni!"
+   }
+  ],
+  "pecore_prima": [
+   {
+    "chi": "narratore",
+    "testo": "Un gregge di pecore blocca il sentiero. Hanno gli occhi rossi e soffiano sabbia dal naso."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Anche le pecore! Scirocco ha stregato pure loro."
+   }
+  ],
+  "pozza_scogliera": [
+   {
+    "chi": "narratore",
+    "testo": "Una pozza d'acqua di sorgente, fresca e limpida, tra le rocce."
+   },
+   {
+    "cura": true
+   },
+   {
+    "chi": "narratore",
+    "testo": "PV e PE al massimo! Ciro si fa il bagno. Carla no. Puoi tornare qui quando vuoi."
+   }
+  ],
+  "grotta_polifemo": [
+   {
+    "se": "polifemo_amico",
+    "vai": "grotta_polifemo_amico"
+   },
+   {
+    "chi": "narratore",
+    "testo": "La grotta è buia e c'è puzza di pecora. Meglio non entrare senza invito."
+   }
+  ],
+  "grotta_polifemo_amico": [
+   {
+    "chi": "narratore",
+    "testo": "Nella grotta ci sono cento pecore, un letto enorme e un disegno dei faraglioni attaccato al muro. L'ha fatto Polifemo. Con un dito."
+   }
+  ],
+  "polifemo_prima": [
+   {
+    "chi": "narratore",
+    "testo": "Davanti alla grotta, un gigante con un occhio solo sta sollevando un masso grande come una casa."
+   },
+   {
+    "chi": "polifemo",
+    "testo": "CHI SIETE? Andate via! Se se ne vanno tutti, lui torna!"
+   },
+   {
+    "chi": "aurora",
+    "testo": "Lui chi?"
+   },
+   {
+    "chi": "polifemo",
+    "testo": "SCIROCCO! Il vento caldo! Mi ha promesso che se faccio scappare le barche, viene a stare quassù con me. Per sempre!"
+   },
+   {
+    "chi": "polifemo",
+    "testo": "Quassù non sale mai nessuno. Solo le pecore. E le pecore non parlano. Ci ho provato."
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo... ti senti solo?"
+   },
+   {
+    "chi": "polifemo",
+    "testo": "NON SONO SOLO! Ho cento pecore! ...Che non parlano."
+   },
+   {
+    "chi": "carla",
+    "testo": "Ci siamo. Sta per lanciarlo."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Tranquilli: con un occhio solo, la mira..."
+   },
+   {
+    "evento": "terremoto"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Il masso atterra a un metro da Antonio."
+   },
+   {
+    "chi": "antonio",
+    "testo": "...la mira è ottima. Ottima! Combattiamo!"
+   }
+  ],
+  "polifemo_dopo": [
+   {
+    "chi": "narratore",
+    "testo": "Polifemo si siede per terra con un tonfo. Il suo occhio si riempie di lacrime..."
+   },
+   {
+    "chi": "polifemo",
+    "testo": "Uèèèèh! Avete vinto! Adesso Scirocco non verrà mai più!"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Una lacrima grande come un secchio cade dritta su Carla. SPLASH."
+   },
+   {
+    "chi": "carla",
+    "testo": "..."
+   },
+   {
+    "chi": "carla",
+    "testo": "Io me ne vado. Stavolta davvero."
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo, sei bagnata solo un pochino. Tipo tutta."
+   },
+   {
+    "chi": "aurora",
+    "testo": "Polifemo, ascoltaci..."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Cosa dire a Polifemo?"
+   },
+   {
+    "scelta": [
+     {
+      "testo": "Scirocco ti ha ingannato",
+      "vai": "polifemo_verita"
+     },
+     {
+      "testo": "Gioca a pallone con noi!",
+      "vai": "polifemo_pallone"
+     },
+     {
+      "testo": "I pescatori ti vogliono bene",
+      "vai": "polifemo_pescatori"
+     }
+    ]
+   }
+  ],
+  "polifemo_verita": [
+   {
+    "chi": "aurora",
+    "testo": "Un amico vero non ti chiede di fare del male a nessuno. Scirocco ti ha usato, e poi se n'è andato."
+   },
+   {
+    "chi": "polifemo",
+    "testo": "...In effetti non è più tornato. Mi aveva detto «torno subito». Tre giorni fa."
+   },
+   {
+    "chi": "carla",
+    "testo": "Classico."
+   },
+   {
+    "vai": "polifemo_fine"
+   }
+  ],
+  "polifemo_pallone": [
+   {
+    "chi": "antonio",
+    "testo": "Ci serve un portiere! Sei alto quattro metri: non passa niente!"
+   },
+   {
+    "chi": "polifemo",
+    "testo": "Un portiere? Io?! ...Con un occhio solo non vedo bene da lontano."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Allora ti faccio tifare Roma: anche noi la classifica non la guardiamo mai."
+   },
+   {
+    "chi": "carla",
+    "testo": "Antonio."
+   },
+   {
+    "chi": "polifemo",
+    "testo": "Mi piace questo picciotto. Non ho capito niente, ma mi piace.",
+    "glossa": [
+     "picciotti"
+    ]
+   },
+   {
+    "vai": "polifemo_fine"
+   }
+  ],
+  "polifemo_pescatori": [
+   {
+    "chi": "isabella",
+    "testo": "Amo, i pescatori ti salutavano ogni mattina! Se smetti di lanciare massi, verranno a trovarti."
+   },
+   {
+    "chi": "polifemo",
+    "testo": "Davvero? Anche Za' Concetta? Quella dei cannoli?"
+   },
+   {
+    "chi": "isabella",
+    "testo": "Soprattutto lei."
+   },
+   {
+    "vai": "polifemo_fine"
+   }
+  ],
+  "polifemo_fine": [
+   {
+    "chi": "polifemo",
+    "testo": "Allora... ho sbagliato tutto. Scusate. Scendo subito a togliere i massi dal porto."
+   },
+   {
+    "chi": "polifemo",
+    "testo": "Scirocco l'ho visto volare a nord, verso Taormina. Rideva. Non mi piaceva come rideva."
+   },
+   {
+    "chi": "polifemo",
+    "testo": "Mi ha lasciato questa. Dice che era un regalo. Scotta."
+   },
+   {
+    "dai": "sabbia_rossa",
+    "quantita": 1
+   },
+   {
+    "evento": "abbaio"
+   },
+   {
+    "chi": "ciro",
+    "testo": "WOOF! (Traduzione: «Andiamo a prenderlo!»)"
+   },
+   {
+    "imposta": "polifemo_amico"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Polifemo è diventato vostro alleato! Tornate da Zu Alfio, al porto di Aci Trezza."
+   }
+  ],
+  "polifemo_amico": [
+   {
+    "se": "!polifemo_amico",
+    "fine": true
+   },
+   {
+    "se": "capitolo2_fine",
+    "vai": "polifemo_amico_fine"
+   },
+   {
+    "chi": "polifemo",
+    "testo": "Ho tolto quasi tutti i massi. Andate da Zu Alfio, io arrivo! Prima devo spazzolarmi l'occhio."
+   }
+  ],
+  "polifemo_amico_fine": [
+   {
+    "chi": "polifemo",
+    "testo": "Domenica vado a cena dai pescatori! Za' Concetta ha detto «cento cannoli». Spero che siano per me."
+   }
+  ]
+ }
+}

@@ -314,6 +314,93 @@
    "tipo": "fisico",
    "potenza": 8,
    "messaggio": "{chi} gira vorticosamente!"
+  },
+  "chela": {
+   "nome": "Chela",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "nemico",
+   "tipo": "fisico",
+   "potenza": 16,
+   "critico": 0.2,
+   "messaggio": "{chi} pizzica con la chela!"
+  },
+  "picchiata": {
+   "nome": "Picchiata",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "nemico",
+   "tipo": "fisico",
+   "potenza": 13,
+   "critico": 0.25,
+   "messaggio": "{chi} scende in picchiata!"
+  },
+  "aculei": {
+   "nome": "Aculei",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "tutti_nemici",
+   "tipo": "fisico",
+   "potenza": 8,
+   "messaggio": "{chi} spara aculei dappertutto!"
+  },
+  "testata": {
+   "nome": "Testata",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "nemico",
+   "tipo": "fisico",
+   "potenza": 13,
+   "stato": {
+    "id": "stordito",
+    "probabilita": 0.15,
+    "turni": 1
+   },
+   "messaggio": "{chi} dà una testata! Beee!"
+  },
+  "spruzzo": {
+   "nome": "Spruzzo",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "nemico",
+   "tipo": "magico",
+   "potenza": 14,
+   "elemento": "acqua",
+   "messaggio": "{chi} spruzza acqua salata!"
+  },
+  "masso": {
+   "nome": "Masso",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "nemico",
+   "tipo": "fisico",
+   "potenza": 24,
+   "elemento": "pietra",
+   "messaggio": "{chi} lancia un masso enorme!"
+  },
+  "pestone": {
+   "nome": "Pestone",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "tutti_nemici",
+   "tipo": "fisico",
+   "potenza": 11,
+   "stato": {
+    "id": "stordito",
+    "probabilita": 0.2,
+    "turni": 1
+   },
+   "messaggio": "{chi} pesta i piedi: trema tutto!"
+  },
+  "lacrimone": {
+   "nome": "Lacrimone",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "tutti_nemici",
+   "tipo": "magico",
+   "potenza": 9,
+   "elemento": "acqua",
+   "messaggio": "{chi} piange un lacrimone grande come un'onda!"
   }
  }
 }

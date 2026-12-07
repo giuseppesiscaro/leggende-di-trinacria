@@ -2,6 +2,34 @@
 
 Tutte le modifiche rilevanti al gioco, dalla più recente.
 
+## [0.4.0] - 2026-12-07 - Fase 4: armeria, mappa e capitolo 2
+
+### Aggiunto
+- **Capitolo 2, Aci Trezza – Il Ciclope triste**: U Liotru vi fa accompagnare dal carretto di Zu Tano (e dal mulo Ferrari).
+  Polifemo lancia massi sulle barche perché Scirocco gli ha promesso compagnia. Il paese dei pescatori con i faraglioni,
+  Zu Alfio, Nedda, Za' Concetta e la sua bottega; la scogliera di Polifemo, con la pozza che cura e tre passaggi sorvegliati.
+  Battaglia con Polifemo, poi una scelta su come convincerlo: diventa vostro alleato. Momento comico (la lacrima su Carla),
+  momento di Antonio (col pallone fa uscire Ciro dalle reti), Isabella che chiama "amo" pure il cane.
+- **Ciro**, meticcio a pelo corto: in battaglia *Abbaio tonante*; sulla mappa fa scappare i nemici deboli (pecore, gabbiani) senza combattere.
+- Nemici nuovi: Granchio, Gabbiano ladro, Riccio di mare, Pecora di Polifemo; secondo Guardiano: Polifemo.
+- Tile e grafica del mare: ciottoli lavici, scogli, pontile, barche con l'occhio sulla prua, faraglioni, fichi d'india, reti, grotta, carretto siciliano.
+  Sfondo di battaglia sul mare e una nuova musica.
+- **Armeria di Mastro Nino** in piazza del Duomo e **tarì** (monete) lasciati dai nemici e trovati nei forzieri.
+  Compra, vendi (a metà prezzo) ed equipaggia; dopo il capitolo 1 arriva merce nuova.
+- **Equipaggiamento**: arma (diversa per ogni eroe), armatura e accessorio, con il confronto delle statistiche.
+- **Mappa della Sicilia** nel menu: dove siete, luoghi visitati, luoghi da scoprire e l'obiettivo attuale.
+- **Percentuale di completamento** (80% storia, 20% extra) nel menu, sulla mappa e nei salvataggi.
+- Parole nuove nel dizionario: *varca*, *zu*.
+- `strumenti/prova-capitolo2.mjs` gioca tutto il capitolo 2; la simulazione delle battaglie comprende il capitolo 2.
+
+### Modificato
+- Il salvataggio al titolo mostra luogo, tempo di gioco e completamento per intero.
+- Le decorazioni solide (es. il carretto) occupano tutta la loro larghezza.
+- I comandi dei test automatici sono in un modulo comune (`strumenti/bot-gioco.mjs`).
+
+### Corretto
+- In battaglia, il tasto Invio ora fa avanzare anche i messaggi finali (prima funzionavano solo il tocco e la barra spaziatrice).
+
 ## [0.3.0] - 2026-12-07 - Fase 3: battaglie
 
 ### Aggiunto

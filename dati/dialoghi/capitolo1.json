@@ -1045,15 +1045,52 @@
    },
    {
     "chi": "narratore",
-    "testo": "FINE DEL CAPITOLO 1! Il viaggio verso Aci Trezza continua nel capitolo 2, nella prossima fase del gioco."
+    "testo": "FINE DEL CAPITOLO 1! Quando siete pronti, parlate con U Liotru: vi farà accompagnare ad Aci Trezza."
    }
   ],
   "liotru_finale_dopo": [
    {
+    "se": "arrivati_trezza",
+    "vai": "liotru_viaggio_ancora"
+   },
+   {
     "chi": "liotru",
-    "testo": "Aci Trezza vi aspetta. Il capitolo 2 arriverà presto, picciotti!",
+    "testo": "Pronti, picciotti? Ad Aci Trezza vi porta Zu Tano, col suo carretto. È il più veloce della costa.",
     "glossa": [
-     "picciotti"
+     "picciotti",
+     "zu"
+    ]
+   },
+   {
+    "chi": "carla",
+    "testo": "Un carretto. Tirato da...?"
+   },
+   {
+    "chi": "liotru",
+    "testo": "Da un mulo. Si chiama Ferrari."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Ferrari! Allora andiamo fortissimo!"
+   },
+   {
+    "chi": "liotru",
+    "testo": "...Si chiama Ferrari. Non ho detto che corre."
+   },
+   {
+    "chi": "liotru",
+    "testo": "Prima di partire, magari, passate da Mastro Nino all'armeria. Partite adesso?"
+   },
+   {
+    "scelta": [
+     {
+      "testo": "Partiamo!",
+      "vai": "liotru_parti"
+     },
+     {
+      "testo": "Non ancora",
+      "vai": "liotru_aspetta"
+     }
     ]
    }
   ],
@@ -1222,6 +1259,74 @@
    {
     "chi": "mastro_nino",
     "testo": "No."
+   }
+  ],
+  "liotru_viaggio_ancora": [
+   {
+    "se": "capitolo2_fine",
+    "vai": "liotru_capitolo3"
+   },
+   {
+    "chi": "liotru",
+    "testo": "Tornate ad Aci Trezza? Zu Tano è sempre pronto.",
+    "glossa": [
+     "zu"
+    ]
+   },
+   {
+    "scelta": [
+     {
+      "testo": "Sì, andiamo",
+      "vai": "liotru_parti"
+     },
+     {
+      "testo": "Non ancora",
+      "vai": "liotru_aspetta"
+     }
+    ]
+   }
+  ],
+  "liotru_capitolo3": [
+   {
+    "chi": "liotru",
+    "testo": "Polifemo è tornato buono? Bravi, picciotti! Scirocco è andato verso Taormina: il capitolo 3 arriverà presto.",
+    "glossa": [
+     "picciotti"
+    ]
+   },
+   {
+    "chi": "liotru",
+    "testo": "Intanto, se volete, Zu Tano vi riporta ad Aci Trezza.",
+    "glossa": [
+     "zu"
+    ]
+   },
+   {
+    "scelta": [
+     {
+      "testo": "Sì, andiamo",
+      "vai": "liotru_parti"
+     },
+     {
+      "testo": "Restiamo qui",
+      "vai": "liotru_aspetta"
+     }
+    ]
+   }
+  ],
+  "liotru_parti": [
+   {
+    "chi": "narratore",
+    "testo": "Zu Tano arriva col carretto, tirato da un mulo dall'aria molto rilassata. Si parte!"
+   },
+   {
+    "evento": "viaggio:aci_trezza:7:26:su"
+   }
+  ],
+  "liotru_aspetta": [
+   {
+    "chi": "liotru",
+    "testo": "Vi aspetto qui. Tanto io non mi muovo: sono una statua."
    }
   ]
  }

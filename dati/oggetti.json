@@ -29,6 +29,11 @@
       "nome": "Scaglia lavica",
       "tipo": "chiave",
       "descrizione": "Una scaglia di pietra lavica ancora calda, lasciata dal Turbine di Sabbia. U Liotru saprà cosa significa."
+    },
+    "sabbia_rossa": {
+      "nome": "Sabbia rossa",
+      "tipo": "chiave",
+      "descrizione": "Un sacchetto di sabbia rossa e calda: il «regalo» di Scirocco a Polifemo. Punta verso nord, come una bussola."
     }
   }
 }

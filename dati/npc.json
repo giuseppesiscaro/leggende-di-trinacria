@@ -114,6 +114,101 @@
         "pantaloni": "basalto_scuro",
         "scarpe": "contorno"
       }
+    },
+    {
+      "id": "zu_alfio",
+      "nome": "Zu Alfio",
+      "aspetto": {
+        "altezza": 25,
+        "corporatura": "robusta",
+        "capelli": "calvo",
+        "coloreCapelli": "calcare",
+        "pelle": "pelle",
+        "occhiali": null,
+        "barba": true,
+        "vestito": "maglia",
+        "coloreVestito": "blu",
+        "dettaglio": "bianco",
+        "righe": true,
+        "pantaloni": "blu_scuro",
+        "scarpe": "contorno"
+      }
+    },
+    {
+      "id": "nedda",
+      "nome": "Nedda",
+      "aspetto": {
+        "altezza": 20,
+        "corporatura": "snella",
+        "capelli": "lisci_lunghi",
+        "coloreCapelli": "nero_capelli",
+        "pelle": "pelle",
+        "occhiali": null,
+        "barba": false,
+        "vestito": "tunica",
+        "coloreVestito": "ocra",
+        "dettaglio": "rosso",
+        "righe": false,
+        "pantaloni": "ocra",
+        "scarpe": "castano"
+      }
+    },
+    {
+      "id": "za_concetta",
+      "nome": "Za' Concetta",
+      "aspetto": {
+        "altezza": 22,
+        "corporatura": "robusta",
+        "capelli": "corti",
+        "coloreCapelli": "calcare",
+        "pelle": "pelle",
+        "occhiali": null,
+        "barba": false,
+        "vestito": "tunica",
+        "coloreVestito": "rosso_scuro",
+        "dettaglio": "bianco",
+        "righe": false,
+        "pantaloni": "rosso_scuro",
+        "scarpe": "contorno"
+      }
+    },
+    {
+      "id": "zu_tano",
+      "nome": "Zu Tano",
+      "aspetto": {
+        "altezza": 24,
+        "corporatura": "snella",
+        "capelli": "corti",
+        "coloreCapelli": "grigio_pietra",
+        "pelle": "pelle",
+        "occhiali": null,
+        "barba": true,
+        "vestito": "maglia",
+        "coloreVestito": "verde_scuro",
+        "dettaglio": "oro",
+        "righe": false,
+        "pantaloni": "castano_scuro",
+        "scarpe": "contorno"
+      }
+    },
+    {
+      "id": "pescatore",
+      "nome": "Pescatore",
+      "aspetto": {
+        "altezza": 26,
+        "corporatura": "snella",
+        "capelli": "corti",
+        "coloreCapelli": "castano",
+        "pelle": "pelle",
+        "occhiali": null,
+        "barba": false,
+        "vestito": "maglia",
+        "coloreVestito": "bianco",
+        "dettaglio": "blu",
+        "righe": true,
+        "pantaloni": "blu",
+        "scarpe": "contorno"
+      }
     }
   ],
   "speciali": [
@@ -146,6 +241,28 @@
         "sprite": "liotru",
         "x": 0,
         "y": 19,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "ciro",
+      "nome": "Ciro",
+      "ritratto": {
+        "sprite": "ciro",
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "polifemo",
+      "nome": "Polifemo",
+      "ritratto": {
+        "sprite": "polifemo",
+        "x": 8,
+        "y": 1,
         "w": 16,
         "h": 16
       }

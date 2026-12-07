@@ -3,7 +3,7 @@
 RPG a turni in pixel art, ambientato in una Sicilia fantasy, da giocare sul telefono.
 È una PWA: si installa sulla schermata Home e funziona anche offline.
 
-**Stato attuale: Fase 3 (battaglie)**: il capitolo 1 è giocabile dall'inizio alla fine. Catania (piazza del Duomo, Via Etnea, bottega dei pupi), i quattro cugini che si riuniscono, i sotterranei con le battaglie a turni, il cane Sole come aiutante e il primo Guardiano. Musica ed effetti sonori chiptune.
+**Stato attuale: versione 0.4 (Fase 4, contenuti)**: i capitoli 1 e 2 sono giocabili dall'inizio alla fine. Catania (piazza del Duomo, Via Etnea, bottega dei pupi, armeria), i quattro cugini che si riuniscono, i sotterranei con il primo Guardiano; poi Aci Trezza, il cane Ciro e Polifemo, il ciclope triste. Tarì, equipaggiamento, negozi, mappa della Sicilia e percentuale di completamento. Musica ed effetti sonori chiptune.
 
 ---
 
@@ -20,7 +20,28 @@ RPG a turni in pixel art, ambientato in una Sicilia fantasy, da giocare sul tele
 Quando il gruppo è completo succede qualcosa in piazza... U Liotru apre la strada per i sotterranei:
 lì ci sono le battaglie, Sole (un golden retriever che diventa vostro aiutante), una sorgente che cura tutti
 e, in fondo, il Guardiano. Poi si torna dal Liotru per la fine del capitolo. Ci sono anche la bottega dei pupi
-di Mastro Turi (la porta sotto l'insegna) e diversi forzieri.
+di Mastro Turi (la porta sotto l'insegna), l'armeria di Mastro Nino (la porta sotto l'insegna con spada e scudo) e diversi forzieri.
+
+**Capitolo 2**: U Liotru vi fa accompagnare ad Aci Trezza da Zu Tano, col suo carretto (e col mulo Ferrari).
+Polifemo lancia massi sulle barche dei pescatori: parlate con Zu Alfio sul pontile, trovate Ciro (il cane di Nedda,
+nascosto sotto le reti) e salite con lui sulla scogliera fino alla grotta del ciclope. Zu Tano vi riporta a Catania quando volete.
+
+### Tarì, equipaggiamento e negozi
+
+- I **tarì** (le monete dell'antico Regno di Sicilia) li lasciano i nemici e si trovano nei forzieri.
+- All'**armeria** di Mastro Nino (piazza del Duomo) e alla **bottega di Za' Concetta** (Aci Trezza) si compra e si vende
+  (a metà prezzo). Dopo la fine del capitolo 1 Mastro Nino ha merce nuova.
+- Ogni eroe ha tre posti: **arma** (ognuno la sua), **armatura** e **accessorio** (per tutti). Si cambiano dal menu, *Equipaggia*:
+  la descrizione mostra di quanto cambiano le statistiche (es. "MAG 15>19").
+
+### La mappa e il completamento
+
+Dal menu, *Mappa* mostra la Sicilia: il punto rosso è dove siete, quelli dorati i luoghi già visitati, quelli grigi
+i luoghi ancora da scoprire (toccali per sapere cosa sono). Sotto c'è l'**obiettivo** attuale, se non sapete cosa fare.
+
+La **percentuale di completamento** (nel menu, sulla mappa e nei salvataggi) vale per l'80% la storia
+(10% per ognuno degli 8 capitoli) e per il 20% gli extra: forzieri aperti, parole del dizionario e aiutanti trovati.
+Attenzione: quando arrivano nuovi capitoli con nuovi forzieri e parole, la parte "extra" può scendere un po'.
 
 ### Le battaglie
 
@@ -37,7 +58,9 @@ quando perdono, *svaniscono o tornano buoni*.
 - **Stati**: stordito (salta il turno), accecato (spesso manca il colpo), scottato (perde PV ogni turno), difesa su, attacco su, invisibile.
 - **Aiutanti**: la barra *Aiuto* si riempie di uno a ogni turno; quando è piena (4) l'aiutante interviene.
   Sole (golden retriever) dà un *Colpo di coda* che stordisce sempre un nemico. Gli aiutanti salgono di livello usandoli.
-  Ciro arriverà nel capitolo 2.
+  Ciro (capitolo 2) fa un *Abbaio tonante* che può stordire tutti i nemici; gli aiutanti chiamabili sono al massimo due.
+  **Fuori dalle battaglie**, se Ciro è nel gruppo, quando toccate un nemico debole (pecore, gabbiani) potete farlo
+  scappare con un abbaio: niente battaglia, ma niente esperienza né tarì.
 - **Guardiani** (i boss): sono più resistenti (il primo agisce due volte per turno), dopo uno stordimento ne sono immuni per qualche turno,
   e gli aiutanti fanno metà danni.
 - **Livelli**: vincendo si guadagna esperienza; salendo di livello aumentano le statistiche e si imparano nuove abilità.
@@ -47,7 +70,9 @@ Prima di ogni battaglia il gioco salva in automatico.
 
 **Menu ≡**
 - *Gruppo*: tocca un personaggio per farlo camminare davanti.
-- *Zaino*: gli oggetti raccolti, con la descrizione (si usano in battaglia con *Oggetti*).
+- *Zaino*: gli oggetti raccolti e i tarì, con la descrizione (si usano in battaglia con *Oggetti*).
+- *Equipaggia*: armi, armature e accessori di ogni eroe.
+- *Mappa*: la mappa della Sicilia, l'obiettivo attuale e il completamento.
 - *Dizionario*: le parole siciliane incontrate, con il significato.
 - *Salva*: 3 slot, più **Salva su file** (sul telefono apre "Condividi": puoi salvarlo in File, Drive, WhatsApp...).
 - *Carica*: salvataggio automatico, 3 slot, oppure **Carica da file**.
@@ -70,7 +95,7 @@ se si cancellano i dati del sito si perdono, per questo c'è *Salva su file*.
 - `...?galleria`: mostra tutti i personaggi generati, per controllare aspetto e proporzioni.
 - `...?battaglia=lapillo,vampata`: inizia subito una battaglia di prova con quei nemici (massimo 3) e il gruppo completo.
   Si può aggiungere `&livello=5` (livello degli eroi), `&aiuto=4` (barra Aiuto già piena) e `&boss` (battaglia contro un Guardiano,
-  es. `?battaglia=turbine&boss&livello=5`). Nemici: `lapillo`, `vampata`, `scarrafuni`, `pupo_stregato`, `turbine`.
+  es. `?battaglia=turbine&boss&livello=5`). Nemici: `lapillo`, `vampata`, `scarrafuni`, `pupo_stregato`, `turbine`, `granchio`, `gabbiano`, `riccio`, `pecora`, `polifemo`.
   Anche questo sostituisce il salvataggio automatico.
 
 ---
@@ -95,9 +120,10 @@ Altri comandi:
 | `npm run build` | Prepara la versione da pubblicare nella cartella `dist/` |
 | `npm run anteprima` | Prova la versione di `dist/` (con modalità offline) su http://localhost:4173 |
 | `npm run icone` | Rigenera le icone dell'app dallo sprite dell'Etna |
-| `npm run simula` | Simula migliaia di battaglie del capitolo 1 per ogni difficoltà e stampa le percentuali di vittoria (per bilanciare) |
+| `npm run simula` | Simula migliaia di partite (battaglie obbligatorie dei capitoli 1 e 2) per ogni difficoltà e stampa quanti superano ogni Guardiano (per bilanciare) |
 | `node strumenti/prova-mobile.mjs` | Test automatico su telefoni simulati (serve Playwright; avvia prima `npm run anteprima`) |
-| `node strumenti/prova-capitolo1.mjs` | Gioca da solo tutto il capitolo 1, battaglie comprese (qualche minuto) |
+| `node strumenti/prova-capitolo1.mjs` | Gioca da solo tutto il capitolo 1, battaglie comprese (qualche minuto); alla fine salva `fine-capitolo1.json` nella cartella degli screenshot |
+| `node strumenti/prova-capitolo2.mjs` | Riparte da quel salvataggio e gioca tutto il capitolo 2 (va lanciato dopo il precedente) |
 | `node strumenti/prova-battaglia.mjs` | Prova tre battaglie su schermi di misure diverse e salva gli screenshot |
 
 ---
@@ -116,12 +142,16 @@ se hai sbagliato qualcosa (una riga troppo corta, un colore inesistente...) ti d
 | `dati/grafica/font.json` | Il font pixel (lettere disegnate con `#`) |
 | `dati/npc.json` | Aspetto delle altre persone (Za Pina, Don Saro...) e dei personaggi speciali (U Liotru) |
 | `dati/dialoghi/capitolo1.json` | Tutti i dialoghi del capitolo 1 (spiegazione dei comandi nel campo `_nota`) |
+| `dati/dialoghi/capitolo2.json` | I dialoghi del capitolo 2 (Aci Trezza). Un dialogo può far viaggiare il gruppo con l'evento `viaggio:<mappa>:<x>:<y>:<direzione>` e aprire un negozio con `negozio:<id>` |
 | `dati/oggetti.json` | Gli oggetti (arancino, cannolo, granita...) con nome e descrizione |
 | `dati/glossario.json` | Le parole siciliane e il loro significato |
-| `dati/mappe/*.json` | Le mappe: piazza del Duomo, Via Etnea, bottega dei pupi, sotterranei (con i nemici) |
+| `dati/mappe/*.json` | Le mappe: piazza del Duomo, Via Etnea, bottega dei pupi, armeria, sotterranei, Aci Trezza, scogliera (con i nemici; `"debole": true` = Ciro lo fa scappare) |
+| `dati/equipaggiamento.json` | Armi, armature e accessori: bonus alle statistiche, chi li può usare, prezzo |
+| `dati/negozi.json` | Cosa vendono l'armeria e la bottega (anche merce che compare più avanti nella storia) e i prezzi del cibo |
+| `dati/mondo.json` | La mappa della Sicilia (luoghi e capitoli), gli obiettivi mostrati nel menu e i pesi della percentuale di completamento |
 | `dati/battaglia/eroi.json` | Statistiche degli eroi, crescita per livello, abilità e a che livello si imparano, esperienza per livello |
 | `dati/battaglia/abilita.json` | Le abilità (di eroi e nemici): costo in PE, bersaglio, potenza, elemento, stati |
-| `dati/battaglia/nemici.json` | I nemici: statistiche, debolezze, resistenze, esperienza, oggetti che lasciano |
+| `dati/battaglia/nemici.json` | I nemici: statistiche, debolezze, resistenze, esperienza, tarì e oggetti che lasciano |
 | `dati/battaglia/aiutanti.json` | Gli aiutanti (Sole, Ciro) e quanto serve per riempire la barra Aiuto |
 | `dati/musica.json` | Le musiche chiptune, scritte come note (es. `A4:.5`) |
 
@@ -213,11 +243,11 @@ src/
   config.ts      ← costanti (risoluzione, dimensione tile, velocità)
   dati.ts        ← raccoglie i JSON
   grafica/       ← generazione della grafica in codice (palette, tile, sprite, personaggi, font)
-  scene/         ← schermate: Avvio, Titolo, Mappa, Comandi, Dialogo, MenuPausa, Battaglia, Galleria
+  scene/         ← schermate: Avvio, Titolo, Mappa, Comandi, Dialogo, MenuPausa (anche negozi), MappaMondo, Battaglia, Galleria
   battaglia/     ← motore delle battaglie (regole, senza grafica: si può simulare) e progressione (livelli)
   oggetti/       ← personaggi che camminano (Figura) e l'eroe con il gruppo che lo segue (Eroe)
   ui/            ← finestre e liste toccabili
-  sistemi/       ← stato e salvataggi, interprete dei dialoghi, audio, scala, percorso, service worker
+  sistemi/       ← stato e salvataggi, interprete dei dialoghi, completamento, audio, scala, percorso, service worker
 strumenti/       ← script di supporto (verifica dati, icone, test, modello del service worker)
 ```
 

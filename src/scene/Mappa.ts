@@ -69,6 +69,8 @@ export class Mappa extends Phaser.Scene {
   /** Dopo una fuga i nemici lasciano in pace il gruppo per qualche secondo. */
   private tregua = 0;
   private velo?: Phaser.GameObjects.Rectangle;
+  /** Viaggio chiesto da un dialogo (evento "viaggio:..."): parte quando il dialogo finisce. */
+  private viaggioInAttesa: Uscita | null = null;
 
   constructor() {
     super('Mappa');
@@ -329,6 +331,16 @@ export class Mappa extends Phaser.Scene {
   /** Inizia la battaglia contro un nemico della mappa (con il dialogo prima, se è un boss). */
   private async avviaBattaglia(n: NemicoMappa): Promise<void> {
     if (this.occupato || this.nemicoInBattaglia) return;
+    // Nemico debole e Ciro nel gruppo: si può farlo scappare con un abbaio
+    if (n.def.debole && stato.condizione('aiutante:ciro')) {
+      await this.avviaDialogo('ciro_abbaia');
+      if (stato.condizione('ciro_scaccia')) {
+        stato.imposta('ciro_scaccia', false);
+        this.scappa(n);
+        return;
+      }
+      if (this.occupato) return;
+    }
     if (n.def.dialogoPrima) {
       await this.avviaDialogo(n.def.dialogoPrima);
       if (this.occupato) return;
@@ -355,6 +367,26 @@ export class Mappa extends Phaser.Scene {
       this.scene.launch('Battaglia', dati);
       this.scene.bringToTop('Battaglia');
     });
+  }
+
+  /** Il nemico scappa via (abbaio di Ciro): niente battaglia, niente esperienza. */
+  private scappa(n: NemicoMappa): void {
+    audio.effetto('abbaio');
+    stato.imposta(this.flagNemico(n.def));
+    this.nemici = this.nemici.filter((x) => x !== n);
+    this.tweens.killTweensOf(n.img);
+    const dx = Math.sign(n.tx - this.eroe.tx) || 1;
+    const dy = Math.sign(n.ty - this.eroe.ty);
+    this.tweens.add({
+      targets: n.img,
+      x: n.img.x + dx * TILE * 3,
+      y: n.img.y + dy * TILE * 3,
+      alpha: 0,
+      duration: 500,
+      onComplete: () => n.img.destroy(),
+    });
+    this.mostraAvviso('Scappato a gambe levate!', 1500);
+    stato.salvaAuto();
   }
 
   /** Chiamata dalla scena Battaglia quando finisce (vittoria o fuga). */
@@ -451,7 +483,10 @@ export class Mappa extends Phaser.Scene {
   }
 
   private decorazioneSolidaIn(x: number, y: number): boolean {
-    return this.decorazioni.some((d) => d.def.solida && d.img.visible && d.def.x === x && d.def.y === y);
+    // Una decorazione solida occupa tutta la sua larghezza sulla riga dove poggia (es. il carretto)
+    return this.decorazioni.some(
+      (d) => d.def.solida && d.img.visible && d.def.y === y && x >= d.def.x && x < d.def.x + Math.ceil(d.img.width / TILE),
+    );
   }
 
   private uscitaIn(x: number, y: number, attivazione: Uscita['attivazione']): Uscita | undefined {
@@ -604,6 +639,16 @@ export class Mappa extends Phaser.Scene {
       evento: (nome) => this.evento(nome),
       unisci: (idPg) => this.unisci(idPg),
     });
+    const viaggio = this.viaggioInAttesa;
+    this.viaggioInAttesa = null;
+    if (viaggio) {
+      // Si cambia zona: i comandi tornano attivi nella nuova mappa
+      this.comandi.setAttivo(true);
+      this.occupato = false;
+      this.usaUscita(viaggio);
+      stato.salvaAuto();
+      return;
+    }
     this.aggiornaCondizioni();
     this.comandi.setAttivo(true);
     this.occupato = false;
@@ -618,6 +663,18 @@ export class Mappa extends Phaser.Scene {
         this.scene.launch('MenuPausa', { negozio: nome.slice(8) });
         this.scene.bringToTop('MenuPausa');
       });
+    }
+    if (nome.startsWith('viaggio:')) {
+      // viaggio:<mappa>:<x>:<y>:<direzione> (es. con U Liotru verso Aci Trezza)
+      const [, verso, x, y, direzione] = nome.split(':');
+      this.viaggioInAttesa = {
+        nome: MAPPE[verso]?.nome ?? verso,
+        x1: 0, y1: 0, x2: 0, y2: 0,
+        attivazione: 'calpesta',
+        verso,
+        arrivo: { x: Number(x), y: Number(y), direzione: direzione as Direzione },
+      };
+      return Promise.resolve();
     }
     if (nome === 'terremoto') {
       this.cameras.main.shake(700, 0.012);

@@ -78,19 +78,23 @@
  "obiettivi": [
   {
    "condizione": "capitolo2_fine",
-   "testo": "Torna da U Liotru a Catania: il capitolo 3 arriverà presto!"
+   "testo": "Scirocco è volato verso Taormina: il capitolo 3 arriverà presto! (Puoi tornare a Catania con il carretto di Zu Tano.)"
   },
   {
    "condizione": "polifemo_amico",
-   "testo": "Polifemo è dalla vostra parte! Torna dai pescatori di Aci Trezza."
+   "testo": "Polifemo è dalla vostra parte! Torna da Zu Alfio, sul pontile di Aci Trezza."
   },
   {
    "condizione": "aiutante:ciro",
-   "testo": "Sali sulla scogliera a nord e trova Polifemo."
+   "testo": "Segui Ciro sul sentiero a nord del paese, fino alla grotta di Polifemo."
+  },
+  {
+   "condizione": "pescatori_parlato",
+   "testo": "Trova Ciro, il cane di Nedda: si è nascosto sotto le reti, sulla spiaggia vicino al pontile."
   },
   {
    "condizione": "arrivati_trezza",
-   "testo": "Parla con i pescatori di Aci Trezza: cosa sta succedendo?"
+   "testo": "Parla con Zu Alfio, il capo dei pescatori, sul pontile di Aci Trezza."
   },
   {
    "condizione": "capitolo1_fine",

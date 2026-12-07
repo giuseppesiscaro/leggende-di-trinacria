@@ -126,7 +126,7 @@ export interface DefinizioneMappa {
   /** Dialoghi che partono da soli entrando nella mappa (se la condizione è vera). */
   allArrivo?: { condizione: string; dialogo: string }[];
   /** Sfondo delle battaglie in questa mappa. */
-  sfondoBattaglia?: 'sotterranei' | 'piazza';
+  sfondoBattaglia?: 'sotterranei' | 'piazza' | 'mare';
   /** Musica di sottofondo (vedi dati/musica.json). */
   musica?: string;
 }
@@ -145,6 +145,8 @@ export interface DefinizioneNemicoMappa {
   dialogoPrima?: string;
   dialogoDopo?: string;
   condizione?: string;
+  /** Nemico debole: se Ciro è nel gruppo, il suo abbaio lo fa scappare senza combattere. */
+  debole?: boolean;
 }
 
 export type TipoEquip = 'arma' | 'armatura' | 'accessorio';

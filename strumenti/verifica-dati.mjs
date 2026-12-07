@@ -185,6 +185,14 @@ for (const [id, n] of Object.entries(negozi.negozi)) {
 }
 for (const [id, passi] of Object.entries(dialoghi)) for (const p of passi) {
   if (p.evento?.startsWith('negozio:') && !negozi.negozi[p.evento.slice(8)]) errori.push(`dialogo "${id}": negozio inesistente "${p.evento.slice(8)}"`);
+  if (p.evento?.startsWith('viaggio:')) {
+    // viaggio:<mappa>:<x>:<y>:<direzione>
+    const [, verso, x, y, dir] = p.evento.split(':');
+    const dest = readdirSync('dati/mappe').includes(`${verso}.json`) ? leggi(`dati/mappe/${verso}.json`) : null;
+    if (!dest) errori.push(`dialogo "${id}": viaggio verso la mappa inesistente "${verso}"`);
+    else if (!dest.righe[+y] || !dest.legenda[dest.righe[+y][+x]] || tile.tile[dest.legenda[dest.righe[+y][+x]]]?.solido) errori.push(`dialogo "${id}": il viaggio arriva su un tile non calpestabile (${x},${y}) di ${verso}`);
+    if (!['su', 'giu', 'sinistra', 'destra'].includes(dir)) errori.push(`dialogo "${id}": direzione del viaggio non valida "${dir}"`);
+  }
 }
 
 // Musica: note scritte bene (es. A4:.5, C#5:1, -:2)

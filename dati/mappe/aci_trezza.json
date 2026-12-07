@@ -1,0 +1,269 @@
+{
+  "_nota": "Aci Trezza (capitolo 2): il paese dei pescatori, con i faraglioni nel mare. Si arriva col carretto di Zu Tano; a nord il sentiero per la scogliera di Polifemo (solo con Ciro).",
+  "id": "aci_trezza",
+  "nome": "Aci Trezza",
+  "legenda": {
+    "~": "mare",
+    ",": "ciottoli",
+    "o": "scoglio",
+    "=": "pontile",
+    "b": "barca",
+    "#": "parete_roccia",
+    ":": "sentiero_roccia",
+    "f": "ficodindia",
+    "n": "reti",
+    ".": "basolato",
+    "T": "tetto",
+    "W": "muro",
+    "F": "finestra",
+    "P": "porta",
+    "B": "bancone_legno",
+    "L": "lampione",
+    "c": "cassette"
+  },
+  "righe": [
+    "####::##########~~~~",
+    "#ff#::#ff#######~~~~",
+    "#f::::::f####,,,~~~~",
+    "#:::::::::,,,,,~~o~~",
+    "##::.....,,,,,,~~~~~",
+    "TTTT.....TTTT,,~~~~~",
+    "WFWW.....WFWW,,~~~~~",
+    "WWPW.....WPWW,,~~~~~",
+    "..............,~~~~~",
+    "..............,~~o~~",
+    "TTTTT.........,,~~~~",
+    "WFWFW.........,,~~~~",
+    "WWPWW..BBB..c.,,~~~~",
+    ".......L......,,~~~~",
+    "..............,,~b~~",
+    "..............,,====",
+    "TTTT..........,,~b~~",
+    "WFWW..........,,~~~~",
+    "WPWW.......,,nn,~~~~",
+    "...........,,nn,~~~~",
+    "...........,,,,,~~~~",
+    "TTTT........,,,,~~~~",
+    "WFWW........,,,~~o~~",
+    "WWPW........,,,~~~~~",
+    "............,,,~~~~~",
+    "............,,,~~~~~",
+    "............,,,,~~~~",
+    "##..........,,,,~~~~",
+    "###.........,,,~~~~~",
+    "####fff.....,,,~~~~~"
+  ],
+  "inizio": {
+    "x": 7,
+    "y": 26,
+    "direzione": "su"
+  },
+  "decorazioni": [
+    {
+      "sprite": "faraglione",
+      "x": 16,
+      "y": 7
+    },
+    {
+      "sprite": "faraglione",
+      "x": 17,
+      "y": 25
+    },
+    {
+      "sprite": "faraglione",
+      "x": 18,
+      "y": 12
+    },
+    {
+      "sprite": "carretto",
+      "x": 3,
+      "y": 26,
+      "solida": true
+    },
+    {
+      "sprite": "ciro",
+      "x": 14,
+      "y": 19,
+      "condizione": "!aiutante:ciro",
+      "animazione": [
+        "ciro",
+        "ciro_2"
+      ],
+      "solida": true
+    }
+  ],
+  "uscite": [
+    {
+      "nome": "Scogliera di Polifemo",
+      "x1": 4,
+      "y1": 0,
+      "x2": 5,
+      "y2": 0,
+      "attivazione": "bordo",
+      "verso": "scogliera",
+      "condizione": "aiutante:ciro",
+      "arrivo": {
+        "x": 9,
+        "y": 38,
+        "direzione": "su"
+      }
+    },
+    {
+      "nome": "Sentiero chiuso",
+      "x1": 4,
+      "y1": 0,
+      "x2": 5,
+      "y2": 0,
+      "attivazione": "bordo",
+      "verso": null,
+      "condizione": "!aiutante:ciro",
+      "messaggio": "Il sentiero sale tra i fichi d'india... meglio non andarci senza qualcuno che lo conosce."
+    },
+    {
+      "nome": "Strada per Catania",
+      "x1": 0,
+      "y1": 29,
+      "x2": 19,
+      "y2": 29,
+      "attivazione": "bordo",
+      "verso": null,
+      "messaggio": "Catania è lontana: chiedi un passaggio a Zu Tano!"
+    }
+  ],
+  "interazioni": [
+    {
+      "x1": 2,
+      "y1": 7,
+      "x2": 2,
+      "y2": 7,
+      "dialogo": "porta_trezza"
+    },
+    {
+      "x1": 10,
+      "y1": 7,
+      "x2": 10,
+      "y2": 7,
+      "dialogo": "porta_trezza"
+    },
+    {
+      "x1": 2,
+      "y1": 12,
+      "x2": 2,
+      "y2": 12,
+      "dialogo": "porta_trezza"
+    },
+    {
+      "x1": 1,
+      "y1": 18,
+      "x2": 1,
+      "y2": 18,
+      "dialogo": "porta_trezza"
+    },
+    {
+      "x1": 2,
+      "y1": 23,
+      "x2": 2,
+      "y2": 23,
+      "dialogo": "porta_trezza"
+    },
+    {
+      "x1": 14,
+      "y1": 19,
+      "x2": 14,
+      "y2": 19,
+      "dialogo": "ciro_nascosto"
+    },
+    {
+      "x1": 17,
+      "y1": 14,
+      "x2": 17,
+      "y2": 14,
+      "dialogo": "barca_trezza"
+    },
+    {
+      "x1": 17,
+      "y1": 16,
+      "x2": 17,
+      "y2": 16,
+      "dialogo": "barca_trezza"
+    }
+  ],
+  "npc": [
+    {
+      "id": "zu_tano",
+      "x": 6,
+      "y": 26,
+      "direzione": "destra",
+      "dialogo": "zu_tano"
+    },
+    {
+      "id": "za_concetta",
+      "x": 8,
+      "y": 11,
+      "direzione": "giu",
+      "dialogo": "za_concetta"
+    },
+    {
+      "id": "zu_alfio",
+      "x": 18,
+      "y": 15,
+      "direzione": "sinistra",
+      "dialogo": "zu_alfio"
+    },
+    {
+      "id": "nedda",
+      "x": 11,
+      "y": 17,
+      "direzione": "giu",
+      "dialogo": "nedda",
+      "movimento": "vaga"
+    },
+    {
+      "id": "pescatore",
+      "x": 10,
+      "y": 9,
+      "direzione": "giu",
+      "dialogo": "pescatore",
+      "movimento": "vaga"
+    }
+  ],
+  "forzieri": [
+    {
+      "id": "forziere_trezza_vicolo",
+      "x": 0,
+      "y": 9,
+      "oggetto": "granita",
+      "quantita": 2
+    },
+    {
+      "id": "forziere_trezza_reti",
+      "x": 12,
+      "y": 20,
+      "oggetto": "tari",
+      "quantita": 50
+    }
+  ],
+  "nemici": [
+    {
+      "id": "gabbiani_porto",
+      "x": 15,
+      "y": 11,
+      "sprite": "gabbiano",
+      "gruppo": [
+        "gabbiano",
+        "gabbiano"
+      ],
+      "movimento": "fermo",
+      "debole": true,
+      "dialogoPrima": "gabbiani_porto"
+    }
+  ],
+  "allArrivo": [
+    {
+      "condizione": "!arrivati_trezza",
+      "dialogo": "trezza_arrivo"
+    }
+  ],
+  "sfondoBattaglia": "mare",
+  "musica": "mare"
+}
