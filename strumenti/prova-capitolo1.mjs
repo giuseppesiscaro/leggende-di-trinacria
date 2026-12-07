@@ -56,7 +56,9 @@ async function combatti() {
       if (v.includes('Riprova la battaglia')) { i = v.indexOf('Riprova la battaglia'); B.sconfitte++; }
       else if (v[0] === 'Attacca') {
         const chi = (msg.match(/Tocca a (\S+)!/) || [])[1];
-        if (chi === 'Isabella' && (ko.length || basso.length)) { B.piano = 'cura'; i = 1; }
+        if (B.chi !== chi || B.turno !== s.motore.turno) B.saltaCura = false; // nuovo turno: si può riprovare a curare
+        B.chi = chi; B.turno = s.motore.turno;
+        if (chi === 'Isabella' && (ko.length || basso.length) && !B.saltaCura) { B.piano = 'cura'; i = 1; }
         else if (!dis[4]) { B.piano = 'aiuto'; i = 4; }
         else if (basso.length && !dis[2] && chi !== 'Isabella') { B.piano = 'oggetto'; i = 2; }
         else if (chi !== 'Isabella' && s.motore.attivo?.pe >= 4) { B.piano = 'abilita'; i = 1; }
@@ -67,7 +69,7 @@ async function combatti() {
       } else if (B.piano === 'cura' && v.includes('Corno curativo')) {
         B.cura = ko.length && usabile('Soffio vitale') ? 'Soffio vitale' : basso.length >= 2 && usabile('Arcobaleno') ? 'Arcobaleno' : 'Corno curativo';
         i = v.indexOf(B.cura);
-        if (dis[i]) { B.piano = 'attacco'; i = v.length - 1; }
+        if (dis[i]) { B.piano = 'attacco'; B.saltaCura = true; i = v.length - 1; }
       } else if (B.piano === 'oggetto' && v.some((x) => /Arancino|Cannolo/.test(x))) {
         i = v.findIndex((x) => /Cannolo|Arancino/.test(x));
       } else if (B.piano === 'cura' || B.piano === 'oggetto') {
@@ -99,8 +101,9 @@ async function gestisci() {
 async function tapTile(tx, ty) { const p = await page.evaluate(([tx, ty]) => { const s = window.__trinacria.scene.getScene('Mappa'); const c = s.cameras.main; return { x: tx * 16 + 8 - c.worldView.x, y: ty * 16 + 8 - c.worldView.y }; }, [tx, ty]); await tap(p.x, p.y); }
 // va verso un tile lontano a pezzi (il tocco funziona solo su ciò che si vede)
 async function vai(tx, ty, vicino = 0) {
-  for (let i = 0; i < 12; i++) {
-    const p = await m(); if (Math.abs(p.x - tx) + Math.abs(p.y - ty) <= vicino) return;
+  for (let i = 0; i < 20; i++) {
+    await fermo();
+    const p = await m(); if (Math.abs(p.x - tx) + Math.abs(p.y - ty) <= vicino) { await page.waitForTimeout(300); return; }
     const { cx, cy } = await page.evaluate(([tx, ty]) => {
       const s = window.__trinacria.scene.getScene('Mappa'); const c = s.cameras.main.worldView;
       const x0 = Math.ceil(c.x / 16), y0 = Math.ceil(c.y / 16) + 1, x1 = Math.floor((c.x + c.width) / 16) - 1, y1 = Math.floor((c.y + c.height) / 16) - 1; const cm = window.__trinacria.scene.getScene('Comandi');
@@ -181,6 +184,9 @@ await page.screenshot({ path: `${OUT}/31-torce.png` });
 // Pupi stregati nella strettoia: battaglia obbligata
 await vai(9, 11); await faccia('ArrowDown'); await premi();
 ok((await salv()).flag['nemico:sotterranei:pupi'], `pupi sconfitti (battaglie: ${JSON.stringify(battaglie)})`);
+// Il ponte sul fiume è sorvegliato dai lapilli
+await vai(5, 15); await faccia('ArrowDown'); await premi();
+ok((await salv()).flag['nemico:sotterranei:lapilli'], 'lapilli del ponte sconfitti');
 // Le guardie di Sole
 await vai(1, 24); await faccia('ArrowRight'); await premi();
 ok((await salv()).flag['nemico:sotterranei:guardie_sole'], 'scarrafuni sconfitti');

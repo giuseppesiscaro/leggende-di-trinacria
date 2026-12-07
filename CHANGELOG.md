@@ -32,6 +32,12 @@ Tutte le modifiche rilevanti al gioco, dalla più recente.
   Chi ha un salvataggio della Fase 2 deve solo riparlare con U Liotru.
 - Gli sprite possono essere copie di altri sprite con i colori cambiati (`da` + `sostituisci`).
 - Le decorazioni della mappa possono essere animate, solide o comparire solo a certe condizioni.
+- Il pulsante A, se davanti non c'è niente, guarda il punto dove si sta in piedi (es. la sabbia da far scavare a Sole).
+
+### Corretto
+- Dopo un cambio di zona la croce (o le frecce) va lasciata e ripremuta: prima, tenendola premuta, si poteva finire
+  sull'uscita accanto all'arrivo e tornare subito indietro (es. la scala dei sotterranei).
+- La croce non può più restare "premuta da sola" se il dito si solleva mentre è aperto un dialogo o una battaglia.
 
 ## [0.2.0] - 2026-12-07 - Fase 2: gruppo e dialoghi
 

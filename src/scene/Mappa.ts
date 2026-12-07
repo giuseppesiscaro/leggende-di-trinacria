@@ -75,6 +75,9 @@ export class Mappa extends Phaser.Scene {
   }
 
   private prova?: { nemici: string[]; boss: boolean };
+  /** Dopo un cambio di zona si ignora la croce finché non viene lasciata
+   *  (altrimenti chi tiene premuto finisce sull'uscita vicina e torna indietro). */
+  private attendiRilascio = true;
 
   init(dati: { intro?: boolean; prova?: { nemici: string[]; boss: boolean } }): void {
     this.intro = !!dati.intro;
@@ -92,6 +95,7 @@ export class Mappa extends Phaser.Scene {
   }
 
   create(): void {
+    this.attendiRilascio = true;
     const m = this.mappa;
     this.altezza = m.righe.length;
     this.larghezza = m.righe[0].length;
@@ -400,6 +404,10 @@ export class Mappa extends Phaser.Scene {
   private prossimaDirezione(): Direzione | null {
     if (this.occupato) return null;
     const dir = this.comandi.direzioneCorrente();
+    if (this.attendiRilascio) {
+      if (dir) return null;
+      this.attendiRilascio = false;
+    }
     if (dir) {
       this.percorso = [];
       this.interazioneInAttesa = null;

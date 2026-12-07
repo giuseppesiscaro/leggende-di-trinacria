@@ -29,6 +29,16 @@ export class Comandi extends Phaser.Scene {
   /** Direzione premuta in questo momento (croce o tastiera). */
   direzioneCorrente(): Direzione | null {
     if (!this.attivo) return null;
+    // Sicurezza: se il "dito sollevato" è andato perso (es. arrivato mentre era aperto un dialogo
+    // o una battaglia), la croce resterebbe premuta per sempre. Controlliamo che il dito ci sia ancora.
+    if (this.direzione || this.puntatoreCroce !== null) {
+      const dito = this.input.manager.pointers.find((p) => p.id === this.puntatoreCroce);
+      if (!dito || !dito.isDown) {
+        this.puntatoreCroce = null;
+        this.direzione = null;
+        this.evidenzia.setVisible(false);
+      }
+    }
     if (this.direzione) return this.direzione;
     const k = this.input.keyboard;
     if (!k) return null;
