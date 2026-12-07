@@ -1,0 +1,7 @@
+# Intestazioni per Cloudflare Pages
+/*
+  X-Robots-Tag: noindex, nofollow
+
+# Il service worker non va tenuto in cache, così gli aggiornamenti arrivano subito
+/sw.js
+  Cache-Control: no-cache

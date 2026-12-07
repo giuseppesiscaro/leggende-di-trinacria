@@ -23,7 +23,7 @@ function serviceWorkerOffline(): Plugin {
         for (const nome of readdirSync(dir)) {
           const percorso = join(dir, nome);
           if (statSync(percorso).isDirectory()) visita(percorso);
-          else if (nome !== 'sw.js') {
+          else if (nome !== 'sw.js' && !nome.startsWith('_') && nome !== 'robots.txt') {
             const rel = relative(cartella, percorso).split('\\').join('/');
             file.push(rel);
             hash.update(rel).update(readFileSync(percorso));
