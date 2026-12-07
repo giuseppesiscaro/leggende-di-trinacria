@@ -67,6 +67,9 @@ function scrivi(chiave: string, valore: string): boolean {
 
 class Stato {
   dati: DatiSalvataggio | null = null;
+  /** Durante una battaglia: lo stato di prima dello scontro (JSON). Il salvataggio automatico scrive questo,
+   *  così chiudendo l'app a metà battaglia (o perdendo) non si perdono gli oggetti usati né i PV. */
+  primaDellaBattaglia: string | null = null;
   opzioni: Opzioni = { velocitaTesto: 'normale', comandiInvertiti: false, audio: true, messaggiBattaglia: 'tocco' };
 
   constructor() {
@@ -239,6 +242,7 @@ class Stato {
 
   salvaAuto(): boolean {
     if (!this.dati) return false;
+    if (this.primaDellaBattaglia) return scrivi(CHIAVE_AUTO, this.primaDellaBattaglia);
     this.dati.data = new Date().toISOString();
     return scrivi(CHIAVE_AUTO, JSON.stringify(this.dati));
   }

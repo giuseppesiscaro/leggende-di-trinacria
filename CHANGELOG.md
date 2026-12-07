@@ -2,6 +2,14 @@
 
 Tutte le modifiche rilevanti al gioco, dalla più recente.
 
+## [0.5.1] - 2026-12-07
+
+### Corretto
+- Se durante una battaglia il telefono andava in background (schermo spento, notifica, cambio app), il salvataggio automatico
+  registrava la situazione a metà scontro: dopo una sconfitta, tornando al titolo o riaprendo l'app, gli oggetti usati
+  (e i PV persi) restavano persi. Ora durante una battaglia il salvataggio automatico conserva sempre la situazione di prima
+  dello scontro, e dopo una sconfitta (*Riprova* o *Torna al titolo*) oggetti, PV e PE tornano com'erano prima della battaglia.
+
 ## [0.5.0] - 2026-12-07 - Capitolo 3: Arcile
 
 ### Aggiunto

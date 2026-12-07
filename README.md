@@ -74,7 +74,8 @@ quando perdono, *svaniscono o tornano buoni*.
 - **Guardiani** (i boss): sono più resistenti (il primo agisce due volte per turno), dopo uno stordimento ne sono immuni per qualche turno,
   e gli aiutanti fanno metà danni.
 - **Livelli**: vincendo si guadagna esperienza; salendo di livello aumentano le statistiche e si imparano nuove abilità.
-- **Sconfitta**: si può *riprovare la battaglia* (si riparte da com'era prima dello scontro) o tornare al titolo.
+- **Sconfitta**: si può *riprovare la battaglia* o tornare al titolo: in tutti e due i casi oggetti, PV e PE tornano com'erano prima dello scontro.
+  Anche se l'app si chiude a metà battaglia, si riparte da prima dello scontro.
 
 Prima di ogni battaglia il gioco salva in automatico.
 

@@ -834,10 +834,12 @@ export class ScenaBattaglia extends Phaser.Scene implements Regia {
     let scelta: string | null = null;
     while (!scelta) scelta = await this.menu(voci, { colonne: 1, ancoraggio: 'comandi', descrizioni: false });
     velo.destroy();
-    // Si torna alla situazione di prima della battaglia.
+    // Si torna alla situazione di prima della battaglia (oggetti, PV, PE...), anche nel salvataggio automatico.
     stato.dati = JSON.parse(this.dati.istantanea) as DatiSalvataggio;
+    stato.salvaAuto();
     if (scelta === 'riprova') this.scene.restart(this.dati);
     else {
+      stato.primaDellaBattaglia = null;
       audio.fermaMusica();
       this.scene.stop();
       tornaAlTitolo(this.scene.get('Mappa'));

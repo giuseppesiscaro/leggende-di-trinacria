@@ -359,11 +359,13 @@ export class Mappa extends Phaser.Scene {
     this.comandi.setAttivo(false);
     this.nemicoInBattaglia = n;
     stato.salvaAuto();
+    const istantanea = JSON.stringify(stato.d);
+    stato.primaDellaBattaglia = istantanea;
     const dati: DatiAvvioBattaglia = {
       nemici: n.def.gruppo,
       boss: !!n.def.boss,
       sfondo: this.mappa.sfondoBattaglia ?? 'piazza',
-      istantanea: JSON.stringify(stato.d),
+      istantanea,
     };
     // Transizione: il nemico lampeggia, poi si entra in battaglia
     this.tweens.add({ targets: n.img, alpha: 0.2, yoyo: true, repeat: 2, duration: 70 });
@@ -413,6 +415,7 @@ export class Mappa extends Phaser.Scene {
     audio.musica(this.mappa.musica ?? null);
     const n = this.nemicoInBattaglia;
     this.nemicoInBattaglia = null;
+    stato.primaDellaBattaglia = null; // da qui il salvataggio automatico torna a salvare lo stato attuale
     this.occupato = false;
     this.comandi.setAttivo(true);
     if (esito === 'vittoria' && n) {
