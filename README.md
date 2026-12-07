@@ -14,7 +14,7 @@ RPG a turni in pixel art, ambientato in una Sicilia fantasy, da giocare sul tele
 - **Pulsante A** (in basso a destra): per ora ti dice il nome del luogo vicino (U Liotru, Duomo, Pescheria...).
 - Sul computer: frecce della tastiera + barra spaziatrice.
 
-### Installarlo sul telefono
+### Installarlo sul telefono (solo se pubblicato online, vedi sotto)
 
 - **Android (Chrome)**: apri il link del gioco → menu ⋮ → *Installa app* (o *Aggiungi a schermata Home*).
 - **iPhone (Safari)**: apri il link → pulsante Condividi □↑ → *Aggiungi alla schermata Home*.
@@ -120,28 +120,23 @@ Se un PNG manca, la console del browser lo segnala e il gioco usa il disegno in 
 
 ---
 
-## Pubblicarlo online (gratis, con repository privato)
+## Giocare sul telefono in locale (senza pubblicarlo online)
 
-GitHub Pages è gratis solo per repository **pubblici**: il nostro è privato, quindi usiamo **Cloudflare Pages**,
-che costruisce e pubblica il gioco da solo a ogni aggiornamento su GitHub.
+1. Sul computer, nella cartella del gioco: `npm install` (solo la prima volta), poi `npm run build` e `npm run anteprima`.
+2. Il terminale mostra un indirizzo tipo `Network: http://192.168.1.23:4173/`.
+3. Con il telefono **sulla stessa Wi-Fi** del computer, apri quell'indirizzo nel browser.
+4. Il computer deve restare acceso con il comando in funzione mentre si gioca. Per fermarlo: `Ctrl+C`.
 
-1. Crea un account gratuito su https://dash.cloudflare.com/sign-up
-2. Nel pannello: **Compute (Workers & Pages)** → **Create** → scheda **Pages** → **Connect to Git**.
-3. Autorizza GitHub e scegli il repository `leggende-di-trinacria`.
-4. Impostazioni di build:
-   - *Framework preset*: **None** (oppure *Vite*)
-   - *Build command*: `npm run build`
-   - *Build output directory*: `dist`
-5. **Save and Deploy**. Dopo un paio di minuti il gioco è online su un indirizzo tipo `https://leggende-di-trinacria.pages.dev`.
+**Limite importante**: aperto così (indirizzo `http://` della rete di casa), il gioco **non si installa come app
+e non funziona offline**. Per motivi di sicurezza, i browser lo permettono solo ai siti `https://`.
+Si gioca comunque normalmente nel browser del telefono.
+Se il firewall del computer blocca la connessione, consenti l'accesso a Node.js sulle reti private.
 
-I nomi dei menu di Cloudflare cambiano spesso: se non trovi una voce, cerca "Pages" nel pannello.
-L'indirizzo `.pages.dev` è raggiungibile da chiunque lo conosca, ma non è collegato al codice e non è pubblicizzato.
+### Pubblicarlo online (facoltativo, per il futuro)
 
-### Aggiornamenti
-
-Ogni volta che il codice su GitHub cambia, Cloudflare ripubblica da solo. Sul telefono la nuova versione arriva
-**alla seconda apertura** del gioco: alla prima il gioco la scarica in sottofondo, alla successiva la usa.
-Il numero di versione è scritto in alto nella schermata del titolo.
+Per avere l'icona sulla Home e il gioco offline serve un indirizzo `https://`. Un'opzione gratuita compatibile
+con i repository privati è **Cloudflare Pages** (build command `npm run build`, cartella `dist`).
+Nota: GitHub Pages è gratis solo per i repository pubblici.
 
 ---
 
