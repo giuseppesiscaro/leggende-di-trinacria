@@ -1,0 +1,163 @@
+{
+  "_nota": "Aspetto dei personaggi. I colori sono NOMI della palette (dati/palette.json). altezza = pixel (max 28). capelli: ricci | ricci_lunghi | lisci_lunghi | spazzola. vestito: tunica | maglia | armatura. corporatura: snella | robusta. occhiali: nome di un colore oppure null. png (facoltativo): immagine che sostituisce lo sprite generato (vedi README).",
+  "protagonisti": [
+    {
+      "id": "aurora",
+      "nome": "Aurora",
+      "classe": "Maga",
+      "aspetto": {
+        "altezza": 24,
+        "corporatura": "snella",
+        "capelli": "ricci",
+        "coloreCapelli": "castano",
+        "pelle": "pelle",
+        "occhiali": "rosso_scuro",
+        "barba": false,
+        "vestito": "tunica",
+        "coloreVestito": "viola",
+        "dettaglio": "arancio",
+        "righe": false,
+        "pantaloni": "viola_scuro",
+        "scarpe": "legno_scuro"
+      }
+    },
+    {
+      "id": "carla",
+      "nome": "Carla",
+      "classe": "Ladra",
+      "aspetto": {
+        "altezza": 24,
+        "corporatura": "snella",
+        "capelli": "lisci_lunghi",
+        "coloreCapelli": "nero_capelli",
+        "pelle": "pelle",
+        "occhiali": null,
+        "barba": false,
+        "vestito": "maglia",
+        "coloreVestito": "verde_scuro",
+        "dettaglio": "rosso",
+        "righe": false,
+        "pantaloni": "basalto",
+        "scarpe": "contorno"
+      }
+    },
+    {
+      "id": "antonio",
+      "nome": "Antonio",
+      "classe": "Cavaliere-Freestyle",
+      "aspetto": {
+        "altezza": 22,
+        "corporatura": "snella",
+        "capelli": "spazzola",
+        "coloreCapelli": "castano_scuro",
+        "pelle": "pelle",
+        "occhiali": "blu",
+        "barba": false,
+        "vestito": "maglia",
+        "coloreVestito": "rosso",
+        "dettaglio": "blu",
+        "righe": true,
+        "pantaloni": "blu_scuro",
+        "scarpe": "bianco"
+      }
+    },
+    {
+      "id": "isabella",
+      "nome": "Isabella",
+      "classe": "Cavaliera dell'Unicorno",
+      "aspetto": {
+        "altezza": 20,
+        "corporatura": "snella",
+        "capelli": "ricci_lunghi",
+        "coloreCapelli": "nero_capelli",
+        "pelle": "pelle",
+        "occhiali": null,
+        "barba": false,
+        "vestito": "armatura",
+        "coloreVestito": "grigio_pietra",
+        "dettaglio": "azzurro",
+        "righe": false,
+        "pantaloni": "blu",
+        "scarpe": "legno_scuro"
+      }
+    }
+  ],
+  "aiutanti": [
+    {
+      "id": "zio_peppe",
+      "nome": "Zio Peppe",
+      "aspetto": {
+        "altezza": 27,
+        "corporatura": "robusta",
+        "capelli": "spazzola",
+        "coloreCapelli": "castano_scuro",
+        "pelle": "pelle",
+        "occhiali": null,
+        "barba": true,
+        "vestito": "maglia",
+        "coloreVestito": "verde",
+        "dettaglio": "verde_scuro",
+        "righe": false,
+        "pantaloni": "blu_scuro",
+        "scarpe": "legno_scuro"
+      }
+    },
+    {
+      "id": "zio_ale",
+      "nome": "Zio Ale",
+      "aspetto": {
+        "altezza": 27,
+        "corporatura": "robusta",
+        "capelli": "spazzola",
+        "coloreCapelli": "castano_scuro",
+        "pelle": "pelle",
+        "occhiali": null,
+        "barba": false,
+        "vestito": "maglia",
+        "coloreVestito": "azzurro",
+        "dettaglio": "blu",
+        "righe": false,
+        "pantaloni": "ocra_scura",
+        "scarpe": "contorno"
+      }
+    },
+    {
+      "id": "zia_sarah",
+      "nome": "Zia Sarah",
+      "aspetto": {
+        "altezza": 26,
+        "corporatura": "robusta",
+        "capelli": "ricci",
+        "coloreCapelli": "castano",
+        "pelle": "pelle",
+        "occhiali": "rosso_scuro",
+        "barba": false,
+        "vestito": "tunica",
+        "coloreVestito": "rosso",
+        "dettaglio": "oro",
+        "righe": false,
+        "pantaloni": "rosso_scuro",
+        "scarpe": "contorno"
+      }
+    },
+    {
+      "id": "zia_vale",
+      "nome": "Zia Vale",
+      "aspetto": {
+        "altezza": 26,
+        "corporatura": "robusta",
+        "capelli": "lisci_lunghi",
+        "coloreCapelli": "nero_capelli",
+        "pelle": "pelle",
+        "occhiali": null,
+        "barba": false,
+        "vestito": "maglia",
+        "coloreVestito": "bianco",
+        "dettaglio": "rosso",
+        "righe": false,
+        "pantaloni": "blu",
+        "scarpe": "rosso_scuro"
+      }
+    }
+  ]
+}

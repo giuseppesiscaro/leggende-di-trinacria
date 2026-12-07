@@ -1,0 +1,103 @@
+{
+  "_nota": "Mappa a griglia: ogni carattere di 'righe' è un tile, secondo la 'legenda'. Le righe devono avere tutte la stessa lunghezza. Coordinate in tile (0,0 = in alto a sinistra).",
+  "id": "catania",
+  "nome": "Catania - Piazza del Duomo",
+  "legenda": {
+    ".": "basolato",
+    ",": "basolato_bianco",
+    "T": "tetto",
+    "D": "tetto_duomo",
+    "M": "muro",
+    "F": "finestra",
+    "P": "porta",
+    "Q": "duomo_muro",
+    "q": "duomo_finestra",
+    "O": "duomo_porta",
+    "s": "scalini",
+    "w": "acqua",
+    "b": "bordo_fontana",
+    "X": "bancarella",
+    "c": "cassette",
+    "I": "insegna_pupi",
+    "L": "lampione"
+  },
+  "righe": [
+    "TTTTTTDDDDDDDDDDDDT...TT",
+    "TTTTTTDDDDDDDDDDDDT...TT",
+    "TTTTTTQQqQQQQQQqQQT...TT",
+    "MMFMMFQqQQQqqQQQqQM...FM",
+    "MPMMFMQQQQQOOQQQQQP...MM",
+    "........ssssssss........",
+    ".....L.,........,.L.....",
+    "TTTT...,........,...TTTT",
+    "TTTT...,........,...TTTT",
+    "TTTT,,,,,,,,,,,,,,,,TTTT",
+    "TTTT...,........,...TTTT",
+    "TTTT...,........,...TTTT",
+    "TTTT...,..bbbb..,...TTTT",
+    "MFMF...,..bbbb..,...FMFM",
+    "FMPM...,........,...MPMF",
+    ".......,........,.......",
+    ".......,........,.......",
+    "....,,,,,,,,,,,,,,,,....",
+    ".......,........,.......",
+    ".....L.,........,.L.....",
+    ".......,........,TTTTTTT",
+    "..bbbbb..........TTTTTTT",
+    "..bwwwb..........TTTTTTT",
+    "..bbbbb..........MFMIMFM",
+    ".................MMPMMMM",
+    "T......................T",
+    "T.XXXXXc.XXXXXX........T",
+    "T................XXXX..T",
+    "T......................T",
+    "T.XXXXX.cXXXXXX.c......T",
+    "T...................c..T",
+    "TTTTTTTTTT....TTTTTTTTTT"
+  ],
+  "inizio": {
+    "x": 12,
+    "y": 16,
+    "direzione": "su"
+  },
+  "decorazioni": [
+    {
+      "sprite": "liotru",
+      "x": 11,
+      "y": 13,
+      "_nota": "x,y = tile dove poggia l'angolo in basso a sinistra dello sprite"
+    }
+  ],
+  "luoghi": [
+    {
+      "nome": "Duomo di Sant'Agata",
+      "x": 11,
+      "y": 5
+    },
+    {
+      "nome": "U Liotru",
+      "x": 11,
+      "y": 14
+    },
+    {
+      "nome": "Bottega dei pupi",
+      "x": 19,
+      "y": 25
+    },
+    {
+      "nome": "Pescheria",
+      "x": 11,
+      "y": 27
+    },
+    {
+      "nome": "Fontana dell'Amenano",
+      "x": 4,
+      "y": 24
+    },
+    {
+      "nome": "Via Etnea",
+      "x": 20,
+      "y": 1
+    }
+  ]
+}

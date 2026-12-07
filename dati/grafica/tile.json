@@ -1,0 +1,331 @@
+{
+  "_nota": "Tile 16x16 della mappa. 'disegno' è una matrice di 16 righe da 16 caratteri (vedi dati/palette.json). 'base' + 'disegno' con '.' = disegna sopra un altro tile. 'da' + 'sostituisci' = copia un tile cambiando i colori. 'solido' = non ci si può camminare. 'png' (facoltativo) = percorso di un'immagine 16x16 in public/ che sostituisce il disegno.",
+  "tile": {
+    "basolato": {
+      "solido": false,
+      "disegno": [
+        "gGgggggKgggGgggK",
+        "gggggggKggggggGK",
+        "ggggGggKgggggggK",
+        "KKKKKKKKKKKKKKKK",
+        "gggKggGggggKgggg",
+        "gGgKgggggggKgggg",
+        "gggKgggggggKggGg",
+        "KKKKKKKKKKKKKKKK",
+        "ggggggGKgGgggggK",
+        "gGgggggKgggggggK",
+        "gggggggKgggGgggK",
+        "KKKKKKKKKKKKKKKK",
+        "gGgKgggggggKgggg",
+        "gggKggggGggKgggG",
+        "gggKgggggggKgGgg",
+        "KKKKKKKKKKKKKKKK"
+      ]
+    },
+    "basolato_bianco": {
+      "solido": false,
+      "da": "basolato",
+      "sostituisci": { "g": "w", "K": "W", "G": "l" }
+    },
+    "tetto": {
+      "solido": true,
+      "disegno": [
+        "ottTottTottTottT",
+        "ottTottTottTottT",
+        "ottTottTottTottT",
+        "TTTTTTTTTTTTTTTT",
+        "tTottTottTottTot",
+        "tTottTottTottTot",
+        "tTottTottTottTot",
+        "TTTTTTTTTTTTTTTT",
+        "ottTottTottTottT",
+        "ottTottTottTottT",
+        "ottTottTottTottT",
+        "TTTTTTTTTTTTTTTT",
+        "tTottTottTottTot",
+        "tTottTottTottTot",
+        "tTottTottTottTot",
+        "TTTTTTTTTTTTTTTT"
+      ]
+    },
+    "tetto_duomo": {
+      "solido": true,
+      "da": "tetto",
+      "sostituisci": { "o": "G", "t": "a", "T": "g" }
+    },
+    "muro": {
+      "solido": true,
+      "disegno": [
+        "WWWWWWWWWWWWWWWW",
+        "wwwwwwwwwwwwwwww",
+        "YYYYYYYYYYYYYYYY",
+        "yyyyyyyyyyyyyyyy",
+        "yyyyyyyyyyYyyyyy",
+        "yyyyyyyyyyyyyyyy",
+        "yyYyyyyyyyyyyyyy",
+        "yyyyyyyyyyyyyyyy",
+        "yyyyyyyyyyyyyYyy",
+        "yyyyyyyyyyyyyyyy",
+        "yyyyyYyyyyyyyyyy",
+        "yyyyyyyyyyyyyyyy",
+        "yyyyyyyyyyyyyyyy",
+        "yyyyyyyyyYyyyyyy",
+        "yyyyyyyyyyyyyyyy",
+        "YYYYYYYYYYYYYYYY"
+      ]
+    },
+    "finestra": {
+      "solido": true,
+      "disegno": [
+        "WWWWWWWWWWWWWWWW",
+        "wwwwwwwwwwwwwwww",
+        "YYYYYYYYYYYYYYYY",
+        "yyyywwwwwwwwyyyy",
+        "yyyywBBBBBBwyyyy",
+        "yyyywBCBBBBwyyyy",
+        "yyyywBBCBBBwyyyy",
+        "yyyywBBBBBBwyyyy",
+        "yyyywBBBBCBwyyyy",
+        "yyyywBBBBBBwyyyy",
+        "yyKKKKKKKKKKKKyy",
+        "yyKyKyKyKyKyyKyy",
+        "yyKyKyKyKyKyyKyy",
+        "yyKKKKKKKKKKKKyy",
+        "yyyYYYYYYYYYYyyy",
+        "YYYYYYYYYYYYYYYY"
+      ]
+    },
+    "porta": {
+      "solido": true,
+      "disegno": [
+        "WWWWWWWWWWWWWWWW",
+        "wwwwwwwwwwwwwwww",
+        "YYYYYYYYYYYYYYYY",
+        "yyywwwwwwwwwwyyy",
+        "yyywSSSSSSSSwyyy",
+        "yyywSssSSssSwyyy",
+        "yyywSssSSssSwyyy",
+        "yyywSssSSssSwyyy",
+        "yyywSssSSssSwyyy",
+        "yyywSseSSesSwyyy",
+        "yyywSssSSssSwyyy",
+        "yyywSssSSssSwyyy",
+        "yyywSssSSssSwyyy",
+        "yyywSssSSssSwyyy",
+        "yyywSssSSssSwyyy",
+        "YYYwSSSSSSSSwYYY"
+      ]
+    },
+    "duomo_muro": {
+      "solido": true,
+      "disegno": [
+        "aaaaaaaaaaaaaaaa",
+        "wwwwwwwwwwwwwwww",
+        "WWWWWwwwwwwWWWWW",
+        "WWWWWWlwwaWWWWWW",
+        "WWWWWWlwwaWWWWWW",
+        "WWWWWWlwwaWWWWWW",
+        "WWWWWWlwwaWWWWWW",
+        "WWWWWWlwwaWWWWWW",
+        "WWWWWWlwwaWWWWWW",
+        "WWWWWWlwwaWWWWWW",
+        "WWWWWWlwwaWWWWWW",
+        "WWWWWWlwwaWWWWWW",
+        "WWWWWWlwwaWWWWWW",
+        "WWWWWwwwwwwWWWWW",
+        "wwwwwwwwwwwwwwww",
+        "aaaaaaaaaaaaaaaa"
+      ]
+    },
+    "duomo_finestra": {
+      "solido": true,
+      "disegno": [
+        "aaaaaaaaaaaaaaaa",
+        "wwwwwwwwwwwwwwww",
+        "WWWWWWWWWWWWWWWW",
+        "WWWWWWwwwwWWWWWW",
+        "WWWWWwBBBBwWWWWW",
+        "WWWWwBBBBBBwWWWW",
+        "WWWWwBCBBBBwWWWW",
+        "WWWWwBBCBBBwWWWW",
+        "WWWWwBBBBBBwWWWW",
+        "WWWWwBBBBBBwWWWW",
+        "WWWWwBBBBBBwWWWW",
+        "WWWWwBBBBBBwWWWW",
+        "WWWWwwwwwwwwWWWW",
+        "WWWWWWWWWWWWWWWW",
+        "wwwwwwwwwwwwwwww",
+        "aaaaaaaaaaaaaaaa"
+      ]
+    },
+    "duomo_porta": {
+      "solido": true,
+      "disegno": [
+        "aaaaaaaaaaaaaaaa",
+        "wwwwwwwwwwwwwwww",
+        "WwwwwwwwwwwwwwwW",
+        "WwSSSSSSSSSSSSwW",
+        "WwSssssSSssssSwW",
+        "WwSssssSSssssSwW",
+        "WwSssssSSssssSwW",
+        "WwSssssSSssssSwW",
+        "WwSsssesSesssSwW",
+        "WwSssssSSssssSwW",
+        "WwSssssSSssssSwW",
+        "WwSssssSSssssSwW",
+        "WwSssssSSssssSwW",
+        "WwSssssSSssssSwW",
+        "WwSssssSSssssSwW",
+        "aaSSSSSSSSSSSSaa"
+      ]
+    },
+    "scalini": {
+      "solido": false,
+      "disegno": [
+        "wwwwwwwwwwwwwwww",
+        "wwwwwwwwwwwwwwww",
+        "WWWWWWWWWWWWWWWW",
+        "aaaaaaaaaaaaaaaa",
+        "wwwwwwwwwwwwwwww",
+        "wwwwwwwwwwwwwwww",
+        "WWWWWWWWWWWWWWWW",
+        "aaaaaaaaaaaaaaaa",
+        "wwwwwwwwwwwwwwww",
+        "wwwwwwwwwwwwwwww",
+        "WWWWWWWWWWWWWWWW",
+        "aaaaaaaaaaaaaaaa",
+        "wwwwwwwwwwwwwwww",
+        "wwwwwwwwwwwwwwww",
+        "WWWWWWWWWWWWWWWW",
+        "aaaaaaaaaaaaaaaa"
+      ]
+    },
+    "acqua": {
+      "solido": true,
+      "disegno": [
+        "cccccccccccccccc",
+        "ccCCcccccccccccc",
+        "cccccccccCCccccc",
+        "cccccccccccccccc",
+        "ccccbccccccccccc",
+        "cccccccccccccCcc",
+        "cccCCccccccccccc",
+        "cccccccccccccccc",
+        "ccccccccCCcccccc",
+        "cccccccccccccccc",
+        "cCcccccccccccccc",
+        "ccccccccccccbccc",
+        "cccccccccccCCccc",
+        "cccccccccccccccc",
+        "ccccCCcccccccccc",
+        "cccccccccccccccc"
+      ]
+    },
+    "bordo_fontana": {
+      "solido": true,
+      "disegno": [
+        "llllllllllllllla",
+        "lwwwwwwwwwwwwwWa",
+        "lwwwwwwwwwwwwwWa",
+        "lwwwwwwwWwwwwwWa",
+        "lwwwwwwwwwwwwwWa",
+        "lwwwwwwwwwwwwwWa",
+        "lwwWwwwwwwwwwwWa",
+        "lwwwwwwwwwwwwwWa",
+        "lwwwwwwwwwwwwwWa",
+        "lwwwwwwwwwwWwwWa",
+        "lwwwwwwwwwwwwwWa",
+        "lwwwwwwwwwwwwwWa",
+        "lwwwwWwwwwwwwwWa",
+        "lwwwwwwwwwwwwwWa",
+        "lWWWWWWWWWWWWWWa",
+        "aaaaaaaaaaaaaaaa"
+      ]
+    },
+    "bancarella": {
+      "solido": true,
+      "disegno": [
+        "rrwwrrwwrrwwrrww",
+        "rrwwrrwwrrwwrrww",
+        "rrwwrrwwrrwwrrww",
+        "rrwwrrwwrrwwrrww",
+        "RRWWRRWWRRWWRRWW",
+        "SSSSSSSSSSSSSSSS",
+        "sCCCCCCCCCCCCCCs",
+        "sCaaGCCCaaaGCCCs",
+        "sCCaaaGCCaaGCCCs",
+        "sCrrRCCCCCCrrRCs",
+        "sCCCCCCCCCCCCCCs",
+        "ssssssssssssssss",
+        "SSSSSSSSSSSSSSSS",
+        "SggggggggggggggS",
+        "SggggggggggggggS",
+        "KggggggggggggggK"
+      ]
+    },
+    "cassette": {
+      "solido": true,
+      "disegno": [
+        "gggggggKgggggggK",
+        "gSSSSSSSSSSSSSSg",
+        "gSCCCaaGCCaaGCSg",
+        "gSCaaGCCCCCCCCSg",
+        "gSCCCCCaaGCCCCSg",
+        "gSCCrrRCCCaaGCSg",
+        "gSCCCCCCCCCCCCSg",
+        "gSSSSSSSSSSSSSSg",
+        "gssssssssssssssg",
+        "gssSssssssssSssg",
+        "gssssssssssssssg",
+        "gSSSSSSSSSSSSSSg",
+        "gKKKKKKKKKKKKKKg",
+        "gggKgggggggKgggg",
+        "gGgKgggggggKgggg",
+        "KKKKKKKKKKKKKKKK"
+      ]
+    },
+    "insegna_pupi": {
+      "solido": true,
+      "disegno": [
+        "WWWWWWWWWWWWWWWW",
+        "wwwwwwwwwwwwwwww",
+        "YYYYYYYYYYYYYYYY",
+        "yyyKyyyyyyyyKyyy",
+        "yySSSSSSSSSSSSyy",
+        "yySssssrrssssSyy",
+        "yySssssaassssSyy",
+        "yySsssaaaasssSyy",
+        "yySseeaaaalssSyy",
+        "yySseeaaaalssSyy",
+        "yySsssaRRasssSyy",
+        "yySsssassasssSyy",
+        "yySSSSSSSSSSSSyy",
+        "yyyyyyyyyyyyyyyy",
+        "yyyyyyyyyyyyyyyy",
+        "YYYYYYYYYYYYYYYY"
+      ]
+    },
+    "lampione": {
+      "solido": true,
+      "base": "basolato",
+      "disegno": [
+        "......KKKK......",
+        ".....KeeeeK.....",
+        ".....KeeleK.....",
+        ".....KeeeeK.....",
+        "......KKKK......",
+        ".......KK.......",
+        ".......KG.......",
+        ".......KG.......",
+        ".......KG.......",
+        ".......KG.......",
+        ".......KG.......",
+        ".......KG.......",
+        ".......KG.......",
+        "......KKKK......",
+        ".....KKKKKK.....",
+        "................"
+      ]
+    }
+  }
+}

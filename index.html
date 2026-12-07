@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Le Leggende di Trinacria</title>
+    <meta name="description" content="RPG in pixel art in una Sicilia fantasy" />
+    <meta name="theme-color" content="#1b1622" />
+    <!-- Impostazioni per l'installazione su iPhone -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Trinacria" />
+    <link rel="apple-touch-icon" href="icone/icona-180.png" />
+    <link rel="icon" type="image/png" href="icone/icona-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: #1b1622;
+        overflow: hidden;
+        overscroll-behavior: none;
+        touch-action: none;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      /* Contenitore del gioco: rispetta le zone "sicure" (notch, barra home dell'iPhone) */
+      #gioco {
+        position: fixed;
+        top: env(safe-area-inset-top);
+        bottom: env(safe-area-inset-bottom);
+        left: env(safe-area-inset-left);
+        right: env(safe-area-inset-right);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #gioco canvas {
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+      }
+      /* Avviso quando il telefono è in orizzontale */
+      #gira {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        background: #1b1622;
+        color: #efe6d2;
+        font: 18px/1.4 monospace;
+        text-align: center;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      @media (orientation: landscape) and (max-height: 500px) {
+        #gira {
+          display: flex;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="gioco"></div>
+    <div id="gira">📱 Gira il telefono in verticale per giocare</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

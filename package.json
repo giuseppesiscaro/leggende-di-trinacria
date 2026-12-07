@@ -1,0 +1,22 @@
+{
+  "name": "leggende-di-trinacria",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "RPG in pixel art ambientato in una Sicilia fantasy",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "node strumenti/verifica-dati.mjs && tsc --noEmit && vite build",
+    "anteprima": "vite preview --host",
+    "verifica": "node strumenti/verifica-dati.mjs && tsc --noEmit",
+    "icone": "node strumenti/genera-icone.mjs"
+  },
+  "dependencies": {
+    "phaser": "3.90.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
+  }
+}
