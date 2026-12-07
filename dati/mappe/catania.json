@@ -99,5 +99,26 @@
       "x": 20,
       "y": 1
     }
+  ],
+  "uscite": [
+    {
+      "_nota": "Uscite verso altre zone: da x1,y1 a x2,y2 (tile). 'verso' = id della mappa di destinazione (null = non ancora disponibile).",
+      "x1": 19,
+      "y1": 0,
+      "x2": 21,
+      "y2": 0,
+      "nome": "Via Etnea",
+      "verso": null,
+      "messaggio": "Via Etnea: si aprirà più avanti!"
+    },
+    {
+      "x1": 10,
+      "y1": 31,
+      "x2": 13,
+      "y2": 31,
+      "nome": "Il porto",
+      "verso": null,
+      "messaggio": "Il porto: si aprirà più avanti!"
+    }
   ]
 }

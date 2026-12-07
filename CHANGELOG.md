@@ -2,6 +2,14 @@
 
 Tutte le modifiche rilevanti al gioco, dalla più recente.
 
+## [0.1.1] - 2026-12-07
+
+### Aggiunto
+- Messaggio quando si prova a uscire dalla piazza (Via Etnea, porto): le altre zone arriveranno nelle prossime fasi.
+- Suggerimento iniziale "Usa la croce o tocca la mappa".
+- Campo `uscite` nelle mappe, per collegare le zone tra loro.
+- Pubblicazione su Cloudflare Workers (`wrangler.jsonc`) con richiesta di non indicizzazione ai motori di ricerca.
+
 ## [0.1.0] - 2026-12-07 - Fase 1: prototipo
 
 ### Aggiunto

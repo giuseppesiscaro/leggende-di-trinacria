@@ -67,6 +67,7 @@ for (const file of readdirSync('dati/mappe')) {
   });
   for (const [car, nome] of Object.entries(m.legenda)) if (!tile.tile[nome]) errori.push(`mappa ${file}: la legenda "${car}" usa il tile inesistente "${nome}"`);
   for (const d of m.decorazioni) if (!sprite.sprite[d.sprite]) errori.push(`mappa ${file}: decorazione con sprite inesistente "${d.sprite}"`);
+  for (const u of m.uscite ?? []) if (u.verso && !readdirSync('dati/mappe').includes(`${u.verso}.json`)) errori.push(`mappa ${file}: l'uscita "${u.nome}" porta alla mappa inesistente "${u.verso}"`);
   const ini = m.inizio;
   const carIni = m.righe[ini.y]?.[ini.x];
   if (!carIni || tile.tile[m.legenda[carIni]]?.solido) errori.push(`mappa ${file}: il punto di inizio (${ini.x},${ini.y}) è su un tile solido o fuori mappa`);

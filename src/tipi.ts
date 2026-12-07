@@ -57,6 +57,7 @@ export interface DefinizioneMappa {
   inizio: { x: number; y: number; direzione: string };
   decorazioni: { sprite: string; x: number; y: number }[];
   luoghi: { nome: string; x: number; y: number }[];
+  uscite?: { x1: number; y1: number; x2: number; y2: number; nome: string; verso: string | null; messaggio: string }[];
 }
 
 export interface DatiFont {

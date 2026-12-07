@@ -80,13 +80,32 @@ export class Mappa extends Phaser.Scene {
     this.events.once('shutdown', () => this.comandi.events.off('azione', this.azione, this));
 
     this.mostraAvviso(m.nome, 2500);
+    this.time.delayedCall(3000, () => this.mostraAvviso('Usa la croce o tocca la mappa', 2500));
   }
 
   update(): void {
     if (!this.eroe.inMovimento) {
       const dir = this.prossimaDirezione();
-      if (dir && !this.eroe.passo(dir)) this.percorso = [];
+      if (dir && !this.eroe.passo(dir)) {
+        this.percorso = [];
+        this.controllaUscita(dir);
+      }
     }
+  }
+
+  private ultimoAvvisoUscita = -Infinity;
+
+  /** Se l'eroe prova a uscire dal bordo della mappa, spiega dove porta quell'uscita. */
+  private controllaUscita(dir: Direzione): void {
+    const [dx, dy] = { giu: [0, 1], su: [0, -1], sinistra: [-1, 0], destra: [1, 0] }[dir];
+    const nx = this.eroe.tx + dx;
+    const ny = this.eroe.ty + dy;
+    const fuori = nx < 0 || ny < 0 || nx >= this.larghezza || ny >= this.altezza;
+    if (!fuori || this.time.now - this.ultimoAvvisoUscita < 2500) return;
+    this.ultimoAvvisoUscita = this.time.now;
+    const { tx, ty } = this.eroe;
+    const u = this.mappa.uscite?.find((u) => tx >= u.x1 && tx <= u.x2 && ty >= u.y1 && ty <= u.y2);
+    this.mostraAvviso(u ? u.messaggio : 'Da qui non si passa.', 2000);
   }
 
   /** Decide la prossima direzione: la croce ha la precedenza sul percorso toccato. */
