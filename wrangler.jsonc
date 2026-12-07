@@ -1,0 +1,9 @@
+// Configurazione per Cloudflare Workers: pubblica solo i file statici del gioco (cartella dist/).
+// Il nome deve coincidere con quello del progetto nel pannello di Cloudflare.
+{
+  "name": "leggende-di-trinacria",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
