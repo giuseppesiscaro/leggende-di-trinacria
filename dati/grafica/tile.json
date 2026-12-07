@@ -25,7 +25,11 @@
     "basolato_bianco": {
       "solido": false,
       "da": "basolato",
-      "sostituisci": { "g": "w", "K": "W", "G": "l" }
+      "sostituisci": {
+        "g": "w",
+        "K": "W",
+        "G": "l"
+      }
     },
     "tetto": {
       "solido": true,
@@ -51,7 +55,11 @@
     "tetto_duomo": {
       "solido": true,
       "da": "tetto",
-      "sostituisci": { "o": "G", "t": "a", "T": "g" }
+      "sostituisci": {
+        "o": "G",
+        "t": "a",
+        "T": "g"
+      }
     },
     "muro": {
       "solido": true,
@@ -326,6 +334,162 @@
         ".....KKKKKK.....",
         "................"
       ]
+    },
+    "ingresso": {
+      "solido": false,
+      "_nota": "porta aperta: ci si cammina sopra per entrare",
+      "da": "porta",
+      "sostituisci": {
+        "s": "K",
+        "e": "K",
+        "S": "k"
+      }
+    },
+    "chiosco": {
+      "solido": true,
+      "bancone": true,
+      "da": "bancarella",
+      "sostituisci": {
+        "r": "v",
+        "R": "V",
+        "a": "f",
+        "G": "l"
+      }
+    },
+    "aiuola": {
+      "solido": true,
+      "disegno": [
+        "WWWWWWWWWWWWWWWW",
+        "WVVvvVVVVvvVVVVW",
+        "WVvvvvVVvvvvVVVW",
+        "WvvlvvvVvvfvvVVW",
+        "WVvvvvvvvvvvvvVW",
+        "WVVvvVvvvVVvvVVW",
+        "WVvvvvvfvvvvvvVW",
+        "WvvfvvvvvvlvvvVW",
+        "WVvvvVVvvvvvvVVW",
+        "WVVvvvvvvvvvVVVW",
+        "WVvvvlvvvVvvvvVW",
+        "WVvvvvvvvvvfvvVW",
+        "WVVvvVVvvvvvvVVW",
+        "WVVVVVVVVVVVVVVW",
+        "aaaaaaaaaaaaaaaa",
+        "KKKKKKKKKKKKKKKK"
+      ]
+    },
+    "buio": {
+      "solido": true,
+      "disegno": [
+        "kkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkkkkkk"
+      ]
+    },
+    "muro_interno": {
+      "solido": true,
+      "disegno": [
+        "SSSSSSSSSSSSSSSS",
+        "sssssssssssssssS",
+        "RRRRRRRRRRRRRRRR",
+        "rrrRrrrrrrrRrrrr",
+        "rrrRrrrrrrrRrrrr",
+        "rrrRrrrrrrrRrrrr",
+        "rrrRrrrrrrrRrrrr",
+        "rrrRrrrrrrrRrrrr",
+        "rrrRrrrrrrrRrrrr",
+        "rrrRrrrrrrrRrrrr",
+        "RRRRRRRRRRRRRRRR",
+        "ssssssssssssssss",
+        "sSssssSssssssSss",
+        "ssssssssssssssss",
+        "SSSSSSSSSSSSSSSS",
+        "kkkkkkkkkkkkkkkk"
+      ]
+    },
+    "tenda": {
+      "solido": true,
+      "disegno": [
+        "eeeeeeeeeeeeeeee",
+        "oeoeoeoeoeoeoeoe",
+        "rrRrrrRrrrRrrrRr",
+        "rrRrrrRrrrRrrrRr",
+        "rRrrrRrrrRrrrRrr",
+        "rRrrrRrrrRrrrRrr",
+        "rRrrrRrrrRrrrRrr",
+        "rrRrrrRrrrRrrrRr",
+        "rrRrrrRrrrRrrrRr",
+        "rrRrrrRrrrRrrrRr",
+        "rRrrrRrrrRrrrRrr",
+        "rRrrrRrrrRrrrRrr",
+        "rRrrrRrrrRrrrRrr",
+        "rrRrrrRrrrRrrrRr",
+        "RRRRRRRRRRRRRRRR",
+        "eRReRReRReRReRRe"
+      ]
+    },
+    "palco": {
+      "solido": true,
+      "disegno": [
+        "ssssssssssssssss",
+        "sssSssssssSsssss",
+        "SSSSSSSSSSSSSSSS",
+        "ssssssssssssssss",
+        "sssssSssssssssSs",
+        "SSSSSSSSSSSSSSSS",
+        "ssssssssssssssss",
+        "ssSssssssssSssss",
+        "SSSSSSSSSSSSSSSS",
+        "ssssssssssssssss",
+        "sssssssSssssssss",
+        "SSSSSSSSSSSSSSSS",
+        "YYYYYYYYYYYYYYYY",
+        "eYYeYYeYYeYYeYYe",
+        "SSSSSSSSSSSSSSSS",
+        "kkkkkkkkkkkkkkkk"
+      ]
+    },
+    "pavimento": {
+      "solido": false,
+      "disegno": [
+        "ssssssssSsssssss",
+        "ssssssssSsssssss",
+        "ssssssssSsssssss",
+        "SSSSSSSSSSSSSSSS",
+        "sssSssssssssSsss",
+        "sssSssssssssSsss",
+        "sssSssssssssSsss",
+        "SSSSSSSSSSSSSSSS",
+        "ssssssssSsssssss",
+        "ssssssssSsssssss",
+        "ssssssssSsssssss",
+        "SSSSSSSSSSSSSSSS",
+        "sssSssssssssSsss",
+        "sssSssssssssSsss",
+        "sssSssssssssSsss",
+        "SSSSSSSSSSSSSSSS"
+      ]
+    },
+    "zerbino": {
+      "solido": false,
+      "_nota": "uscita di un interno",
+      "da": "pavimento",
+      "sostituisci": {
+        "s": "R",
+        "S": "r"
+      }
     }
   }
 }

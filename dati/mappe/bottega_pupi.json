@@ -1,0 +1,91 @@
+{
+  "_nota": "Interno della bottega dei pupi.",
+  "id": "bottega_pupi",
+  "nome": "Bottega dei pupi di Mastro Turi",
+  "legenda": {
+    "N": "muro_interno",
+    "T": "tenda",
+    "P": "palco",
+    "p": "pavimento",
+    "k": "buio",
+    "z": "zerbino"
+  },
+  "righe": [
+    "NNNNNNNNNNNN",
+    "NNNNNNNNNNNN",
+    "NNTTTTTTTTNN",
+    "NNPPPPPPPPNN",
+    "NNPPPPPPPPNN",
+    "kppppppppppk",
+    "kppppppppppk",
+    "kppppppppppk",
+    "kppppppppppk",
+    "kppppppppppk",
+    "kkkkkzzkkkkk"
+  ],
+  "inizio": {
+    "x": 5,
+    "y": 9,
+    "direzione": "su"
+  },
+  "decorazioni": [
+    {
+      "sprite": "pupo",
+      "x": 3,
+      "y": 4
+    },
+    {
+      "sprite": "pupo2",
+      "x": 5,
+      "y": 4
+    },
+    {
+      "sprite": "pupo",
+      "x": 7,
+      "y": 4
+    }
+  ],
+  "uscite": [
+    {
+      "nome": "Piazza del Duomo",
+      "x1": 5,
+      "y1": 10,
+      "x2": 6,
+      "y2": 10,
+      "attivazione": "calpesta",
+      "verso": "catania",
+      "arrivo": {
+        "x": 19,
+        "y": 25,
+        "direzione": "giu"
+      }
+    }
+  ],
+  "interazioni": [
+    {
+      "x1": 2,
+      "y1": 2,
+      "x2": 9,
+      "y2": 4,
+      "dialogo": "palco_pupi"
+    }
+  ],
+  "npc": [
+    {
+      "id": "mastro_turi",
+      "x": 2,
+      "y": 6,
+      "direzione": "destra",
+      "dialogo": "mastro_turi"
+    }
+  ],
+  "forzieri": [
+    {
+      "id": "forziere_bottega",
+      "x": 10,
+      "y": 6,
+      "oggetto": "brioche",
+      "quantita": 1
+    }
+  ]
+}

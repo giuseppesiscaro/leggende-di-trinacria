@@ -1,0 +1,29 @@
+{
+  "_nota": "Oggetti. tipo: cura (ridà PV), energia (ridà PE), chiave (oggetto di trama). Gli effetti in battaglia arrivano nella Fase 3.",
+  "oggetti": {
+    "arancino": {
+      "nome": "Arancino",
+      "tipo": "cura",
+      "valore": 40,
+      "descrizione": "Riso, ragù e tanta allegria. A Catania è 'arancino', a Palermo 'arancina': non litigate. Ridà 40 PV."
+    },
+    "cannolo": {
+      "nome": "Cannolo",
+      "tipo": "cura",
+      "valore": 80,
+      "descrizione": "Cialda croccante e ricotta. Ridà 80 PV e il buonumore."
+    },
+    "granita": {
+      "nome": "Granita",
+      "tipo": "energia",
+      "valore": 30,
+      "descrizione": "Granita al limone. Con questo caldo dura poco! Ridà 30 PE."
+    },
+    "brioche": {
+      "nome": "Brioche col tuppo",
+      "tipo": "energia",
+      "valore": 50,
+      "descrizione": "La brioche col 'tuppo' (il ciuffo in cima, come lo chignon). Ridà 50 PE."
+    }
+  }
+}

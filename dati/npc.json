@@ -1,0 +1,117 @@
+{
+  "_nota": "Personaggi secondari (NPC). 'aspetto' come in personaggi.json; capelli possibili anche: corti, calvo. ritratto (facoltativo): ritaglio di uno sprite usato nei dialoghi.",
+  "personaggi": [
+    {
+      "id": "za_pina",
+      "nome": "Za' Pina",
+      "aspetto": {
+        "altezza": 22,
+        "corporatura": "robusta",
+        "capelli": "corti",
+        "coloreCapelli": "grigio_pietra",
+        "pelle": "pelle",
+        "occhiali": null,
+        "barba": false,
+        "vestito": "tunica",
+        "coloreVestito": "basalto_scuro",
+        "dettaglio": "bianco",
+        "righe": false,
+        "pantaloni": "basalto_scuro",
+        "scarpe": "contorno"
+      }
+    },
+    {
+      "id": "don_saro",
+      "nome": "Don Saro",
+      "aspetto": {
+        "altezza": 26,
+        "corporatura": "robusta",
+        "capelli": "calvo",
+        "coloreCapelli": "grigio_pietra",
+        "pelle": "pelle",
+        "occhiali": null,
+        "barba": true,
+        "vestito": "maglia",
+        "coloreVestito": "bianco",
+        "dettaglio": "verde",
+        "righe": false,
+        "pantaloni": "blu_scuro",
+        "scarpe": "contorno"
+      }
+    },
+    {
+      "id": "gnazio",
+      "nome": "Gnazio",
+      "aspetto": {
+        "altezza": 25,
+        "corporatura": "robusta",
+        "capelli": "corti",
+        "coloreCapelli": "nero_capelli",
+        "pelle": "pelle",
+        "occhiali": null,
+        "barba": false,
+        "vestito": "maglia",
+        "coloreVestito": "blu",
+        "dettaglio": "bianco",
+        "righe": false,
+        "pantaloni": "grigio_pietra",
+        "scarpe": "oro"
+      }
+    },
+    {
+      "id": "mastro_turi",
+      "nome": "Mastro Turi",
+      "aspetto": {
+        "altezza": 24,
+        "corporatura": "snella",
+        "capelli": "calvo",
+        "coloreCapelli": "calcare",
+        "pelle": "pelle",
+        "occhiali": "oro",
+        "barba": true,
+        "vestito": "maglia",
+        "coloreVestito": "rosso_scuro",
+        "dettaglio": "oro",
+        "righe": false,
+        "pantaloni": "castano_scuro",
+        "scarpe": "contorno"
+      }
+    },
+    {
+      "id": "turista",
+      "nome": "Turista",
+      "aspetto": {
+        "altezza": 26,
+        "corporatura": "snella",
+        "capelli": "corti",
+        "coloreCapelli": "ocra",
+        "pelle": "pelle",
+        "occhiali": "contorno",
+        "barba": false,
+        "vestito": "maglia",
+        "coloreVestito": "arancio",
+        "dettaglio": "azzurro",
+        "righe": true,
+        "pantaloni": "ocra",
+        "scarpe": "bianco"
+      }
+    }
+  ],
+  "speciali": [
+    {
+      "id": "liotru",
+      "nome": "U Liotru",
+      "ritratto": {
+        "sprite": "liotru",
+        "x": 0,
+        "y": 19,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "narratore",
+      "nome": ""
+    }
+  ]
+}

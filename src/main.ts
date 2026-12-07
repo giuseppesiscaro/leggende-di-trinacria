@@ -3,11 +3,14 @@ import Phaser from 'phaser';
 import { LARGHEZZA } from './config';
 import { Avvio } from './scene/Avvio';
 import { Comandi } from './scene/Comandi';
+import { Dialogo } from './scene/Dialogo';
 import { Galleria } from './scene/Galleria';
 import { Mappa } from './scene/Mappa';
+import { MenuPausa } from './scene/MenuPausa';
 import { Titolo } from './scene/Titolo';
 import { calcolaDimensioni } from './sistemi/scala';
 import { registraServiceWorker } from './sistemi/pwa';
+import { stato } from './sistemi/stato';
 
 const contenitore = document.getElementById('gioco')!;
 const iniziali = calcolaDimensioni(contenitore);
@@ -26,7 +29,7 @@ const gioco = new Phaser.Game({
   input: { activePointers: 3 },
   disableContextMenu: true,
   banner: false,
-  scene: [Avvio, Titolo, Mappa, Comandi, Galleria],
+  scene: [Avvio, Titolo, Mappa, Comandi, Dialogo, MenuPausa, Galleria],
 });
 
 // Quando cambia la dimensione dello schermo (rotazione, barra del browser...) ricalcoliamo la scala.
@@ -44,6 +47,12 @@ window.visualViewport?.addEventListener('resize', adatta);
 
 // Evita il doppio tocco che fa zoom su iPhone.
 document.addEventListener('dblclick', (e) => e.preventDefault(), { passive: false });
+
+// Salvataggio automatico quando si chiude o si nasconde l'app (cambio app, schermo spento...).
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') stato.salvaAuto();
+});
+window.addEventListener('pagehide', () => stato.salvaAuto());
 
 registraServiceWorker();
 

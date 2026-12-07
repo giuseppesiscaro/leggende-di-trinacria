@@ -1,0 +1,580 @@
+{
+ "_nota": "Dialoghi del capitolo 1. Ogni dialogo è una lista di passi. Passi possibili: {chi, testo, glossa?} battuta (chi = id di un personaggio o 'narratore'; glossa = parole del glossario da spiegare); {scelta:[{testo, vai}]}; {se: condizione, vai: id} oppure {se, fine: true}; {vai: id}; {imposta: flag}; {unisci: id}; {dai: oggetto, quantita}; {evento: 'terremoto'}. Condizioni: 'nome_flag', '!nome_flag' (non vero), 'gruppo:carla' (Carla nel gruppo), 'tutti' (gruppo completo).",
+ "dialoghi": {
+  "intro": [
+   {
+    "chi": "narratore",
+    "testo": "Catania, gennaio. Dovrebbe fare freddo... e invece si suda come ad agosto."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Da stamattina l'Etna brontola, e in piazza del Duomo tutti guardano il cielo."
+   },
+   {
+    "chi": "aurora",
+    "testo": "Che caldo assurdo! Il mio Fuoco dell'Etna è più fresco di quest'aria."
+   },
+   {
+    "chi": "aurora",
+    "testo": "Mamma ha detto di trovare gli altri: Antonio, Carla e Isabella. Dove si saranno cacciati?"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Cerca i tuoi cugini! Per parlare con qualcuno mettiti davanti a lui e premi A, oppure toccalo."
+   }
+  ],
+  "antonio": [
+   {
+    "chi": "antonio",
+    "testo": "Aurora! Talìa! Quaranta palleggi senza farlo cadere!",
+    "glossa": [
+     "talìa"
+    ]
+   },
+   {
+    "chi": "aurora",
+    "testo": "Antonio, l'Etna trema e tu palleggi?"
+   },
+   {
+    "chi": "antonio",
+    "testo": "Il pallone non sa che l'Etna trema. E nemmeno io, se nessuno me lo dice."
+   },
+   {
+    "scelta": [
+     {
+      "testo": "Ti sfido ai palleggi!",
+      "vai": "antonio_sfida"
+     },
+     {
+      "testo": "Basta giocare, si parte.",
+      "vai": "antonio_unisce"
+     }
+    ]
+   }
+  ],
+  "antonio_sfida": [
+   {
+    "chi": "aurora",
+    "testo": "Uno... due... ahia, il piede!"
+   },
+   {
+    "chi": "antonio",
+    "testo": "Due a quaranta. La magia non serve a tutto, sorellona!"
+   },
+   {
+    "chi": "aurora",
+    "testo": "Ti ricordo che so lanciare palle di fuoco."
+   },
+   {
+    "chi": "antonio",
+    "testo": "...Pareggio. Facciamo pareggio."
+   },
+   {
+    "vai": "antonio_unisce"
+   }
+  ],
+  "antonio_unisce": [
+   {
+    "chi": "antonio",
+    "testo": "Va bene, vengo. Ma il pallone viene con me. Sempre."
+   },
+   {
+    "unisci": "antonio"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Antonio si unisce al gruppo!"
+   },
+   {
+    "vai": "controlla_gruppo"
+   }
+  ],
+  "carla": [
+   {
+    "chi": "carla",
+    "testo": "Bu."
+   },
+   {
+    "chi": "aurora",
+    "testo": "AAAH! Carla! Da dove sbuchi?"
+   },
+   {
+    "chi": "carla",
+    "testo": "Sono qui da dieci minuti. Mi sei passata davanti due volte. Complimenti."
+   },
+   {
+    "chi": "carla",
+    "testo": "Mi nascondo dal pescivendolo. Dice che gli manca un'acciuga. Calunnie."
+   },
+   {
+    "scelta": [
+     {
+      "testo": "L'hai presa tu, vero?",
+      "vai": "carla_acciuga"
+     },
+     {
+      "testo": "Vieni, ci serve un'esperta.",
+      "vai": "carla_unisce"
+     }
+    ]
+   }
+  ],
+  "carla_acciuga": [
+   {
+    "chi": "carla",
+    "testo": "Diciamo che l'ho presa in prestito. Per un gatto. Il gatto ringrazia."
+   },
+   {
+    "vai": "carla_unisce"
+   }
+  ],
+  "carla_unisce": [
+   {
+    "chi": "carla",
+    "testo": "Va bene, vengo. Solo perché qui c'è una puzza di pesce che stordisce."
+   },
+   {
+    "chi": "carla",
+    "testo": "E se vedi mia sorella, ferma il suo cavallo col corno prima che si mangi tutta Catania."
+   },
+   {
+    "unisci": "carla"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Carla si unisce al gruppo!"
+   },
+   {
+    "vai": "controlla_gruppo"
+   }
+  ],
+  "isabella": [
+   {
+    "chi": "isabella",
+    "testo": "Cassatella, piano! È la tua quinta granita!"
+   },
+   {
+    "chi": "narratore",
+    "testo": "L'unicorno ha il muso tutto sporco di granita al limone. Sembra felicissimo."
+   },
+   {
+    "chi": "aurora",
+    "testo": "Isabella! Un unicorno in Via Etnea... e nessuno dice niente?"
+   },
+   {
+    "chi": "isabella",
+    "testo": "Siamo a Catania. Ieri c'era un signore con una capra sul motorino."
+   },
+   {
+    "chi": "isabella",
+    "testo": "Don Saro dice che le granite si sciolgono appena le fa. Cassatella lo aiuta a finirle prima."
+   },
+   {
+    "scelta": [
+     {
+      "testo": "Offri una granita a Cassatella",
+      "vai": "isabella_granita"
+     },
+     {
+      "testo": "Andiamo, è un'emergenza!",
+      "vai": "isabella_unisce"
+     }
+    ]
+   }
+  ],
+  "isabella_granita": [
+   {
+    "chi": "narratore",
+    "testo": "Cassatella nitrisce di gioia e ti lecca la faccia. Appiccicoso."
+   },
+   {
+    "chi": "isabella",
+    "testo": "Le piaci! Non lo fa con nessuno. Cioè, lo fa con tutti. Ma con te di più."
+   },
+   {
+    "imposta": "cassatella_amica"
+   },
+   {
+    "vai": "isabella_unisce"
+   }
+  ],
+  "isabella_unisce": [
+   {
+    "chi": "isabella",
+    "testo": "Io e Cassatella siamo pronte! Vero, sciatu meu?",
+    "glossa": [
+     "sciatu meu"
+    ]
+   },
+   {
+    "chi": "narratore",
+    "testo": "Cassatella starnutisce una nuvola di brillantini. Dev'essere un sì."
+   },
+   {
+    "unisci": "isabella"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Isabella e Cassatella si uniscono al gruppo!"
+   },
+   {
+    "vai": "controlla_gruppo"
+   }
+  ],
+  "controlla_gruppo": [
+   {
+    "se": "!tutti",
+    "fine": true
+   },
+   {
+    "evento": "terremoto"
+   },
+   {
+    "chi": "narratore",
+    "testo": "La terra trema! Un barrito fortissimo arriva dalla piazza del Duomo..."
+   },
+   {
+    "chi": "isabella",
+    "testo": "Cassatella ha paura! Cos'era quel verso?"
+   },
+   {
+    "chi": "antonio",
+    "testo": "Sembrava... un elefante?"
+   },
+   {
+    "chi": "aurora",
+    "testo": "C'è un solo elefante a Catania. U Liotru! Amunì!",
+    "glossa": [
+     "amunì",
+     "liotru"
+    ]
+   },
+   {
+    "imposta": "richiamo_liotru"
+   }
+  ],
+  "don_saro": [
+   {
+    "se": "granita_ricevuta",
+    "vai": "don_saro_dopo"
+   },
+   {
+    "chi": "don_saro",
+    "testo": "Mizzica, che camurrìa! Faccio la granita e si scioglie prima che dico 'limone'!",
+    "glossa": [
+     "mizzica",
+     "camurrìa"
+    ]
+   },
+   {
+    "chi": "don_saro",
+    "testo": "Gennaio, e la granita diventa brodo. Qua c'è qualcosa che non va, picciotti.",
+    "glossa": [
+     "picciotti"
+    ]
+   },
+   {
+    "chi": "don_saro",
+    "testo": "Tenete, mangiatene una prima che diventi minestra."
+   },
+   {
+    "dai": "granita",
+    "quantita": 1
+   },
+   {
+    "imposta": "granita_ricevuta"
+   }
+  ],
+  "don_saro_dopo": [
+   {
+    "chi": "don_saro",
+    "testo": "Se trovate chi si è rubato l'inverno, ditegli che mi deve un camion di limoni."
+   }
+  ],
+  "chiosco": [
+   {
+    "vai": "don_saro"
+   }
+  ],
+  "turista": [
+   {
+    "chi": "turista",
+    "testo": "Scusate, è sempre così caldo a gennaio in Sicilia? La guida diceva di portare il cappotto..."
+   },
+   {
+    "chi": "aurora",
+    "testo": "Di solito no. Di solito a gennaio si mangia la granita e basta."
+   },
+   {
+    "chi": "turista",
+    "testo": "Ah. Quindi la granita si mangia sempre?"
+   },
+   {
+    "chi": "aurora",
+    "testo": "Sempre."
+   }
+  ],
+  "za_pina": [
+   {
+    "chi": "za_pina",
+    "testo": "Ah, picciridda! Con questo caldo pure U Liotru suda.",
+    "glossa": [
+     "picciridda"
+    ]
+   },
+   {
+    "chi": "za_pina",
+    "testo": "Mia nonna diceva: quando l'Etna brontola d'inverno, qualcuno ha toccato quello che non doveva toccare."
+   }
+  ],
+  "gnazio": [
+   {
+    "se": "!gruppo:carla",
+    "vai": "gnazio_prima"
+   },
+   {
+    "chi": "gnazio",
+    "testo": "Pesce frisco! Masculini, pesce spada! ...Mmh, quella ragazza mi sembra familiare.",
+    "glossa": [
+     "frisco",
+     "masculini"
+    ]
+   },
+   {
+    "chi": "carla",
+    "testo": "Mai vista prima. Bel pesce, comunque."
+   }
+  ],
+  "gnazio_prima": [
+   {
+    "chi": "gnazio",
+    "testo": "Pesce frisco! Masculini, alici, pesce spada!",
+    "glossa": [
+     "frisco",
+     "masculini"
+    ]
+   },
+   {
+    "chi": "gnazio",
+    "testo": "Ehi, hai visto una ragazza coi capelli lunghi che sparisce come un'ombra? Mi manca un'acciuga!"
+   },
+   {
+    "chi": "aurora",
+    "testo": "(Mi sa che è mia cugina...)"
+   }
+  ],
+  "mastro_turi": [
+   {
+    "chi": "mastro_turi",
+    "testo": "Benvenuti nella bottega dei pupi! Io sono Mastro Turi, puparo da quarant'anni."
+   },
+   {
+    "chi": "mastro_turi",
+    "testo": "Lo sapete il cuntu del Cuore dell'Etna? Una gemma di lava viva, nascosta sotto il vulcano.",
+    "glossa": [
+     "cuntu"
+    ]
+   },
+   {
+    "chi": "mastro_turi",
+    "testo": "Finché batte, l'isola sta in equilibrio. E Colapesce, in fondo al mare, ha la forza di reggerla."
+   },
+   {
+    "scelta": [
+     {
+      "testo": "E se qualcuno lo rubasse?",
+      "vai": "turi_furto"
+     },
+     {
+      "testo": "Che bei pupi!",
+      "vai": "turi_pupi"
+     }
+    ]
+   }
+  ],
+  "turi_furto": [
+   {
+    "chi": "mastro_turi",
+    "testo": "Allora l'isola si scalda, si secca... e si inclina. Ma sono solo cunti, picciotti. Vero?"
+   },
+   {
+    "vai": "turi_fine"
+   }
+  ],
+  "turi_pupi": [
+   {
+    "chi": "mastro_turi",
+    "testo": "Orlando e Rinaldo, paladini di Francia ma siciliani nel cuore! Combattono solo per una giusta causa."
+   },
+   {
+    "vai": "turi_fine"
+   }
+  ],
+  "turi_fine": [
+   {
+    "se": "turi_regalo",
+    "fine": true
+   },
+   {
+    "chi": "mastro_turi",
+    "testo": "Prendete questo, per il viaggio. Un paladino non combatte a stomaco vuoto."
+   },
+   {
+    "dai": "cannolo",
+    "quantita": 1
+   },
+   {
+    "imposta": "turi_regalo"
+   }
+  ],
+  "palco_pupi": [
+   {
+    "chi": "narratore",
+    "testo": "I pupi aspettano lo spettacolo. Uno di loro sembra farti l'occhiolino... O forse è la polvere."
+   }
+  ],
+  "liotru": [
+   {
+    "se": "richiamo_liotru",
+    "vai": "liotru_sveglio"
+   },
+   {
+    "chi": "narratore",
+    "testo": "U Liotru, l'elefante di pietra lavica: il simbolo di Catania.",
+    "glossa": [
+     "liotru"
+    ]
+   },
+   {
+    "chi": "narratore",
+    "testo": "Sembra che ti stia guardando... Ma è solo una statua. Vero?"
+   }
+  ],
+  "liotru_sveglio": [
+   {
+    "se": "fase2_fine",
+    "vai": "liotru_dopo"
+   },
+   {
+    "evento": "terremoto"
+   },
+   {
+    "chi": "narratore",
+    "testo": "La pietra scricchiola. Gli occhi dell'elefante si accendono di una luce rossa come la lava!"
+   },
+   {
+    "chi": "liotru",
+    "testo": "Finalmente, picciotti! Vi aspetto da stamattina. Sono U Liotru."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Mizzica... la statua parla!",
+    "glossa": [
+     "mizzica"
+    ]
+   },
+   {
+    "chi": "carla",
+    "testo": "Ok. Io me ne vado. Ciao a tutti."
+   },
+   {
+    "chi": "isabella",
+    "testo": "Carla, aspetta! È gentile, guarda come sorride!"
+   },
+   {
+    "chi": "liotru",
+    "testo": "Ascoltatemi bene. Stanotte qualcuno è sceso sotto l'Etna e ha rubato il Cuore."
+   },
+   {
+    "chi": "liotru",
+    "testo": "Per questo fa caldo, per questo la terra trema. Senza il Cuore la Sicilia si scioglie come una granita al sole."
+   },
+   {
+    "chi": "aurora",
+    "testo": "E perché lo dici proprio a noi?"
+   },
+   {
+    "chi": "liotru",
+    "testo": "Perché voi quattro avete qualcosa di speciale. Fuoco, ombra, un pallone... e un unicorno. Non capita tutti i giorni."
+   },
+   {
+    "chi": "liotru",
+    "testo": "Il ladro ha lasciato una traccia nei sotterranei della città. Dovete scendere laggiù."
+   },
+   {
+    "scelta": [
+     {
+      "testo": "Ci stiamo! Amunì!",
+      "vai": "liotru_si"
+     },
+     {
+      "testo": "Prima si fa merenda?",
+      "vai": "liotru_merenda"
+     }
+    ]
+   }
+  ],
+  "liotru_merenda": [
+   {
+    "chi": "liotru",
+    "testo": "Un arancino al volo, e poi via. La Sicilia non aspetta!"
+   },
+   {
+    "dai": "arancino",
+    "quantita": 1
+   },
+   {
+    "vai": "liotru_si"
+   }
+  ],
+  "liotru_si": [
+   {
+    "chi": "liotru",
+    "testo": "Bravi. Vi aprirò io la strada. Ma state attenti: laggiù non sarete soli."
+   },
+   {
+    "imposta": "fase2_fine"
+   },
+   {
+    "chi": "narratore",
+    "testo": "FINE DELLA FASE 2! L'avventura continua nella Fase 3: i sotterranei di Catania e le prime battaglie."
+   }
+  ],
+  "liotru_dopo": [
+   {
+    "chi": "liotru",
+    "testo": "I sotterranei vi aspettano, picciotti. Si apriranno nella Fase 3!"
+   }
+  ],
+  "duomo_porta": [
+   {
+    "chi": "narratore",
+    "testo": "Il Duomo di Sant'Agata, la patrona di Catania. Il portone è chiuso."
+   }
+  ],
+  "amenano": [
+   {
+    "chi": "narratore",
+    "testo": "La Fontana dell'Amenano: l'acqua di un fiume che scorre sotto la città. I catanesi la chiamano 'acqua a linzolu'.",
+    "glossa": [
+     "acqua a linzolu"
+    ]
+   }
+  ],
+  "bancarella": [
+   {
+    "chi": "narratore",
+    "testo": "Pesce spada, alici, masculini... Un profumo di mare. Molto, molto forte.",
+    "glossa": [
+     "masculini"
+    ]
+   }
+  ],
+  "insegna_pupi": [
+   {
+    "chi": "narratore",
+    "testo": "OPERA DEI PUPI di Mastro Turi. Spettacoli tutti i giorni (tranne quando il puparo dorme)."
+   }
+  ]
+ }
+}

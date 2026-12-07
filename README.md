@@ -3,16 +3,34 @@
 RPG a turni in pixel art, ambientato in una Sicilia fantasy, da giocare sul telefono.
 È una PWA: si installa sulla schermata Home e funziona anche offline.
 
-**Stato attuale: Fase 1 (prototipo)**: titolo, piazza del Duomo di Catania, Aurora che cammina con i comandi touch.
+**Stato attuale: Fase 2 (gruppo e dialoghi)**: Catania (piazza del Duomo, Via Etnea, bottega dei pupi), i quattro cugini che si riuniscono, dialoghi con scelte e parole in siciliano, menu e salvataggi. I combattimenti arrivano nella Fase 3.
 
 ---
 
-## Come si gioca (Fase 1)
+## Come si gioca
 
 - **Croce direzionale** (in basso a sinistra): tieni premuto per camminare. Puoi far scivolare il dito per cambiare direzione.
-- **Tocca un punto della mappa**: Aurora ci va da sola, girando attorno agli ostacoli.
-- **Pulsante A** (in basso a destra): per ora ti dice il nome del luogo vicino (U Liotru, Duomo, Pescheria...).
-- Sul computer: frecce della tastiera + barra spaziatrice.
+- **Tocca un punto della mappa**: il gruppo ci va da solo, girando attorno agli ostacoli.
+  Se tocchi una persona o un forziere, ci si avvicina e ci parla / lo apre.
+- **Pulsante A** (in basso a destra): parla con chi hai davanti, apri forzieri, guarda le cose (U Liotru, la fontana, le bancarelle...).
+- **Pulsante ≡** (sopra la A): menu. Nei dialoghi **tocca lo schermo** per andare avanti.
+- Sul computer: frecce + barra spaziatrice (A) + ESC (menu).
+
+**Capitolo 1 (fin dove arriva la Fase 2)**: trova Antonio, Carla e Isabella (una è in Via Etnea, a nord della piazza).
+Quando il gruppo è completo succede qualcosa in piazza... Ci sono anche la bottega dei pupi di Mastro Turi
+(la porta sotto l'insegna) e tre forzieri nascosti.
+
+**Menu ≡**
+- *Gruppo*: tocca un personaggio per farlo camminare davanti.
+- *Zaino*: gli oggetti raccolti, con la descrizione (si useranno in battaglia dalla Fase 3).
+- *Dizionario*: le parole siciliane incontrate, con il significato.
+- *Salva*: 3 slot, più **Salva su file** (sul telefono apre "Condividi": puoi salvarlo in File, Drive, WhatsApp...).
+- *Carica*: salvataggio automatico, 3 slot, oppure **Carica da file**.
+- *Opzioni*: difficoltà, velocità del testo, comandi per mancini, audio (per ora il gioco è muto).
+
+**Salvataggio automatico**: avviene a ogni cambio di zona, dopo ogni dialogo, all'apertura del menu e quando
+si chiude o si nasconde l'app. Al titolo, *Continua* riprende da lì. I salvataggi stanno nel browser del telefono:
+se si cancellano i dati del sito si perdono, per questo c'è *Salva su file*.
 
 ### Installarlo sul telefono (solo se pubblicato online, vedi sotto)
 
@@ -22,7 +40,7 @@ RPG a turni in pixel art, ambientato in una Sicilia fantasy, da giocare sul tele
 
 ### Indirizzi speciali (per prove)
 
-- `...?salta`: salta il titolo e va subito sulla mappa.
+- `...?salta`: salta il titolo e l'introduzione e inizia una partita di prova (attenzione: sostituisce il salvataggio automatico).
 - `...?galleria`: mostra tutti i personaggi generati, per controllare aspetto e proporzioni.
 
 ---
@@ -63,7 +81,11 @@ se hai sbagliato qualcosa (una riga troppo corta, un colore inesistente...) ti d
 | `dati/grafica/tile.json` | I disegni dei tile 16×16 della mappa |
 | `dati/grafica/sprite.json` | Disegni più grandi (U Liotru, l'Etna del titolo) |
 | `dati/grafica/font.json` | Il font pixel (lettere disegnate con `#`) |
-| `dati/mappe/catania.json` | La mappa di Catania |
+| `dati/npc.json` | Aspetto delle altre persone (Za Pina, Don Saro...) e dei personaggi speciali (U Liotru) |
+| `dati/dialoghi/capitolo1.json` | Tutti i dialoghi del capitolo 1 (spiegazione dei comandi nel campo `_nota`) |
+| `dati/oggetti.json` | Gli oggetti (arancino, cannolo, granita...) con nome e descrizione |
+| `dati/glossario.json` | Le parole siciliane e il loro significato |
+| `dati/mappe/*.json` | Le mappe: piazza del Duomo, Via Etnea, bottega dei pupi |
 
 ### Cambiare l'aspetto di un personaggio
 
@@ -100,7 +122,10 @@ Scorciatoie:
 
 In `dati/mappe/catania.json`, `righe` è la mappa vista dall'alto: un carattere per tile.
 La `legenda` dice quale tile corrisponde a ogni carattere (es. `"T": "tetto"`). Tutte le righe devono essere lunghe uguali.
-`inizio` è il punto di partenza dell'eroe; `luoghi` sono i nomi mostrati premendo A.
+`inizio` è il punto di partenza dell'eroe. Altri campi:
+- `uscite`: collegamenti con altre mappe (`bordo` = uscendo dal bordo, `calpesta` = passando sopra una porta).
+- `npc`: le persone, con posizione, dialogo e `condizione` (es. `"!gruppo:carla"` = c'è solo finché Carla non è nel gruppo).
+- `forzieri`: posizione e contenuto. `interazioni`: zone che si possono "guardare" con A.
 
 ### Sostituire la grafica con immagini PNG vere
 
@@ -150,9 +175,10 @@ src/
   config.ts      ← costanti (risoluzione, dimensione tile, velocità)
   dati.ts        ← raccoglie i JSON
   grafica/       ← generazione della grafica in codice (palette, tile, sprite, personaggi, font)
-  scene/         ← schermate: Avvio, Titolo, Mappa, Comandi (croce e pulsanti), Galleria
-  oggetti/       ← l'eroe che cammina
-  sistemi/       ← scala dello schermo, ricerca del percorso, service worker
+  scene/         ← schermate: Avvio, Titolo, Mappa, Comandi, Dialogo, MenuPausa, Galleria
+  oggetti/       ← personaggi che camminano (Figura) e l'eroe con il gruppo che lo segue (Eroe)
+  ui/            ← finestre e liste toccabili
+  sistemi/       ← stato e salvataggi, interprete dei dialoghi, scala, percorso, service worker
 strumenti/       ← script di supporto (verifica dati, icone, test, modello del service worker)
 ```
 

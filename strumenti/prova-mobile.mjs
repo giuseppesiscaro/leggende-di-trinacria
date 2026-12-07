@@ -32,9 +32,9 @@ for (const nome of telefoni) {
   verifica(info.cssW <= info.vw + 0.5 && info.cssH <= info.vh + 0.5, 'il gioco sta tutto nello schermo');
   await page.screenshot({ path: `${out}/${nome.replace(/ /g, '_')}-1-titolo.png` });
 
-  // Tocco per iniziare
-  await page.touchscreen.tap(info.vw / 2, info.vh / 2);
-  await page.waitForFunction(() => window.__trinacria.scene.isActive('Mappa'));
+  // Partita di prova senza titolo né introduzione (?salta)
+  await page.goto(url + (url.includes('?') ? '&' : '?') + 'salta');
+  await page.waitForFunction(() => window.__trinacria?.scene.isActive('Mappa'));
   await page.waitForTimeout(300);
   const pos = () => page.evaluate(() => { const s = window.__trinacria.scene.getScene('Mappa'); return { x: s.eroe.tx, y: s.eroe.ty }; });
   const p0 = await pos();

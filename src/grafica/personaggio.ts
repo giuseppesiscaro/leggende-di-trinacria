@@ -6,9 +6,10 @@ import Phaser from 'phaser';
 import { PG_ALTEZZA as AH, PG_LARGHEZZA as AW } from '../config';
 import type { AspettoPersonaggio, DefinizionePersonaggio } from '../tipi';
 import { carDi, disegnaMatrice, ombra } from './palette';
+import { CAV_ALTEZZA, CAV_LARGHEZZA, disegnaCavalcatura } from './cavalcatura';
 
-type Griglia = string[][];
-type Vista = 'giu' | 'su' | 'lato';
+export type Griglia = string[][];
+export type Vista = 'giu' | 'su' | 'lato';
 
 /** Indice del fotogramma: direzione (0 giù, 1 su, 2 lato) * 3 + posa (0 fermo, 1-2 passi). */
 export const fotogramma = (vista: Vista, posa: number) => ({ giu: 0, su: 1, lato: 2 })[vista] * 3 + posa;
@@ -39,7 +40,7 @@ function colori(a: AspettoPersonaggio) {
 }
 
 /** Disegna un fotogramma. passo: 0 = fermo, 1/2 = gambe alternate. */
-function disegnaFotogramma(a: AspettoPersonaggio, vista: Vista, passo: number): Griglia {
+export function disegnaFotogramma(a: AspettoPersonaggio, vista: Vista, passo: number): Griglia {
   const g = nuovaGriglia();
   const c = colori(a);
   const px = (x: number, y: number, car: string) => {
@@ -61,6 +62,8 @@ function disegnaFotogramma(a: AspettoPersonaggio, vista: Vista, passo: number): 
   const capelliLunghi = a.capelli === 'lisci_lunghi' || a.capelli === 'ricci_lunghi';
   const ricci = a.capelli === 'ricci' || a.capelli === 'ricci_lunghi';
   const fineCapelliLunghi = y0 + (capelliLunghi ? 13 : ricci ? 10 : 0);
+  const corti = a.capelli === 'spazzola' || a.capelli === 'corti' || a.capelli === 'calvo';
+  const calvo = a.capelli === 'calvo';
 
   // ---------- GAMBE ----------
   if (!tunica) {
@@ -186,24 +189,30 @@ function disegnaFotogramma(a: AspettoPersonaggio, vista: Vista, passo: number): 
 
   // ---------- CAPELLI ----------
   if (vista === 'su') {
-    rett(4, y0 + 1, 8, 7, c.cap);
-    rett(5, y0, 6, 1, c.cap);
-    if (a.capelli === 'spazzola') {
+    rett(4, y0 + 1, 8, 7, calvo ? c.pel : c.cap);
+    rett(5, y0, 6, 1, calvo ? c.pel : c.cap);
+    if (calvo) rett(4, y0 + 4, 8, 3, c.cap); // corona di capelli sulla nuca
+    if (corti) {
       rett(5, y0 + 6, 6, 3, c.pel);
       px(4, y0 + 6, c.pelO);
       px(11, y0 + 6, c.pelO);
     } else {
       rett(4, y0 + 8, 8, 1, c.cap);
     }
-    for (let x = 5; x <= 10; x += 2) px(x, y0 + 1, c.capO);
+    if (!calvo) for (let x = 5; x <= 10; x += 2) px(x, y0 + 1, c.capO);
   } else if (vista === 'giu') {
-    rett(5, y0, 6, 1, c.cap);
-    rett(4, y0 + 1, 8, 2, c.cap);
-    if (a.capelli === 'spazzola') {
-      for (let x = 5; x <= 10; x += 2) px(x, y0, c.capO);
+    rett(5, y0, 6, 1, calvo ? c.pel : c.cap);
+    rett(4, y0 + 1, 8, 2, calvo ? c.pel : c.cap);
+    if (corti) {
+      if (a.capelli === 'spazzola') for (let x = 5; x <= 10; x += 2) px(x, y0, c.capO);
+      if (calvo) px(9, y0 + 1, 'l'); // riflesso sulla testa pelata
       rett(6, y0 + 2, 4, 1, c.pel); // fronte
       px(4, y0 + 3, c.cap);
       px(11, y0 + 3, c.cap);
+      if (calvo) {
+        px(4, y0 + 4, c.cap);
+        px(11, y0 + 4, c.cap);
+      }
     } else {
       // frangia e lati che scendono
       const fine = capelliLunghi ? y0 + 12 : y0 + (ricci ? 9 : 6);
@@ -228,12 +237,12 @@ function disegnaFotogramma(a: AspettoPersonaggio, vista: Vista, passo: number): 
     }
   } else {
     // lato (verso destra): capelli sulla nuca a sinistra
-    rett(5, y0, 6, 1, c.cap);
-    rett(4, y0 + 1, 8, 2, c.cap);
-    if (a.capelli === 'spazzola') {
-      rett(4, y0 + 3, 3, 3, c.cap);
+    rett(5, y0, 6, 1, calvo ? c.pel : c.cap);
+    rett(4, y0 + 1, 8, 2, calvo ? c.pel : c.cap);
+    if (corti) {
+      rett(4, y0 + (calvo ? 4 : 3), 3, calvo ? 3 : 3, c.cap);
       px(6, y0 + 5, c.pelO); // orecchio
-      for (let x = 5; x <= 10; x += 2) px(x, y0, c.capO);
+      if (a.capelli === 'spazzola') for (let x = 5; x <= 10; x += 2) px(x, y0, c.capO);
     } else {
       const fine = capelliLunghi ? y0 + 12 : y0 + (ricci ? 9 : 7);
       for (let y = y0 + 1; y <= fine; y++) rett(4, y, 3, 1, c.cap);
@@ -313,34 +322,54 @@ function contorna(g: Griglia): void {
 }
 
 export const chiavePg = (id: string) => `pg-${id}`;
+/** Versione "a piedi" (usata per i ritratti dei personaggi a cavallo). */
+export const chiavePgAPiedi = (id: string) => `pg-${id}-a-piedi`;
 export const chiavePngPg = (id: string) => `png-pg-${id}`;
+
+const VISTE: Vista[] = ['giu', 'su', 'lato'];
+
+/** Disegna 9 fotogrammi su una nuova texture. */
+function creaFoglio(
+  scena: Phaser.Scene,
+  chiave: string,
+  larghezza: number,
+  altezza: number,
+  disegna: (vista: Vista, posa: number) => Griglia,
+): void {
+  const tela = scena.textures.createCanvas(chiave, larghezza * 9, altezza);
+  if (!tela) return;
+  const ctx = tela.getContext();
+  VISTE.forEach((vista) => {
+    for (let posa = 0; posa < 3; posa++) {
+      const g = disegna(vista, posa);
+      const i = fotogramma(vista, posa);
+      disegnaMatrice(ctx, g.map((r) => r.join('')), i * larghezza, 0);
+      tela.add(i, 0, i * larghezza, 0, larghezza, altezza);
+    }
+  });
+  tela.refresh();
+}
 
 /** Crea la texture con i 9 fotogrammi del personaggio e le sue animazioni di camminata. */
 export function creaPersonaggio(scena: Phaser.Scene, def: DefinizionePersonaggio): void {
   const chiave = chiavePg(def.id);
   if (scena.textures.exists(chiave)) return;
-  const viste: Vista[] = ['giu', 'su', 'lato'];
+  const cav = def.cavalcatura;
+
+  // Versione a piedi: sempre disponibile (serve anche per il ritratto).
+  const chiaveAPiedi = cav ? chiavePgAPiedi(def.id) : chiave;
+  creaFoglio(scena, chiaveAPiedi, AW, AH, (v, p) => disegnaFotogramma(def.aspetto, v, p));
 
   if (def.png && scena.textures.exists(chiavePngPg(def.id))) {
-    // PNG fornito: 9 fotogrammi 16x28 affiancati, nello stesso ordine.
+    // PNG fornito: 9 fotogrammi affiancati, nello stesso ordine (16x28, oppure 24x28 se a cavallo).
     const img = scena.textures.get(chiavePngPg(def.id)).getSourceImage() as HTMLImageElement;
-    scena.textures.addSpriteSheet(chiave, img, { frameWidth: AW, frameHeight: AH });
-  } else {
-    const tela = scena.textures.createCanvas(chiave, AW * 9, AH);
-    if (!tela) return;
-    const ctx = tela.getContext();
-    viste.forEach((vista) => {
-      for (let posa = 0; posa < 3; posa++) {
-        const g = disegnaFotogramma(def.aspetto, vista, posa);
-        const i = fotogramma(vista, posa);
-        disegnaMatrice(ctx, g.map((r) => r.join('')), i * AW, 0);
-        tela.add(i, 0, i * AW, 0, AW, AH);
-      }
-    });
-    tela.refresh();
+    if (scena.textures.exists(chiave)) scena.textures.remove(chiave);
+    scena.textures.addSpriteSheet(chiave, img, { frameWidth: cav ? CAV_LARGHEZZA : AW, frameHeight: AH });
+  } else if (cav) {
+    creaFoglio(scena, chiave, CAV_LARGHEZZA, CAV_ALTEZZA, (v, p) => disegnaCavalcatura(cav, def.aspetto, v, p));
   }
 
-  for (const vista of viste) {
+  for (const vista of VISTE) {
     scena.anims.create({
       key: `${chiave}-cammina-${vista}`,
       frames: [1, 0, 2, 0].map((p) => ({ key: chiave, frame: fotogramma(vista, p) })),

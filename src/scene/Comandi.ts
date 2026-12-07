@@ -3,10 +3,12 @@
 import Phaser from 'phaser';
 import { hexDi } from '../grafica/palette';
 import { testo } from '../grafica/font';
+import { stato } from '../sistemi/stato';
 import type { Direzione } from '../tipi';
 
 const RAGGIO_CROCE = 26; // pixel di gioco (circa 52-60 pixel reali sul telefono)
 const RAGGIO_A = 15;
+const RAGGIO_MENU = 11;
 const ZONA_MORTA = 4;
 
 export class Comandi extends Phaser.Scene {
@@ -16,6 +18,9 @@ export class Comandi extends Phaser.Scene {
   private evidenzia!: Phaser.GameObjects.Image;
   private pulsanteA!: Phaser.GameObjects.Image;
   private letteraA!: Phaser.GameObjects.BitmapText;
+  private pulsanteMenu!: Phaser.GameObjects.Image;
+  /** false durante dialoghi e menu: i comandi spariscono e non reagiscono. */
+  private attivo = true;
 
   constructor() {
     super('Comandi');
@@ -23,6 +28,7 @@ export class Comandi extends Phaser.Scene {
 
   /** Direzione premuta in questo momento (croce o tastiera). */
   direzioneCorrente(): Direzione | null {
+    if (!this.attivo) return null;
     if (this.direzione) return this.direzione;
     const k = this.input.keyboard;
     if (!k) return null;
@@ -38,6 +44,8 @@ export class Comandi extends Phaser.Scene {
 
   /** true se il punto (in pixel di gioco) è sopra un comando: lì il tocco non muove l'eroe. */
   inZonaComandi(x: number, y: number): boolean {
+    if (!this.attivo) return false;
+    if (Phaser.Math.Distance.Between(x, y, this.pulsanteMenu.x, this.pulsanteMenu.y) <= RAGGIO_MENU + 6) return true;
     const dc = Phaser.Math.Distance.Between(x, y, this.croce.x, this.croce.y);
     const da = Phaser.Math.Distance.Between(x, y, this.pulsanteA.x, this.pulsanteA.y);
     return dc <= RAGGIO_CROCE + 8 || da <= RAGGIO_A + 8;
@@ -50,6 +58,7 @@ export class Comandi extends Phaser.Scene {
     this.evidenzia = this.add.image(0, 0, 'ui-croce-su').setVisible(false);
     this.pulsanteA = this.add.image(0, 0, 'ui-tasto').setAlpha(0.85);
     this.letteraA = testo(this, 0, 0, 'A', 'font-chiaro');
+    this.pulsanteMenu = this.add.image(0, 0, 'ui-menu').setAlpha(0.85);
     this.posiziona();
     this.scale.on('resize', this.posiziona, this);
     this.events.once('shutdown', () => this.scale.off('resize', this.posiziona, this));
@@ -63,9 +72,16 @@ export class Comandi extends Phaser.Scene {
     };
     kb.on('keydown-SPACE', () => this.premiA());
     kb.on('keydown-ENTER', () => this.premiA());
+    kb.on('keydown-ESC', () => this.premiMenu());
+    kb.on('keydown-M', () => this.premiMenu());
     kb.addCapture('UP,DOWN,LEFT,RIGHT,SPACE');
 
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => {
+      if (!this.attivo) return;
+      if (Phaser.Math.Distance.Between(p.x, p.y, this.pulsanteMenu.x, this.pulsanteMenu.y) <= RAGGIO_MENU + 6) {
+        this.premiMenu();
+        return;
+      }
       if (Phaser.Math.Distance.Between(p.x, p.y, this.croce.x, this.croce.y) <= RAGGIO_CROCE + 8) {
         this.puntatoreCroce = p.id;
         this.aggiornaCroce(p);
@@ -90,7 +106,21 @@ export class Comandi extends Phaser.Scene {
   }
 
   private premiA(): void {
-    this.events.emit('azione');
+    if (this.attivo) this.events.emit('azione');
+  }
+
+  private premiMenu(): void {
+    if (this.attivo) this.events.emit('menu');
+  }
+
+  /** Mostra/nasconde e attiva/disattiva tutti i comandi. */
+  setAttivo(attivo: boolean): void {
+    this.attivo = attivo;
+    this.direzione = null;
+    this.puntatoreCroce = null;
+    this.evidenzia.setVisible(false);
+    for (const o of [this.croce, this.pulsanteA, this.letteraA, this.pulsanteMenu]) o.setVisible(attivo);
+    if (attivo) this.posiziona();
   }
 
   private aggiornaCroce(p: Phaser.Input.Pointer): void {
@@ -106,13 +136,16 @@ export class Comandi extends Phaser.Scene {
     this.evidenzia.setTexture(`ui-croce-${this.direzione}`).setVisible(true);
   }
 
-  private posiziona(): void {
+  posiziona(): void {
     const { width, height } = this.scale;
     const margine = 8;
-    this.croce.setPosition(margine + RAGGIO_CROCE, height - margine - RAGGIO_CROCE);
+    // Per i mancini (opzione nel menu) croce e pulsanti si scambiano di lato.
+    const specchia = (x: number) => (stato.opzioni.comandiInvertiti ? width - x : x);
+    this.croce.setPosition(specchia(margine + RAGGIO_CROCE), height - margine - RAGGIO_CROCE);
     this.evidenzia.setPosition(this.croce.x, this.croce.y);
-    this.pulsanteA.setPosition(width - margine - RAGGIO_A - 4, height - margine - RAGGIO_CROCE);
+    this.pulsanteA.setPosition(specchia(width - margine - RAGGIO_A - 4), height - margine - RAGGIO_CROCE);
     this.letteraA.setPosition(this.pulsanteA.x - 2, this.pulsanteA.y - 5);
+    this.pulsanteMenu.setPosition(specchia(width - margine - RAGGIO_MENU - 2), height - margine - RAGGIO_CROCE * 2 - RAGGIO_MENU - 6);
   }
 
   /** Disegna in codice le immagini dei comandi (pixel art). */
@@ -171,5 +204,22 @@ export class Comandi extends Phaser.Scene {
       }
     }
     t.refresh();
+
+    // Pulsante menu: cerchio più piccolo con tre righe
+    const dm = RAGGIO_MENU * 2 + 1;
+    const tm = this.textures.createCanvas('ui-menu', dm, dm)!;
+    const cm = tm.getContext();
+    for (let y = 0; y < dm; y++) {
+      for (let x = 0; x < dm; x++) {
+        const dist = Math.hypot(x - RAGGIO_MENU, y - RAGGIO_MENU);
+        if (dist <= RAGGIO_MENU) {
+          cm.fillStyle = dist > RAGGIO_MENU - 1 ? scuro : medio;
+          cm.fillRect(x, y, 1, 1);
+        }
+      }
+    }
+    cm.fillStyle = hexDi('l')!;
+    for (const dy of [-4, 0, 4]) cm.fillRect(RAGGIO_MENU - 5, RAGGIO_MENU + dy - 1, 11, 2);
+    tm.refresh();
   }
 }

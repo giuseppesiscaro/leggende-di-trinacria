@@ -11,6 +11,8 @@ export interface ColorePalette {
 
 export interface DefinizioneTile {
   solido: boolean;
+  /** Bancone: si può parlare con chi sta dall'altra parte. */
+  bancone?: boolean;
   disegno?: string[];
   base?: string;
   da?: string;
@@ -28,7 +30,7 @@ export interface DefinizioneSprite {
 export interface AspettoPersonaggio {
   altezza: number;
   corporatura: 'snella' | 'robusta';
-  capelli: 'ricci' | 'ricci_lunghi' | 'lisci_lunghi' | 'spazzola';
+  capelli: 'ricci' | 'ricci_lunghi' | 'lisci_lunghi' | 'spazzola' | 'corti' | 'calvo';
   coloreCapelli: string;
   pelle: string;
   occhiali: string | null;
@@ -41,12 +43,61 @@ export interface AspettoPersonaggio {
   scarpe: string;
 }
 
+export interface Cavalcatura {
+  nome: string;
+  corpo: string;
+  criniera: string;
+  criniera2: string;
+  corno: string;
+  zoccoli: string;
+}
+
+export interface Ritaglio {
+  sprite: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
 export interface DefinizionePersonaggio {
   id: string;
   nome: string;
   classe?: string;
   aspetto: AspettoPersonaggio;
+  cavalcatura?: Cavalcatura;
   png?: string;
+}
+
+export interface PersonaggioSpeciale {
+  id: string;
+  nome: string;
+  ritratto?: Ritaglio;
+}
+
+export interface Rettangolo {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+}
+
+export interface Uscita extends Rettangolo {
+  nome: string;
+  attivazione: 'bordo' | 'calpesta';
+  verso: string | null;
+  arrivo?: { x: number; y: number; direzione: Direzione };
+  messaggio?: string;
+}
+
+export interface DefinizioneNpc {
+  id: string;
+  x: number;
+  y: number;
+  direzione: Direzione;
+  dialogo: string;
+  movimento?: 'fermo' | 'vaga';
+  condizione?: string;
 }
 
 export interface DefinizioneMappa {
@@ -54,10 +105,35 @@ export interface DefinizioneMappa {
   nome: string;
   legenda: Record<string, string>;
   righe: string[];
-  inizio: { x: number; y: number; direzione: string };
+  inizio: { x: number; y: number; direzione: Direzione };
   decorazioni: { sprite: string; x: number; y: number }[];
-  luoghi: { nome: string; x: number; y: number }[];
-  uscite?: { x1: number; y1: number; x2: number; y2: number; nome: string; verso: string | null; messaggio: string }[];
+  uscite?: Uscita[];
+  interazioni?: (Rettangolo & { dialogo: string })[];
+  npc?: DefinizioneNpc[];
+  forzieri?: { id: string; x: number; y: number; oggetto: string; quantita: number }[];
+}
+
+export interface DefinizioneOggetto {
+  nome: string;
+  tipo: 'cura' | 'energia' | 'chiave';
+  valore?: number;
+  descrizione: string;
+}
+
+/** Un passo di un dialogo (vedi dati/dialoghi/). */
+export interface PassoDialogo {
+  chi?: string;
+  testo?: string;
+  glossa?: string[];
+  scelta?: { testo: string; vai?: string; imposta?: string }[];
+  se?: string;
+  vai?: string;
+  fine?: boolean;
+  imposta?: string;
+  unisci?: string;
+  dai?: string;
+  quantita?: number;
+  evento?: string;
 }
 
 export interface DatiFont {

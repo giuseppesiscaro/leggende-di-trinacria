@@ -1,5 +1,5 @@
 {
-  "_nota": "Mappa a griglia: ogni carattere di 'righe' è un tile, secondo la 'legenda'. Le righe devono avere tutte la stessa lunghezza. Coordinate in tile (0,0 = in alto a sinistra).",
+  "_nota": "Mappa a griglia: ogni carattere di 'righe' è un tile (vedi 'legenda'). uscite: 'bordo' = uscendo dal bordo della mappa in quel tratto, 'calpesta' = camminandoci sopra. verso = id della mappa (null = non ancora disponibile). npc.condizione: es. '!gruppo:antonio' = visibile solo se Antonio NON è nel gruppo.",
   "id": "catania",
   "nome": "Catania - Piazza del Duomo",
   "legenda": {
@@ -19,7 +19,8 @@
     "X": "bancarella",
     "c": "cassette",
     "I": "insegna_pupi",
-    "L": "lampione"
+    "L": "lampione",
+    "E": "ingresso"
   },
   "righe": [
     "TTTTTTDDDDDDDDDDDDT...TT",
@@ -46,7 +47,7 @@
     "..bbbbb..........TTTTTTT",
     "..bwwwb..........TTTTTTT",
     "..bbbbb..........MFMIMFM",
-    ".................MMPMMMM",
+    ".................MMEMMMM",
     "T......................T",
     "T.XXXXXc.XXXXXX........T",
     "T................XXXX..T",
@@ -68,57 +69,123 @@
       "_nota": "x,y = tile dove poggia l'angolo in basso a sinistra dello sprite"
     }
   ],
-  "luoghi": [
-    {
-      "nome": "Duomo di Sant'Agata",
-      "x": 11,
-      "y": 5
-    },
-    {
-      "nome": "U Liotru",
-      "x": 11,
-      "y": 14
-    },
-    {
-      "nome": "Bottega dei pupi",
-      "x": 19,
-      "y": 25
-    },
-    {
-      "nome": "Pescheria",
-      "x": 11,
-      "y": 27
-    },
-    {
-      "nome": "Fontana dell'Amenano",
-      "x": 4,
-      "y": 24
-    },
-    {
-      "nome": "Via Etnea",
-      "x": 20,
-      "y": 1
-    }
-  ],
   "uscite": [
     {
-      "_nota": "Uscite verso altre zone: da x1,y1 a x2,y2 (tile). 'verso' = id della mappa di destinazione (null = non ancora disponibile).",
+      "nome": "Via Etnea",
       "x1": 19,
       "y1": 0,
       "x2": 21,
       "y2": 0,
-      "nome": "Via Etnea",
-      "verso": null,
-      "messaggio": "Via Etnea: si aprirà più avanti!"
+      "attivazione": "bordo",
+      "verso": "via_etnea",
+      "arrivo": {
+        "x": 6,
+        "y": 29,
+        "direzione": "su"
+      }
     },
     {
+      "nome": "Il porto",
       "x1": 10,
       "y1": 31,
       "x2": 13,
       "y2": 31,
-      "nome": "Il porto",
+      "attivazione": "bordo",
       "verso": null,
       "messaggio": "Il porto: si aprirà più avanti!"
+    },
+    {
+      "nome": "Bottega dei pupi",
+      "x1": 19,
+      "y1": 24,
+      "x2": 19,
+      "y2": 24,
+      "attivazione": "calpesta",
+      "verso": "bottega_pupi",
+      "arrivo": {
+        "x": 5,
+        "y": 9,
+        "direzione": "su"
+      }
+    }
+  ],
+  "interazioni": [
+    {
+      "x1": 10,
+      "y1": 12,
+      "x2": 13,
+      "y2": 13,
+      "dialogo": "liotru"
+    },
+    {
+      "x1": 11,
+      "y1": 4,
+      "x2": 12,
+      "y2": 4,
+      "dialogo": "duomo_porta"
+    },
+    {
+      "x1": 2,
+      "y1": 21,
+      "x2": 6,
+      "y2": 23,
+      "dialogo": "amenano"
+    },
+    {
+      "x1": 2,
+      "y1": 26,
+      "x2": 14,
+      "y2": 29,
+      "dialogo": "bancarella"
+    },
+    {
+      "x1": 20,
+      "y1": 23,
+      "x2": 20,
+      "y2": 23,
+      "dialogo": "insegna_pupi"
+    }
+  ],
+  "npc": [
+    {
+      "id": "za_pina",
+      "x": 4,
+      "y": 8,
+      "direzione": "giu",
+      "dialogo": "za_pina",
+      "movimento": "vaga"
+    },
+    {
+      "id": "antonio",
+      "x": 8,
+      "y": 15,
+      "direzione": "destra",
+      "dialogo": "antonio",
+      "condizione": "!gruppo:antonio"
+    },
+    {
+      "id": "gnazio",
+      "x": 12,
+      "y": 27,
+      "direzione": "giu",
+      "dialogo": "gnazio"
+    },
+    {
+      "id": "carla",
+      "x": 21,
+      "y": 30,
+      "direzione": "sinistra",
+      "dialogo": "carla",
+      "condizione": "!gruppo:carla"
+    }
+  ],
+  "forzieri": [
+    {
+      "id": "forziere_pescheria",
+      "x": 1,
+      "y": 25,
+      "oggetto": "arancino",
+      "quantita": 2
     }
   ]
 }

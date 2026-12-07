@@ -2,6 +2,28 @@
 
 Tutte le modifiche rilevanti al gioco, dalla più recente.
 
+## [0.2.0] - 2026-12-07 - Fase 2: gruppo e dialoghi
+
+### Aggiunto
+- Titolo con menu: *Continua*, *Nuova partita* (difficoltà Facile / Normale / Difficile), *Carica partita*.
+- Dialoghi: testo a macchina da scrivere, ritratti, nome di chi parla, scelte, finestra "Dizionario siciliano"
+  la prima volta che compare una parola in dialetto. Dialoghi scritti in `dati/dialoghi/capitolo1.json`.
+- Capitolo 1 giocabile fino al risveglio di U Liotru: Antonio, Carla e Isabella (con l'unicorno Cassatella)
+  si uniscono al gruppo, che segue il capofila in fila indiana.
+- Nuove mappe: Via Etnea e bottega dei pupi di Mastro Turi, collegate alla piazza.
+- Persone: Za Pina, Don Saro (granite), Gnazio (pescheria), Mastro Turi (pupi), un turista; tre forzieri.
+- Oggetti (arancino, cannolo, granita, brioche col tuppo) e glossario di 12 parole siciliane.
+- Pulsante A per parlare, aprire forzieri e guardare; tocco su persone e forzieri per raggiungerli e interagire.
+- Menu di pausa (pulsante ≡ o ESC): Gruppo (cambio capofila), Zaino, Dizionario, Salva, Carica, Opzioni, Torna al titolo.
+- Salvataggio automatico + 3 slot + salvataggio su file (esporta/importa).
+- Opzioni: velocità del testo, comandi per mancini, audio (ancora senza suoni), difficoltà.
+- La verifica dei dati controlla anche dialoghi, persone, forzieri e uscite.
+- Test automatici `strumenti/prova-menu.mjs` e `strumenti/prova-capitolo1.mjs` (gioca da solo il capitolo).
+
+### Modificato
+- La palette ha ora 32 colori (aggiunto il rosa per la criniera di Cassatella).
+- Il percorso "tocca per andare" non passa più sopra le porte (prima si poteva entrare per sbaglio nella bottega).
+
 ## [0.1.1] - 2026-12-07
 
 ### Aggiunto

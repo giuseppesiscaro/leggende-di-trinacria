@@ -1,5 +1,5 @@
 {
-  "_nota": "Aspetto dei personaggi. I colori sono NOMI della palette (dati/palette.json). altezza = pixel (max 28). capelli: ricci | ricci_lunghi | lisci_lunghi | spazzola. vestito: tunica | maglia | armatura. corporatura: snella | robusta. occhiali: nome di un colore oppure null. png (facoltativo): immagine che sostituisce lo sprite generato (vedi README).",
+  "_nota": "Aspetto dei personaggi. I colori sono NOMI della palette (dati/palette.json). altezza = pixel (max 28). capelli: ricci | ricci_lunghi | lisci_lunghi | spazzola. vestito: tunica | maglia | armatura. corporatura: snella | robusta. occhiali: nome di un colore oppure null. png (facoltativo): immagine che sostituisce lo sprite generato (vedi README). cavalcatura (facoltativa): il personaggio va in sella; colori di corpo, criniera (due colori alternati), corno e zoccoli.",
   "protagonisti": [
     {
       "id": "aurora",
@@ -79,6 +79,14 @@
         "righe": false,
         "pantaloni": "blu",
         "scarpe": "legno_scuro"
+      },
+      "cavalcatura": {
+        "nome": "Cassatella",
+        "corpo": "bianco",
+        "criniera": "rosa",
+        "criniera2": "verde",
+        "corno": "oro",
+        "zoccoli": "grigio_pietra"
       }
     }
   ],

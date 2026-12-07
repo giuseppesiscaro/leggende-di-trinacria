@@ -1,0 +1,122 @@
+{
+  "_nota": "Via Etnea, la strada principale di Catania. Vedi catania.json per la spiegazione dei campi.",
+  "id": "via_etnea",
+  "nome": "Catania - Via Etnea",
+  "legenda": {
+    ".": "basolato",
+    "T": "tetto",
+    "M": "muro",
+    "F": "finestra",
+    "P": "porta",
+    "A": "aiuola",
+    "L": "lampione",
+    "K": "chiosco"
+  },
+  "righe": [
+    "TTTT......TTTT",
+    "TTTT......TTTT",
+    "TTTTA....ATTTT",
+    "TTTT......TTTT",
+    "MFMF......TTTT",
+    "FMPM......TTTT",
+    "..........TTTT",
+    "....L.....MFMF",
+    "TTTT......FMPM",
+    "TTTT.....L....",
+    "TTTT..........",
+    "TTTT..KK..TTTT",
+    "TTTTA....ATTTT",
+    "TTTT......TTTT",
+    "MFMF......TTTT",
+    "FMPM......TTTT",
+    "..........TTTT",
+    "....L.....TTTT",
+    "TTTT......MFMF",
+    "TTTT......FMPM",
+    "TTTT.....L....",
+    "TTTT..........",
+    "TTTTA....ATTTT",
+    "TTTT......TTTT",
+    "MFMF......TTTT",
+    "FMPF......MFMF",
+    "..............",
+    "..............",
+    "TTT........TTT",
+    "TTT........TTT"
+  ],
+  "inizio": {
+    "x": 6,
+    "y": 28,
+    "direzione": "su"
+  },
+  "decorazioni": [],
+  "uscite": [
+    {
+      "nome": "Piazza del Duomo",
+      "x1": 3,
+      "y1": 29,
+      "x2": 10,
+      "y2": 29,
+      "attivazione": "bordo",
+      "verso": "catania",
+      "arrivo": {
+        "x": 20,
+        "y": 1,
+        "direzione": "giu"
+      }
+    },
+    {
+      "nome": "Villa Bellini",
+      "x1": 4,
+      "y1": 0,
+      "x2": 9,
+      "y2": 0,
+      "attivazione": "bordo",
+      "verso": null,
+      "messaggio": "Villa Bellini: si aprirà più avanti!"
+    }
+  ],
+  "interazioni": [
+    {
+      "x1": 6,
+      "y1": 11,
+      "x2": 7,
+      "y2": 11,
+      "dialogo": "chiosco"
+    }
+  ],
+  "npc": [
+    {
+      "id": "don_saro",
+      "x": 6,
+      "y": 10,
+      "direzione": "giu",
+      "dialogo": "don_saro"
+    },
+    {
+      "id": "isabella",
+      "x": 8,
+      "y": 12,
+      "direzione": "sinistra",
+      "dialogo": "isabella",
+      "condizione": "!gruppo:isabella"
+    },
+    {
+      "id": "turista",
+      "x": 5,
+      "y": 20,
+      "direzione": "destra",
+      "dialogo": "turista",
+      "movimento": "vaga"
+    }
+  ],
+  "forzieri": [
+    {
+      "id": "forziere_vicolo",
+      "x": 0,
+      "y": 27,
+      "oggetto": "granita",
+      "quantita": 1
+    }
+  ]
+}
