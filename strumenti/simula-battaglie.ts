@@ -1,4 +1,4 @@
-// Simulazione automatica delle battaglie dei capitoli 1 e 2 (per bilanciare i numeri).
+// Simulazione automatica delle battaglie dei capitoli 1, 2 e 3 (per bilanciare i numeri).
 // Uso: npm run simula   (compila questo file con Vite e lo esegue con Node)
 // Un "giocatore automatico" ragionevole affronta in fila le battaglie dei sotterranei
 // e il boss, a tutte le difficoltà, e stampa quante volte vince.
@@ -8,7 +8,7 @@ import { daiEsperienza, eroeInBattaglia, livelloAiutante, nuovoStatoEroe, statis
 
 // Solo gli scontri OBBLIGATORI dei sotterranei, nell'ordine della mappa (caso più difficile: chi evita
 // gli scontri facoltativi arriva al Guardiano più debole). sole: da qui Sole è nel gruppo. oggetti: forzieri/scavi trovati prima.
-const SEQUENZA: { nemici: string[]; boss?: boolean; cura?: boolean; sole?: boolean; ciro?: boolean; oggetti?: Record<string, number> }[] = [
+const SEQUENZA: { nemici: string[]; boss?: boolean; cura?: boolean; sole?: boolean; ciro?: boolean; arcile?: boolean; zioAle?: boolean; facoltativo?: boolean; oggetti?: Record<string, number> }[] = [
   { nemici: ['pupo_stregato'] },
   { nemici: ['lapillo', 'lapillo', 'lapillo'], oggetti: { arancino: 2 } },
   { nemici: ['scarrafuni', 'scarrafuni'] },
@@ -20,6 +20,13 @@ const SEQUENZA: { nemici: string[]; boss?: boolean; cura?: boolean; sole?: boole
   { nemici: ['granchio', 'gabbiano', 'pecora'], oggetti: { cannolo: 1 } },
   { nemici: ['granchio', 'riccio', 'gabbiano'] },
   { nemici: ['polifemo'], boss: true, cura: true },
+  // Capitolo 3: Arcile e la grotta marina. Obbligatorie le tre strettoie; la Murena gigante si può
+  // evitare (Carla passa di nascosto: variante "furtiva"). Dopo di lei zio Ale entra tra gli aiutanti.
+  { nemici: ['medusa', 'murena'], cura: true, arcile: true, oggetti: { granita: 3 } },
+  { nemici: ['scorfano', 'pesce_palla', 'medusa'] },
+  { nemici: ['murena_gigante'], boss: true, facoltativo: true, oggetti: { arancino: 3 } },
+  { nemici: ['murena', 'scorfano', 'pesce_palla'], zioAle: true },
+  { nemici: ['purpu'], boss: true, cura: true },
 ];
 
 /** Giocatore "semplice": attacca sempre il primo nemico, usa l'aiutante se pronto e un arancino/cannolo
@@ -71,14 +78,17 @@ function scegli(c: Combattente, b: Battaglia, inv: Record<string, number>): Azio
 
 // Equipaggiamento comprato all'armeria prima del capitolo 2 (variante "con armeria"): armi base e gilet.
 const ARMI_BASE: Record<string, string> = { aurora: 'bastone_ulivo', carla: 'fionda_carrubo', antonio: 'pallone_cuoio', isabella: 'ferri_argento' };
+// ...e prima del capitolo 3 le armi del secondo livello (con i tarì dei capitoli 1 e 2) e il mantello.
+const ARMI_2: Record<string, string> = { aurora: 'bacchetta_ossidiana', carla: 'pugnale_corallo', antonio: 'pallone_rossazzurro', isabella: 'cappuccio_corno' };
 
-async function partita(diff: Difficolta, semplice = false, armeria = false) {
+async function partita(diff: Difficolta, semplice = false, armeria = false, furtiva = false) {
   const eroi: Record<string, StatoEroe> = Object.fromEntries(PROTAGONISTI.map((p) => [p.id, nuovoStatoEroe(p.id)]));
   const livelliBoss: number[][] = [];
   // Oggetti che si hanno arrivando nei sotterranei (forzieri e regali del capitolo)
   const inv: Record<string, number> = { arancino: 2, brioche: 1 };
   let sole = false;
   let ciro = false;
+  let zioAle = false;
   let carica = 0;
   let usi = 0;
   const info: string[] = [];
@@ -89,10 +99,16 @@ async function partita(diff: Difficolta, semplice = false, armeria = false) {
       ciro = true;
       if (armeria) for (const [id, e] of Object.entries(eroi)) e.equip = { arma: ARMI_BASE[id], armatura: 'gilet_lino' };
     }
+    if (s.facoltativo && furtiva) continue; // scontro evitato: niente esperienza (gli oggetti del forziere ci sono lo stesso)
+    if (s.arcile) {
+      if (armeria) for (const [id, e] of Object.entries(eroi)) e.equip = { arma: ARMI_2[id], armatura: 'mantello_madonie' };
+    }
+    if (s.zioAle) zioAle = true;
     if (s.cura) for (const [id, e] of Object.entries(eroi)) { const m = statistiche(id, e.livello); e.pv = m.pv; e.pe = m.pe; }
     const livMedio = Object.values(eroi).reduce((a, e) => a + e.livello, 0) / 4;
     const b = new Battaglia(DATI_BATTAGLIA, Object.entries(eroi).map(([id, e]) => eroeInBattaglia(id, e)), s.nemici, {
-      difficolta: diff, fuga: !s.boss, inventario: inv, aiutanti: [...(sole ? [{ id: 'sole', livello: livelloAiutante(usi) }] : []), ...(ciro ? [{ id: 'ciro', livello: 1 }] : [])],
+      difficolta: diff, fuga: !s.boss, inventario: inv, // Due aiutanti in battaglia: quando arriva zio Ale prende il posto di Sole (come nel gioco)
+      aiutanti: zioAle ? [{ id: 'zio_ale', livello: 1 }, { id: 'ciro', livello: 1 }] : [...(sole ? [{ id: 'sole', livello: livelloAiutante(usi) }] : []), ...(ciro ? [{ id: 'ciro', livello: 1 }] : [])],
       caricaAiuto: carica, caricaNecessaria: DATI_BATTAGLIA.aiutanti ? 4 : 4, livelloMedio: livMedio,
     });
     const esito = await b.combatti({ scegli: async (c, bb) => (semplice ? scegliSemplice(c, bb, inv) : scegli(c, bb, inv)), mostra: async () => {} });
@@ -114,7 +130,7 @@ async function partita(diff: Difficolta, semplice = false, armeria = false) {
 
 async function main() {
 const iBoss = SEQUENZA.map((s, i) => (s.boss ? i : -1)).filter((i) => i >= 0);
-for (const [diff, semplice, armeria] of [['facile', false, false], ['normale', false, false], ['normale', false, true], ['difficile', false, true], ['normale', true, false], ['facile', true, false], ['facile', true, true]] as [Difficolta, boolean, boolean][]) {
+for (const [diff, semplice, armeria, furtiva] of [['facile', false, false, false], ['normale', false, false, false], ['normale', false, true, false], ['normale', false, true, true], ['difficile', false, true, false], ['normale', true, false, false], ['facile', true, false, false], ['facile', true, true, true]] as [Difficolta, boolean, boolean, boolean][]) {
   const N = 400;
   let vinte = 0;
   const perse: Record<number, number> = {};
@@ -122,14 +138,14 @@ for (const [diff, semplice, armeria] of [['facile', false, false], ['normale', f
   let esempio: string[] = [];
   let livelli: number[][] = [];
   for (let k = 0; k < N; k++) {
-    const r = await partita(diff, semplice, armeria);
+    const r = await partita(diff, semplice, armeria, furtiva);
     if (r.vinto) { vinte++; livelli = r.livelli ?? livelli; if (!esempio.length) esempio = r.info; }
     else perse[r.dove] = (perse[r.dove] ?? 0) + 1;
   }
   // Percentuale di chi supera ogni boss (le sconfitte prima del boss contano come non superato)
   const superati = iBoss.map((ib) => N - Object.entries(perse).filter(([d]) => +d <= ib).reduce((a, [, v]) => a + v, 0));
   void turniBoss;
-  console.log(`\n== ${diff}${semplice ? ' (solo Attacca)' : ''}${armeria ? ' + armi base' : ''}: ${iBoss.map((ib, k) => `${SEQUENZA[ib].nemici[0]} ${Math.round((superati[k] / N) * 100)}%`).join(', ')}; livelli ai boss ${JSON.stringify(livelli)}`);
+  console.log(`\n== ${diff}${semplice ? ' (solo Attacca)' : ''}${armeria ? ' + armi' : ''}${furtiva ? ' + Carla furtiva' : ''}: ${iBoss.map((ib, k) => `${SEQUENZA[ib].nemici[0]} ${Math.round((superati[k] / N) * 100)}%`).join(', ')}; livelli ai boss ${JSON.stringify(livelli)}`);
   console.log('   sconfitte per battaglia:', JSON.stringify(perse));
   for (const r of esempio) console.log('   ' + r);
 }

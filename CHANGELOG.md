@@ -2,6 +2,36 @@
 
 Tutte le modifiche rilevanti al gioco, dalla più recente.
 
+## [0.5.0] - 2026-12-07 - Capitolo 3: Arcile
+
+### Aggiunto
+- **Capitolo 3, Arcile – Le bestie del mare**: Zu Tano (da Aci Trezza) o U Liotru vi portano ad Arcile, villaggio di mare
+  a sud di Catania. Zio Ale e zia Vale sono stati trascinati col pedalò nella grotta marina da U Purpu, il polpo gigante.
+  Rosalia (la testimone), Zu Melo il pescatore, Nunzio il bagnino e il chiosco di Donna Carmela; la grotta marina con le alghe
+  luminose, tre passaggi sorvegliati, la pozza che cura e la tana di U Purpu.
+  Momento di Carla (scelta: passare di nascosto oppure combattere la Murena gigante), momento comico (zia Vale sgrida il polpo),
+  scelta finale sul destino di U Purpu. Si scopre che Scirocco va verso lo Stretto di Messina.
+- **Zio Ale** (*Tuffo a bomba*: danni a tutti i nemici) e **zia Vale** (*Merenda della zia*: cura tutto il gruppo) diventano aiutanti;
+  in battaglia compaiono disegnati come personaggi.
+- Nel menu **Gruppo** si scelgono i due aiutanti da portare in battaglia (prima venivano sempre i primi due).
+- Nemici nuovi: Medusa, Murena, Scorfano, Pesce palla; Murena gigante; terzo Guardiano: U Purpu.
+- Armi e armature del terzo livello al chiosco di Donna Carmela (tra cui il *Pallone giallorosso* per Antonio).
+- **Oggetti fuori dalla battaglia**: dal menu *Zaino* il cibo si può dare a un eroe (primo tocco: vedi l'effetto; secondo: lo usa).
+- Tile e sprite del mare di Arcile e della grotta, musica della grotta, parole nuove nel dizionario: *purpu*, *mischinu*.
+- Le condizioni nei dati si possono unire con `&`; un dialogo prima di uno scontro può farlo evitare (`evita_scontro`).
+- `strumenti/prova-capitolo3.mjs` gioca tutto il capitolo 3; la simulazione delle battaglie comprende il capitolo 3.
+
+### Modificato
+- Sulla mappa della Sicilia Arcile prende il posto di Taormina come luogo del capitolo 3. I dialoghi del capitolo 2
+  che parlavano di Taormina ora indicano Arcile.
+- Opzioni: nuova voce *Battaglie* (messaggi *A tocco* o *Automatici*).
+
+### Corretto
+- In battaglia i messaggi scorrevano da soli: ora restano finché non si tocca lo schermo (si può tornare a quelli automatici dalle Opzioni).
+- Nelle liste di abilità e oggetti in battaglia il primo tocco sceglieva subito: ora il primo tocco mostra la descrizione, il secondo conferma.
+- Le descrizioni degli oggetti in battaglia venivano tagliate e l'effetto (in fondo) non si leggeva: ora l'effetto è scritto per primo.
+- Dopo aver visitato un negozio, il menu ≡ si riapriva come negozio invece che come menu normale.
+
 ## [0.4.0] - 2026-12-07 - Fase 4: armeria, mappa e capitolo 2
 
 ### Aggiunto

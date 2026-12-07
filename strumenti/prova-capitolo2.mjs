@@ -1,9 +1,9 @@
 // Test automatico (sviluppo, richiede Playwright). Gioca da solo il capitolo 2: parte dal salvataggio di fine capitolo 1
 // (creato da prova-capitolo1.mjs), va ad Aci Trezza col carretto, trova Ciro, sale sulla scogliera, batte Polifemo,
-// lo fa diventare amico, chiude il capitolo e torna a Catania.
+// lo fa diventare amico, chiude il capitolo e torna a Catania (salva fine-capitolo2.json per il capitolo 3).
 // Avvia prima "npm run anteprima", poi: node strumenti/prova-capitolo2.mjs [indirizzo] [cartella-screenshot] [salvataggio.json]
 import { createRequire } from 'node:module';
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { creaBot } from './bot-gioco.mjs';
 const require = createRequire(import.meta.url);
 const { chromium, devices } = require('playwright');
@@ -109,10 +109,11 @@ const f3 = await salv();
 ok(f3.flag.capitolo2_fine && f3.tari === tariPrima + 150, `fine capitolo 2 (tarì ${tariPrima} → ${f3.tari})`);
 await page.screenshot({ path: `${OUT}/c2-07-fine.png` });
 
-// ---- Carretto di Zu Tano: ritorno a Catania
-await parla(6, 26, [0]);
+// ---- Carretto di Zu Tano: ritorno a Catania (scelte: Arcile, Catania, Restiamo)
+await parla(6, 26, [1]);
 await page.waitForTimeout(800); await fermo();
 ok((await m()).mappa === 'catania', `tornati a Catania col carretto: ${JSON.stringify(await m())}`);
+writeFileSync(`${OUT}/fine-capitolo2.json`, JSON.stringify(await salv())); // usato da prova-capitolo3.mjs
 ok(errori.length === 0, `errori: ${JSON.stringify(errori)}`);
 await b.close();
 process.exit(esiti.includes(false) ? 1 : 0);

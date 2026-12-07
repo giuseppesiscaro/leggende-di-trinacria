@@ -347,6 +347,230 @@
    ],
    "sconfitta": "Polifemo si siede per terra con un tonfo... e scoppia a piangere.",
    "tari": 200
+  },
+  "medusa": {
+   "nome": "Medusa",
+   "sprite": "medusa",
+   "statistiche": {
+    "pv": 120,
+    "pe": 0,
+    "att": 14,
+    "mag": 24,
+    "dif": 10,
+    "vel": 12
+   },
+   "elemento": "acqua",
+   "debolezze": [
+    "vento"
+   ],
+   "resistenze": [
+    "acqua"
+   ],
+   "esp": 15,
+   "abilita": [
+    {
+     "id": "puntura",
+     "probabilita": 0.4
+    }
+   ],
+   "oggetti": [
+    {
+     "id": "granita",
+     "probabilita": 0.25
+    }
+   ],
+   "sconfitta": "{nome} si sgonfia e se ne va via con la corrente, piano piano.",
+   "tari": 18
+  },
+  "murena": {
+   "nome": "Murena",
+   "sprite": "murena",
+   "statistiche": {
+    "pv": 105,
+    "pe": 0,
+    "att": 25,
+    "mag": 4,
+    "dif": 12,
+    "vel": 20
+   },
+   "elemento": "acqua",
+   "debolezze": [
+    "pietra"
+   ],
+   "resistenze": [
+    "acqua"
+   ],
+   "esp": 15,
+   "abilita": [
+    {
+     "id": "morso_murena",
+     "probabilita": 0.35
+    }
+   ],
+   "oggetti": [
+    {
+     "id": "arancino",
+     "probabilita": 0.25
+    }
+   ],
+   "sconfitta": "{nome} torna nella sua tana e chiude gli occhi. Buonanotte.",
+   "tari": 18
+  },
+  "scorfano": {
+   "nome": "Scorfano",
+   "sprite": "scorfano",
+   "statistiche": {
+    "pv": 150,
+    "pe": 0,
+    "att": 23,
+    "mag": 8,
+    "dif": 20,
+    "vel": 6
+   },
+   "elemento": "acqua",
+   "debolezze": [
+    "pietra"
+   ],
+   "resistenze": [
+    "acqua"
+   ],
+   "esp": 17,
+   "abilita": [
+    {
+     "id": "spine",
+     "probabilita": 0.3
+    }
+   ],
+   "oggetti": [
+    {
+     "id": "cannolo",
+     "probabilita": 0.1
+    }
+   ],
+   "sconfitta": "{nome} si mimetizza di nuovo tra gli scogli. Non era cattivo, solo brutto.",
+   "tari": 22
+  },
+  "pesce_palla": {
+   "nome": "Pesce palla",
+   "sprite": "pesce_palla",
+   "statistiche": {
+    "pv": 120,
+    "pe": 0,
+    "att": 18,
+    "mag": 14,
+    "dif": 16,
+    "vel": 8
+   },
+   "elemento": "acqua",
+   "debolezze": [
+    "fuoco"
+   ],
+   "resistenze": [
+    "acqua"
+   ],
+   "esp": 14,
+   "abilita": [
+    {
+     "id": "gonfiata",
+     "probabilita": 0.25
+    },
+    {
+     "id": "spruzzo",
+     "probabilita": 0.25
+    }
+   ],
+   "oggetti": [
+    {
+     "id": "granita",
+     "probabilita": 0.3
+    }
+   ],
+   "sconfitta": "{nome} si sgonfia con un pfffff lunghissimo e nuota via.",
+   "tari": 16
+  },
+  "murena_gigante": {
+   "nome": "Murena gigante",
+   "sprite": "murena_gigante",
+   "statistiche": {
+    "pv": 760,
+    "pe": 0,
+    "att": 26,
+    "mag": 10,
+    "dif": 16,
+    "vel": 16
+   },
+   "elemento": "acqua",
+   "debolezze": [
+    "pietra"
+   ],
+   "resistenze": [
+    "acqua"
+   ],
+   "esp": 110,
+   "boss": true,
+   "azioni": 2,
+   "abilita": [
+    {
+     "id": "morso_murena",
+     "probabilita": 0.3
+    },
+    {
+     "id": "stritolata",
+     "probabilita": 0.2
+    }
+   ],
+   "oggetti": [
+    {
+     "id": "cannolo",
+     "probabilita": 1
+    }
+   ],
+   "sconfitta": "La Murena gigante molla la presa, sbadiglia... e si addormenta come un gattone.",
+   "tari": 150
+  },
+  "purpu": {
+   "nome": "U Purpu",
+   "sprite": "purpu",
+   "statistiche": {
+    "pv": 1200,
+    "pe": 0,
+    "att": 24,
+    "mag": 20,
+    "dif": 16,
+    "vel": 10
+   },
+   "elemento": "acqua",
+   "debolezze": [
+    "vento"
+   ],
+   "resistenze": [
+    "acqua"
+   ],
+   "esp": 250,
+   "boss": true,
+   "azioni": 2,
+   "abilita": [
+    {
+     "id": "tentacolata",
+     "probabilita": 0.25
+    },
+    {
+     "id": "inchiostro",
+     "probabilita": 0.1
+    },
+    {
+     "id": "stretta",
+     "probabilita": 0.2
+    }
+   ],
+   "oggetti": [
+    {
+     "id": "cannolo",
+     "probabilita": 1
+    }
+   ],
+   "sconfitta": "U Purpu diventa tutto rosso dalla vergogna... e lascia andare zia Vale, con tutti e otto i tentacoli.",
+   "tari": 320
   }
  }
 }

@@ -20,7 +20,7 @@ import { hexDi } from '../grafica/palette';
 import { audio } from '../sistemi/audio';
 import { tornaAlTitolo } from '../sistemi/flusso';
 import { stato, type DatiSalvataggio } from '../sistemi/stato';
-import { avvolgiTesto, disegnaFinestra } from '../ui/finestra';
+import { avvolgiTesto, disegnaFinestra, larghezzaTesto } from '../ui/finestra';
 import { ALTEZZA_RIGA, Lista, type VoceLista } from '../ui/Lista';
 import type { Mappa } from './Mappa';
 
@@ -34,6 +34,14 @@ export interface DatiAvvioBattaglia {
 
 const RIGA_STATO = 12;
 const RIGHE_MSG = 3;
+
+/** In battaglia lo spazio è poco: prima l'effetto dell'oggetto, poi il resto della descrizione. */
+function descrizioneInBattaglia(id: string): string {
+  const o = OGGETTI[id];
+  const effetto = o.tipo === 'cura' ? `Ridà ${o.valore} PV.` : o.tipo === 'energia' ? `Ridà ${o.valore} PE.` : '';
+  const resto = o.descrizione.replace(/\s*Ridà \d+ P[VE][^.]*\./, '').trim();
+  return `${effetto} Tocca ancora per usarlo. ${resto}`.trim();
+}
 const SIGLE_STATI: Record<IdStato, { sigla: string; font: NomeFont }> = {
   stordito: { sigla: 'STO', font: 'font-rosso' },
   accecato: { sigla: 'CIE', font: 'font-rosso' },
@@ -285,12 +293,25 @@ export class ScenaBattaglia extends Phaser.Scene implements Regia {
   // =====================================================================
 
   private scriviMessaggio(t: string): void {
-    const righe = avvolgiTesto(t, this.scale.width - 16).slice(0, RIGHE_MSG);
+    const larghezza = this.scale.width - 16;
+    const righe = avvolgiTesto(t, larghezza);
+    if (righe.length > RIGHE_MSG) {
+      // Il testo non ci sta: l'ultima riga finisce con "..." (così si capisce che continua)
+      let ultima = righe[RIGHE_MSG - 1];
+      while (ultima.includes(' ') && larghezzaTesto(`${ultima}...`) > larghezza) ultima = ultima.slice(0, ultima.lastIndexOf(' '));
+      righe[RIGHE_MSG - 1] = `${ultima}...`;
+    }
     this.righeMsg.forEach((r, i) => r.setText(righe[i] ?? ''));
   }
 
-  /** Mostra un messaggio e aspetta un po' (meno se il giocatore tocca). */
+  /** Mostra un messaggio. Con l'opzione "A tocco" (predefinita) resta finché non si tocca lo schermo;
+   *  con "Automatici" aspetta un po' (meno se il giocatore tocca). */
   private async messaggio(t: string, ms = 700): Promise<void> {
+    if (stato.opzioni.messaggiBattaglia !== 'automatici') {
+      this.scriviMessaggio(`${t} ~`);
+      await this.aspettaTocco();
+      return;
+    }
     this.scriviMessaggio(t);
     await this.attesa(ms);
   }
@@ -422,7 +443,7 @@ export class ScenaBattaglia extends Phaser.Scene implements Regia {
         destra: `${a.pe} PE`,
         valore: id,
         disabilitata: !this.motore.puoUsare(c, id),
-        descrizione: `${a.descrizione}${c.pe < a.pe ? ' (PE insufficienti)' : ''}`,
+        descrizione: c.pe < a.pe ? `PE insufficienti! ${a.descrizione}` : `${a.descrizione} Tocca ancora per usarla.`,
       };
     });
     voci.push({ testo: '< Indietro', valore: null, descrizione: 'Torna ai comandi.' });
@@ -447,7 +468,7 @@ export class ScenaBattaglia extends Phaser.Scene implements Regia {
       testo: OGGETTI[id].nome,
       destra: `x${stato.d.inventario[id]}`,
       valore: id,
-      descrizione: OGGETTI[id].descrizione,
+      descrizione: descrizioneInBattaglia(id),
     }));
     voci.push({ testo: '< Indietro', valore: null, descrizione: 'Torna ai comandi.' });
     const id = await this.menu(voci, { colonne: 1, ancoraggio: 'basso', descrizioni: true });
@@ -549,6 +570,8 @@ export class ScenaBattaglia extends Phaser.Scene implements Regia {
           risolvi(v);
         });
       };
+      // Con le descrizioni il primo tocco mostra cosa fa la voce, il secondo la sceglie.
+      lista.toccoDoppio = o.descrizioni;
       lista.onEvidenzia = (i) => {
         if (o.descrizioni && voci[i]?.descrizione) this.scriviMessaggio(voci[i].descrizione!);
         o.evidenzia?.(voci[i]?.valore);
@@ -699,15 +722,24 @@ export class ScenaBattaglia extends Phaser.Scene implements Regia {
     const def = AIUTANTI_BATTAGLIA[id];
     const W = this.scale.width;
     const y = this.yNemici + 2;
-    const img = this.add.image(-20, y, def.sprite).setOrigin(0.5, 1).setScale(2).setDepth(65);
-    const corsa = this.time.addEvent({
-      delay: 90,
-      loop: true,
-      callback: () => img.setTexture(img.texture.key === def.sprite ? `${def.sprite}_2` : def.sprite),
-    });
+    let img: Phaser.GameObjects.Image;
+    let corsa: Phaser.Time.TimerEvent;
+    if (def.personaggio) {
+      // Una persona (zio, zia): corre di lato con i fotogrammi del suo sprite
+      img = this.add.image(-20, y, chiavePg(def.sprite), fotogramma('lato', 0)).setOrigin(0.5, 1).setScale(2).setDepth(65);
+      let k = 0;
+      corsa = this.time.addEvent({ delay: 110, loop: true, callback: () => img.setFrame(fotogramma('lato', ++k % 3)) });
+    } else {
+      img = this.add.image(-20, y, def.sprite).setOrigin(0.5, 1).setScale(2).setDepth(65);
+      corsa = this.time.addEvent({
+        delay: 90,
+        loop: true,
+        callback: () => img.setTexture(img.texture.key === def.sprite ? `${def.sprite}_2` : def.sprite),
+      });
+    }
     await this.tween({ targets: img, x: W / 2, duration: 450 });
-    audio.effetto('abbaio');
-    const fumetto = testo(this, W / 2 + 6, y - 44, 'BAU!', 'font-oro').setDepth(66);
+    audio.effetto(def.personaggio ? (def.bersaglio === 'tutti_alleati' ? 'cura' : 'colpo') : 'abbaio');
+    const fumetto = testo(this, W / 2 + 6, y - 44, def.verso ?? 'BAU!', 'font-oro').setDepth(66);
     await this.tween({ targets: img, y: y - 8, duration: 120, yoyo: true, repeat: 1 });
     fumetto.destroy();
     void this.tween({ targets: img, x: W + 30, duration: 450 }).then(() => {

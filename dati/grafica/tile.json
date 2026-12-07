@@ -1017,6 +1017,174 @@
         "bbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbb"
       ]
+    },
+    "sabbia_spiaggia": {
+      "solido": false,
+      "disegno": [
+        "Yyyyyyywyyyyyyyy",
+        "yyyyyyyyyyyyyyyy",
+        "yyyyyyyyyyyyyyyy",
+        "yyyyyyyyyyyywyyy",
+        "yywlWYyyyyyyyyYy",
+        "yYyyyywyyyyyyyyy",
+        "yyyyyyyyyyyyyyyy",
+        "yyyyyyyyyyyyyyyy",
+        "yyyyyyyyyyyyyyyy",
+        "yyyyyyyyyyyyyyyy",
+        "YyYyyyyyyYylWyyY",
+        "YyyyyyyywYyyyyyy",
+        "yyyyyYYyyyyyyyyy",
+        "yyyyyyYyyyyyyyyy",
+        "Yyyyyyyyyyyyyyyy",
+        "yyyyyyyyyyyYyyyw"
+      ]
+    },
+    "posidonia": {
+      "solido": true,
+      "disegno": [
+        "bbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbb",
+        "bbcccbbbbbbbbbbb",
+        "bbbbbbBbbbbbbccc",
+        "bbbbbbbbbbbbbbbb",
+        "bbbbbbbbbcccbbbb",
+        "bbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbBbbbb",
+        "bbvbccvbbbvbbvbb",
+        "bbbVbbbVbbbVbbVb",
+        "bbVbbbVbbbVbbVbb",
+        "bbbVbbbVbbbVccVb",
+        "bBVbbbVbbbVbbVbb",
+        "bbbVbbbVccbVbbVb",
+        "bbVbbbVbbbVbbVbb"
+      ]
+    },
+    "acqua_bassa": {
+      "solido": false,
+      "disegno": [
+        "cccccccccccccccc",
+        "ccCccccccccCCccc",
+        "cCccccccccccyCcc",
+        "cccCCCcccccccccc",
+        "cCccccccccCccCcc",
+        "cccccccccCcccccc",
+        "cccccccccccccccc",
+        "cccCcccccccccccc",
+        "ccccccccccCCCccc",
+        "cccccccccccccccc",
+        "ccyccccccccccccc",
+        "ccccccCccccccccc",
+        "cccccccccccccccc",
+        "ccCcccCCCccccccC",
+        "cccccccccccccccc",
+        "cccccccccccccccc"
+      ]
+    },
+    "riva_sabbia": {
+      "solido": true,
+      "disegno": [
+        "Yyyyyyywyyyyyyyy",
+        "yyyyyyyyyyyyyyyy",
+        "yyyyyyyyyyyyyyyy",
+        "yyyyyyyyyyyywyyy",
+        "yywlWYyyyyyyyyYy",
+        "yYyyyywyyyyyyyyy",
+        "yyyyyyyyyyyyyyyy",
+        "yyyyyyyyyyyyyyyy",
+        "yyyyyyyyyyyyyyyy",
+        "CCCCCCCCCCCCCCCC",
+        "lCClCClCClCClCCl",
+        "bCbbCbbCbbCbbCbb",
+        "bbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbb"
+      ]
+    },
+    "roccia_grotta": {
+      "solido": true,
+      "disegno": [
+        "gggggggggggggggg",
+        "KKKkKKKKgKgKKKKK",
+        "BKKkKKKKKKKKKBKK",
+        "KgKkKKKKKKKBKKKK",
+        "KKKKkKKKKKKKKKKK",
+        "KKKKkgKKKKKkKKKK",
+        "KKKgkKBKKgKkgKBK",
+        "BKKKKKKKKKKkgKKK",
+        "KgKKKKKKKKKKkKBK",
+        "KKBKKKKKKKKKkKKK",
+        "KKKKKKkKKKKKkKKK",
+        "KgKKKKkKKKKKKkBK",
+        "KKgKKKkKKKKKKKKK",
+        "gKKKKKgkKKKKKKKK",
+        "KKKKKBKkKKgKKKKK",
+        "KKKKKKKKKKKKgKKK"
+      ]
+    },
+    "alghe_luminose": {
+      "solido": true,
+      "disegno": [
+        "gggggggggggggggg",
+        "KKKkKKKKgKgKKKKK",
+        "BKKkKKKKKKKKKBKK",
+        "KgKkKKKKKKClKKKK",
+        "KKKClKKKKKKCKKKK",
+        "KKKKCgKKKKKkKKKK",
+        "KKKgkKBKKgKkgKBK",
+        "BKKKKKKKKKKkgKKK",
+        "KgKKKKKKKKKKkKBK",
+        "KKBKKKKKKKKKkKKK",
+        "KKKKKKkClKKKkKKK",
+        "KgKKKKkKCKKKKlBK",
+        "KKCKKKkKKKKKKCKK",
+        "gKKKKKgkKKKKKKKK",
+        "KKKKKBKkKKgKKKKK",
+        "KKKKKKKKKKKKgKKK"
+      ]
+    },
+    "pavimento_grotta": {
+      "solido": false,
+      "disegno": [
+        "ggaggagggggggggg",
+        "ggGggggggggggggg",
+        "Kggggggggggggggg",
+        "ggKggggggggggggg",
+        "gggggggggggggggg",
+        "ggggggaggggggggG",
+        "Ggggcccgggggggag",
+        "ggggaccggggggggg",
+        "ggKgggKggggggggg",
+        "ggKKgggGggggggGg",
+        "gggggggggggggggg",
+        "gggggggggggggggg",
+        "gggggggggggcccgg",
+        "Ggggggggagggccgg",
+        "KgggggggggggagKg",
+        "gKgggggggggggggg"
+      ]
+    },
+    "masso_acqua": {
+      "solido": true,
+      "disegno": [
+        "cccccccccccccccc",
+        "ccCccccccccCCccc",
+        "cCccccccccccyCcc",
+        "cccCCCcccccccccc",
+        "cCccckggggkccCcc",
+        "ccckGaGGGgggkccc",
+        "cckGGGGGGGgggkcc",
+        "cckGGGGGGGgggkcc",
+        "ckgGGGGGGGggggkc",
+        "ckggGGGGGgggggkc",
+        "ckkggggggggggkkc",
+        "cckggggggggggkcc",
+        "cckkggggggggkkcc",
+        "ccCkkkggggkkkccC",
+        "ccccckkkkkkccccc",
+        "cccccccccccccccc"
+      ]
     }
   }
 }

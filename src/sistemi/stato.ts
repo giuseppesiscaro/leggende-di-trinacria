@@ -30,7 +30,7 @@ export interface DatiSalvataggio {
   /** Livello, esperienza, PV e PE di ogni protagonista. */
   eroi: Record<string, StatoEroe>;
   /** Indicatore Aiuto (si conserva tra una battaglia e l'altra) e chiamate di ogni aiutante. */
-  aiuto: { carica: number; usi: Record<string, number> };
+  aiuto: { carica: number; usi: Record<string, number>; /** Aiutanti scelti per le battaglie (max 2). */ scelti?: string[] };
   /** Monete (tarì). */
   tari: number;
 }
@@ -40,6 +40,8 @@ export interface Opzioni {
   /** true = croce a destra e pulsanti a sinistra (per mancini). */
   comandiInvertiti: boolean;
   audio: boolean;
+  /** Messaggi in battaglia: 'tocco' = restano finché non si tocca; 'automatici' = vanno avanti da soli. */
+  messaggiBattaglia: 'tocco' | 'automatici';
 }
 
 export const CHIAVE_AUTO = 'trinacria-auto';
@@ -65,7 +67,7 @@ function scrivi(chiave: string, valore: string): boolean {
 
 class Stato {
   dati: DatiSalvataggio | null = null;
-  opzioni: Opzioni = { velocitaTesto: 'normale', comandiInvertiti: false, audio: true };
+  opzioni: Opzioni = { velocitaTesto: 'normale', comandiInvertiti: false, audio: true, messaggiBattaglia: 'tocco' };
 
   constructor() {
     const o = leggi(CHIAVE_OPZIONI);
@@ -113,6 +115,8 @@ class Stato {
 
   /** Valuta una condizione: "flag", "!flag", "gruppo:id", "tutti". */
   condizione(c: string): boolean {
+    // "a & !b": tutte le condizioni devono essere vere
+    if (c.includes('&')) return c.split('&').every((p) => this.condizione(p.trim()));
     const negata = c.startsWith('!');
     const testo = negata ? c.slice(1) : c;
     let vero: boolean;
@@ -123,7 +127,13 @@ class Stato {
   }
 
   imposta(flag: string, valore = true): void {
+    // Un aiutante appena arrivato entra subito tra i due che vengono in battaglia
+    // (al posto di quello scelto da più tempo); si può cambiare dal menu Gruppo.
+    const id = flag.startsWith('aiutante:') ? flag.slice(9) : '';
+    const nuovoAiutante = valore && id in AIUTANTI_BATTAGLIA && !this.d.flag[flag];
+    const prima = nuovoAiutante ? this.aiutantiEquipaggiati().map((a) => a.id) : [];
     this.d.flag[flag] = valore;
+    if (nuovoAiutante) this.d.aiuto.scelti = [...prima, id].slice(-2);
   }
 
   unisci(id: string): void {
@@ -188,12 +198,25 @@ class Stato {
     limitaAlMassimo(idEroe, eroe);
   }
 
-  /** Aiutanti disponibili (flag "aiutante:<id>"), al massimo 2 equipaggiati. */
+  /** Aiutanti trovati finora (flag "aiutante:<id>"). */
+  aiutantiDisponibili(): string[] {
+    return Object.keys(AIUTANTI_BATTAGLIA).filter((id) => this.d.flag[`aiutante:${id}`]);
+  }
+
+  /** Aiutanti che vengono in battaglia: quelli scelti nel menu Gruppo (max 2);
+   *  se non si è mai scelto, i primi due trovati. */
   aiutantiEquipaggiati(): { id: string; livello: number }[] {
-    return Object.keys(AIUTANTI_BATTAGLIA)
-      .filter((id) => this.d.flag[`aiutante:${id}`])
-      .slice(0, 2)
-      .map((id) => ({ id, livello: livelloAiutante(this.d.aiuto.usi[id] ?? 0) }));
+    const disp = this.aiutantiDisponibili();
+    const ids = this.d.aiuto.scelti ? this.d.aiuto.scelti.filter((id) => disp.includes(id)) : disp.slice(0, 2);
+    return ids.map((id) => ({ id, livello: livelloAiutante(this.d.aiuto.usi[id] ?? 0) }));
+  }
+
+  /** Porta (o lascia a casa) un aiutante: se ce ne sono già due, esce quello scelto da più tempo. */
+  alternaAiutante(id: string): void {
+    const attuali = this.aiutantiEquipaggiati().map((a) => a.id);
+    let nuovi = attuali.includes(id) ? attuali.filter((x) => x !== id) : [...attuali, id];
+    if (nuovi.length > 2) nuovi = nuovi.slice(-2);
+    this.d.aiuto.scelti = nuovi;
   }
 
   /** Cura completamente il gruppo (fonti, riposo). */
@@ -289,6 +312,7 @@ function valida(x: unknown): DatiSalvataggio {
     aiuto: {
       carica: Number(d.aiuto?.carica) || 0,
       usi: typeof d.aiuto?.usi === 'object' && d.aiuto.usi ? d.aiuto.usi : {},
+      ...(Array.isArray(d.aiuto?.scelti) ? { scelti: d.aiuto.scelti.filter((id) => typeof id === 'string' && id in AIUTANTI_BATTAGLIA).slice(0, 2) } : {}),
     },
     tari: Math.max(0, Math.floor(Number(d.tari) || 0)),
   };

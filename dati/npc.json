@@ -209,6 +209,82 @@
         "pantaloni": "blu",
         "scarpe": "contorno"
       }
+    },
+    {
+      "id": "zu_melo",
+      "nome": "Zu Melo",
+      "aspetto": {
+        "altezza": 24,
+        "corporatura": "snella",
+        "capelli": "calvo",
+        "coloreCapelli": "calcare",
+        "pelle": "pelle",
+        "occhiali": null,
+        "barba": true,
+        "vestito": "maglia",
+        "coloreVestito": "azzurro",
+        "dettaglio": "bianco",
+        "righe": true,
+        "pantaloni": "blu_scuro",
+        "scarpe": "contorno"
+      }
+    },
+    {
+      "id": "rosalia",
+      "nome": "Rosalia",
+      "aspetto": {
+        "altezza": 19,
+        "corporatura": "snella",
+        "capelli": "ricci",
+        "coloreCapelli": "castano",
+        "pelle": "pelle",
+        "occhiali": null,
+        "barba": false,
+        "vestito": "tunica",
+        "coloreVestito": "oro",
+        "dettaglio": "bianco",
+        "righe": false,
+        "pantaloni": "arancio",
+        "scarpe": "rosso"
+      }
+    },
+    {
+      "id": "donna_carmela",
+      "nome": "Donna Carmela",
+      "aspetto": {
+        "altezza": 22,
+        "corporatura": "robusta",
+        "capelli": "ricci",
+        "coloreCapelli": "grigio_pietra",
+        "pelle": "pelle",
+        "occhiali": "contorno",
+        "barba": false,
+        "vestito": "tunica",
+        "coloreVestito": "verde",
+        "dettaglio": "bianco",
+        "righe": false,
+        "pantaloni": "verde_scuro",
+        "scarpe": "contorno"
+      }
+    },
+    {
+      "id": "nunzio",
+      "nome": "Nunzio",
+      "aspetto": {
+        "altezza": 27,
+        "corporatura": "robusta",
+        "capelli": "spazzola",
+        "coloreCapelli": "nero_capelli",
+        "pelle": "pelle",
+        "occhiali": null,
+        "barba": false,
+        "vestito": "maglia",
+        "coloreVestito": "rosso",
+        "dettaglio": "bianco",
+        "righe": false,
+        "pantaloni": "rosso",
+        "scarpe": "bianco"
+      }
     }
   ],
   "speciali": [
@@ -263,6 +339,17 @@
         "sprite": "polifemo",
         "x": 8,
         "y": 1,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "purpu",
+      "nome": "U Purpu",
+      "ritratto": {
+        "sprite": "purpu",
+        "x": 12,
+        "y": 6,
         "w": 16,
         "h": 16
       }

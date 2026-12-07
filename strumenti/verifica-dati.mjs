@@ -165,7 +165,8 @@ for (const [id, n] of Object.entries(nemici.nemici)) {
   for (const el of [...(n.debolezze ?? []), ...(n.resistenze ?? [])]) if (!ELEMENTI.includes(el)) errori.push(`nemico ${id}: elemento "${el}" non valido`);
 }
 for (const [id, a] of Object.entries(aiutanti.aiutanti)) {
-  if (!sprite.sprite[a.sprite]) errori.push(`aiutante ${id}: sprite inesistente "${a.sprite}"`);
+  if (a.personaggio ? ![...personaggi.protagonisti, ...personaggi.aiutanti].some((p) => p.id === a.sprite) : !sprite.sprite[a.sprite]) errori.push(`aiutante ${id}: sprite inesistente "${a.sprite}"`);
+  if (!['nemico', 'tutti_nemici', 'tutti_alleati'].includes(a.bersaglio)) errori.push(`aiutante ${id}: bersaglio "${a.bersaglio}" non valido`);
   if (a.stato && !STATI.includes(a.stato.id)) errori.push(`aiutante ${id}: stato "${a.stato.id}" non valido`);
 }
 // Equipaggiamento e negozi

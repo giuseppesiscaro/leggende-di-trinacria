@@ -19,6 +19,11 @@ export class Lista extends Phaser.GameObjects.Container {
   private selezionata = 0;
   private evidenzia: Phaser.GameObjects.Rectangle;
   private premuta = -1;
+  /** Ultima riga toccata (per il "tocca due volte"). */
+  private ultimaToccata = -1;
+  /** Se true, toccando una riga la si seleziona soltanto (si legge la descrizione);
+   *  la si conferma toccandola una seconda volta. Tastiera e pulsante A confermano subito. */
+  toccoDoppio = false;
   onScelta: (indice: number) => void = () => {};
   onEvidenzia: (indice: number) => void = () => {};
 
@@ -62,7 +67,10 @@ export class Lista extends Phaser.GameObjects.Container {
         this.seleziona(i);
       });
       zona.on('pointerup', () => {
-        if (this.premuta === i) this.conferma();
+        if (this.premuta === i) {
+          if (!this.toccoDoppio || this.ultimaToccata === i) this.conferma();
+          this.ultimaToccata = i;
+        }
         this.premuta = -1;
       });
       this.add(zona);

@@ -1,7 +1,7 @@
 // Menu di pausa: gruppo, zaino, dizionario, salvataggi, opzioni.
 // Si apre con il pulsante ≡ (o ESC). Dal titolo si apre direttamente alla pagina "Carica".
 import Phaser from 'phaser';
-import { EQUIPAGGIAMENTO, GLOSSARIO, NEGOZI, OGGETTI, PROTAGONISTI, nomeDi, nomeOggetto, prezzoDi } from '../dati';
+import { AIUTANTI_BATTAGLIA, EQUIPAGGIAMENTO, GLOSSARIO, NEGOZI, OGGETTI, PROTAGONISTI, nomeDi, nomeOggetto, prezzoDi } from '../dati';
 import { TIPI_EQUIP, puoIndossare, statisticheEroe, type StatoEroe } from '../battaglia/progressione';
 import type { Statistiche } from '../battaglia/motore';
 import type { TipoEquip } from '../tipi';
@@ -50,6 +50,8 @@ interface Pagina {
   voci: () => Voce[];
   /** Indice evidenziato all'apertura. */
   selezione?: number;
+  /** Con il tocco: il primo tocco mostra la descrizione, il secondo conferma (per azioni che consumano). */
+  toccoDoppio?: boolean;
 }
 
 export class MenuPausa extends Phaser.Scene {
@@ -67,7 +69,7 @@ export class MenuPausa extends Phaser.Scene {
     super('MenuPausa');
   }
 
-  init(dati: { daTitolo?: boolean; negozio?: string }): void {
+  init(dati: { daTitolo?: boolean; negozio?: string } = {}): void {
     this.daTitolo = !!dati.daTitolo;
     this.negozio = dati.negozio ?? null;
     this.pila = [];
@@ -169,6 +171,7 @@ export class MenuPausa extends Phaser.Scene {
     const voci = this.impagina(pagina, tutte, maxRighe);
     const lista = new Lista(this, 2, yLista, W - 4, voci);
     this.lista = lista;
+    lista.toccoDoppio = !!pagina.toccoDoppio;
     lista.onEvidenzia = (i) => {
       pagina.selezione = i;
       const righe = avvolgiTesto(voci[i]?.descrizione ?? '', W - 18).slice(0, 4);
@@ -229,8 +232,8 @@ export class MenuPausa extends Phaser.Scene {
     return {
       titolo: 'Menu',
       voci: () => [
-        { testo: 'Gruppo', descrizione: 'Chi viaggia con te. Puoi scegliere chi cammina davanti.', azione: () => this.apri(this.paginaGruppo()) },
-        { testo: 'Zaino', destra: `${stato.d.tari} tarì`, descrizione: 'Gli oggetti che hai raccolto e i tarì (le monete) che hai in tasca.', azione: () => this.apri(this.paginaZaino()) },
+        { testo: 'Gruppo', descrizione: 'Chi viaggia con te: puoi scegliere chi cammina davanti e quali aiutanti portare in battaglia.', azione: () => this.apri(this.paginaGruppo()) },
+        { testo: 'Zaino', destra: `${stato.d.tari} tarì`, descrizione: 'Gli oggetti che hai raccolto e i tarì (le monete). Il cibo si può usare anche qui, fuori dalla battaglia.', azione: () => this.apri(this.paginaZaino()) },
         { testo: 'Equipaggia', descrizione: 'Armi, armature e accessori: rendono più forti i personaggi. Si comprano all\'armeria.', azione: () => this.apri(this.paginaEquipEroi()) },
         {
           testo: 'Mappa',
@@ -261,8 +264,8 @@ export class MenuPausa extends Phaser.Scene {
   private paginaGruppo(): Pagina {
     return {
       titolo: 'Gruppo',
-      voci: () =>
-        stato.d.gruppo.map((id, i) => {
+      voci: (): Voce[] =>
+        stato.d.gruppo.map((id, i): Voce => {
           const def = PROTAGONISTI.find((p) => p.id === id);
           const chiave = ritratto(this, id);
           return {
@@ -280,8 +283,27 @@ export class MenuPausa extends Phaser.Scene {
               this.disegna();
             },
           };
-        }),
+        }).concat(this.vociAiutanti()),
     };
+  }
+
+  /** Righe degli aiutanti nella pagina Gruppo: si sceglie chi viene in battaglia (massimo 2). */
+  private vociAiutanti(): Voce[] {
+    const scelti = stato.aiutantiEquipaggiati().map((a) => a.id);
+    return stato.aiutantiDisponibili().map((id) => {
+      const a = AIUTANTI_BATTAGLIA[id];
+      const dentro = scelti.includes(id);
+      return {
+        testo: a.nome,
+        destra: dentro ? 'In battaglia' : 'A riposo',
+        descrizione: `Aiutante. ${a.mossa}: ${a.descrizione} ${dentro ? 'Tocca per lasciarlo a riposo.' : 'Tocca per portarlo in battaglia (massimo 2).'}`,
+        azione: () => {
+          stato.alternaAiutante(id);
+          stato.salvaAuto();
+          this.disegna();
+        },
+      };
+    });
   }
 
   private paginaZaino(): Pagina {
@@ -294,15 +316,65 @@ export class MenuPausa extends Phaser.Scene {
         for (const [id, n] of Object.entries(stato.d.inventario)) {
           if (n <= 0) continue;
           const eq = EQUIPAGGIAMENTO[id];
+          const usabile = !eq && (OGGETTI[id]?.tipo === 'cura' || OGGETTI[id]?.tipo === 'energia');
           voci.push({
             testo: nomeOggetto(id),
             destra: `x${n}`,
-            descrizione: eq ? `${NOMI_TIPO[eq.tipo]}: ${testoBonus(eq.bonus)}. ${eq.descrizione}` : OGGETTI[id]?.descrizione ?? '',
-            azione: () => {},
+            descrizione: eq
+              ? `${NOMI_TIPO[eq.tipo]}: ${testoBonus(eq.bonus)}. ${eq.descrizione}`
+              : `${OGGETTI[id]?.descrizione ?? ''}${usabile ? ' Tocca per usarlo.' : ''}`,
+            azione: () => {
+              if (usabile) this.apri(this.paginaUsaOggetto(id));
+            },
           });
         }
         if (voci.length === 1) voci.push({ testo: 'Lo zaino è vuoto', disabilitata: true, descrizione: 'Cerca nei forzieri e parla con tutti!' });
         return voci;
+      },
+    };
+  }
+
+  /** Usare un cibo fuori dalla battaglia: si sceglie chi lo mangia (il secondo tocco conferma). */
+  private paginaUsaOggetto(id: string): Pagina {
+    const o = OGGETTI[id];
+    const energia = o.tipo === 'energia';
+    return {
+      titolo: nomeOggetto(id),
+      toccoDoppio: true,
+      voci: () => {
+        const n = stato.d.inventario[id] ?? 0;
+        return stato.d.gruppo.map((idEroe): Voce => {
+          const e = stato.d.eroi[idEroe];
+          const m = statisticheEroe(idEroe, e);
+          const ora = energia ? e.pe : e.pv;
+          const max = energia ? m.pe : m.pv;
+          const dopo = Math.min(max, ora + (o.valore ?? 0));
+          const sigla = energia ? 'PE' : 'PV';
+          const chiave = ritratto(this, idEroe);
+          const pieno = ora >= max;
+          return {
+            testo: nomeDi(idEroe),
+            destra: `${sigla} ${ora}/${max}`,
+            icona: chiave ? { chiave, scala: 0.5 } : undefined,
+            disabilitata: n <= 0,
+            descrizione:
+              n <= 0
+                ? `Non hai più ${nomeOggetto(id).toLowerCase()}.`
+                : pieno
+                  ? `${nomeDi(idEroe)} ha già tutti i ${sigla}. (Nello zaino: ${n})`
+                  : `${sigla} ${ora} > ${dopo}. Tocca ancora per darlo a ${nomeDi(idEroe)}. (Nello zaino: ${n})`,
+            azione: () => {
+              if (n <= 0 || pieno) return;
+              stato.togli(id);
+              if (energia) e.pe = dopo;
+              else e.pv = dopo;
+              audio.effetto('cura');
+              stato.salvaAuto();
+              if ((stato.d.inventario[id] ?? 0) <= 0) this.indietro();
+              else this.disegna();
+            },
+          };
+        });
       },
     };
   }
@@ -609,6 +681,15 @@ export class MenuPausa extends Phaser.Scene {
           descrizione: 'Mancini: la croce va a destra e i pulsanti a sinistra.',
           azione: () => {
             o.comandiInvertiti = !o.comandiInvertiti;
+            aggiorna();
+          },
+        },
+        {
+          testo: 'Battaglie',
+          destra: o.messaggiBattaglia === 'automatici' ? 'Automatici' : 'A tocco',
+          descrizione: 'Messaggi in battaglia. A tocco: restano finché non tocchi lo schermo, così c\'è tempo per leggerli. Automatici: vanno avanti da soli.',
+          azione: () => {
+            o.messaggiBattaglia = o.messaggiBattaglia === 'automatici' ? 'tocco' : 'automatici';
             aggiorna();
           },
         },

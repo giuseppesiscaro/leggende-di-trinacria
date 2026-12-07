@@ -34,6 +34,11 @@
       "nome": "Sabbia rossa",
       "tipo": "chiave",
       "descrizione": "Un sacchetto di sabbia rossa e calda: il «regalo» di Scirocco a Polifemo. Punta verso nord, come una bussola."
+    },
+    "perla_purpu": {
+      "nome": "Perla di U Purpu",
+      "tipo": "chiave",
+      "descrizione": "Una perla nera grande come una biglia: il regalo di scuse di U Purpu. È tiepida, e se la giri punta sempre verso nord, verso lo Stretto."
     }
   }
 }

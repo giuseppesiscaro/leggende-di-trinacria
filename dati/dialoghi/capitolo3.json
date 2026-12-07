@@ -1,0 +1,935 @@
+{
+ "_nota": "Dialoghi del capitolo 3: Arcile, la grotta marina, zio Ale e zia Vale, U Purpu.",
+ "dialoghi": {
+  "zu_tano_arcile": [
+   {
+    "chi": "zu_tano",
+    "testo": "Ferrari si è fatto il bagno. Dice che il mare è troppo caldo. Ha ragione lui."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Dove andare con il carretto?"
+   },
+   {
+    "scelta": [
+     {
+      "testo": "A Catania",
+      "vai": "zu_tano_va_catania"
+     },
+     {
+      "testo": "Ad Aci Trezza",
+      "vai": "zu_tano_va_trezza"
+     },
+     {
+      "testo": "Restiamo qui",
+      "vai": "zu_tano_resta"
+     }
+    ]
+   }
+  ],
+  "zu_tano_va_catania": [
+   {
+    "chi": "narratore",
+    "testo": "Il carretto parte verso nord. Piano. Molto piano."
+   },
+   {
+    "evento": "viaggio:catania:12:16:su"
+   }
+  ],
+  "zu_tano_va_trezza": [
+   {
+    "chi": "narratore",
+    "testo": "Il carretto riparte verso Aci Trezza, cigolando."
+   },
+   {
+    "evento": "viaggio:aci_trezza:7:26:su"
+   }
+  ],
+  "zu_tano_va_arcile": [
+   {
+    "chi": "narratore",
+    "testo": "Il carretto prende la strada del mare, verso sud. Ferrari sbuffa, ma va."
+   },
+   {
+    "evento": "viaggio:arcile:3:24:destra"
+   }
+  ],
+  "arcile_arrivo": [
+   {
+    "chi": "narratore",
+    "testo": "Dopo un viaggio lunghissimo (Ferrari si è fermato quattro volte a mangiare), ecco Arcile: un villaggio di pescatori con una spiaggia dorata."
+   },
+   {
+    "chi": "zu_tano",
+    "testo": "Arcile! Acqua pulita, sabbia fina e i ricci più buoni della costa.",
+    "glossa": [
+     "zu"
+    ]
+   },
+   {
+    "chi": "narratore",
+    "testo": "Ma la spiaggia è vuota. Gli ombrelloni sono chiusi. Il mare, laggiù verso gli scogli, è scuro come l'inchiostro."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Ehi... queste ciabatte le conosco. Numero 46, quelle a righe gialle!"
+   },
+   {
+    "chi": "aurora",
+    "testo": "Sono di zio Ale! E questa borsa frigo... è quella di zia Vale!"
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo, la borsa è ancora piena. Zia Vale non lascerebbe MAI una merenda."
+   },
+   {
+    "chi": "carla",
+    "testo": "Ok. Adesso sono preoccupata anch'io."
+   },
+   {
+    "chi": "zu_tano",
+    "testo": "Chiedete in paese. Qualcuno avrà visto qualcosa. Io aspetto qui con Ferrari."
+   },
+   {
+    "imposta": "arrivati_arcile"
+   }
+  ],
+  "rosalia": [
+   {
+    "se": "purpu_sconfitto",
+    "vai": "rosalia_fine"
+   },
+   {
+    "se": "sentito_rosalia",
+    "vai": "rosalia_dopo"
+   },
+   {
+    "chi": "rosalia",
+    "testo": "Voi cercate i due del pedalò? Io li ho visti! Ieri pomeriggio!"
+   },
+   {
+    "chi": "rosalia",
+    "testo": "Lui faceva i tuffi a bomba dal pedalò. SPLASH! Lei gli gridava di smetterla e intanto mangiava un panino."
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo, sono loro. Sono proprio loro."
+   },
+   {
+    "chi": "rosalia",
+    "testo": "Poi dal mare è uscito un braccio. Lunghissimo. Viola. Con le ventose!"
+   },
+   {
+    "chi": "rosalia",
+    "testo": "Ha preso il pedalò, con loro sopra, e l'ha trascinato nella grotta sotto gli scogli, a nord. Mischinu, lui gridava: «La crema! Ho lasciato la crema!»",
+    "glossa": [
+     "mischinu"
+    ]
+   },
+   {
+    "chi": "carla",
+    "testo": "Tipico di zio Ale."
+   },
+   {
+    "chi": "rosalia",
+    "testo": "Era U Purpu. Il polpo gigante. Vive nella grotta da sempre, ma non aveva mai fatto niente a nessuno...",
+    "glossa": [
+     "purpu"
+    ]
+   },
+   {
+    "chi": "aurora",
+    "testo": "Andiamo a prenderli. La grotta è a nord, tra gli scogli."
+   },
+   {
+    "imposta": "sentito_rosalia"
+   },
+   {
+    "chi": "narratore",
+    "testo": "La grotta marina è in cima alla spiaggia, a nord. Prima, magari, un salto al chiosco di Donna Carmela."
+   }
+  ],
+  "rosalia_dopo": [
+   {
+    "chi": "rosalia",
+    "testo": "La grotta è a nord, dove l'acqua è bassa. Attenti alle meduse: pizzicano!"
+   }
+  ],
+  "rosalia_fine": [
+   {
+    "chi": "rosalia",
+    "testo": "Li avete salvati! Da grande voglio fare l'avventuriera come voi. O la bagnina. O il polpo."
+   }
+  ],
+  "zu_melo": [
+   {
+    "se": "purpu_sconfitto",
+    "vai": "zu_melo_fine"
+   },
+   {
+    "chi": "zu_melo",
+    "testo": "Sessant'anni che pesco in questo mare, picciotti. Mai visto una cosa così.",
+    "glossa": [
+     "picciotti"
+    ]
+   },
+   {
+    "chi": "zu_melo",
+    "testo": "Da quando soffia questo vento caldo, l'acqua è diventata tiepida come un brodo. Le meduse sono arrivate a centinaia. Le murene escono dalle tane."
+   },
+   {
+    "chi": "aurora",
+    "testo": "Un vento caldo con la sabbia rossa?"
+   },
+   {
+    "chi": "zu_melo",
+    "testo": "Proprio quello. Scirocco. Ma questo non è uno scirocco normale: ride. L'ho sentito ridere, di notte."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Lo conosciamo. Ha fatto arrabbiare anche Polifemo."
+   },
+   {
+    "chi": "zu_melo",
+    "testo": "U Purpu della grotta era un polpo buono: ci restituiva le reti quando si impigliavano. Se è diventato cattivo, c'è di mezzo quel vento."
+   },
+   {
+    "chi": "zu_melo",
+    "testo": "Tenete. Con questo caldo, servono."
+   },
+   {
+    "dai": "granita",
+    "quantita": 1
+   }
+  ],
+  "zu_melo_fine": [
+   {
+    "chi": "zu_melo",
+    "testo": "U Purpu stamattina mi ha restituito tre reti e una scarpa. Il mare è tornato fresco. Grazie, picciotti.",
+    "glossa": [
+     "picciotti"
+    ]
+   }
+  ],
+  "donna_carmela": [
+   {
+    "se": "carmela_conosciuta",
+    "vai": "donna_carmela_2"
+   },
+   {
+    "chi": "donna_carmela",
+    "testo": "Benvenuti al chiosco! Granite, arancini, e roba da mare per chi va a cercare guai negli scogli."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Avete roba della Roma?"
+   },
+   {
+    "chi": "donna_carmela",
+    "testo": "...Ho un pallone giallo e rosso. Però è perché il giallo e il rosso sono i colori della Sicilia."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Della ROMA."
+   },
+   {
+    "chi": "donna_carmela",
+    "testo": "Della Sicilia. Guarda la bandiera."
+   },
+   {
+    "chi": "carla",
+    "testo": "Ha ragione lei. Comunque compralo, così stai zitto."
+   },
+   {
+    "imposta": "carmela_conosciuta"
+   },
+   {
+    "vai": "donna_carmela_2"
+   }
+  ],
+  "donna_carmela_2": [
+   {
+    "chi": "donna_carmela",
+    "testo": "Cosa vi serve?"
+   },
+   {
+    "evento": "negozio:chiosco_arcile"
+   },
+   {
+    "chi": "donna_carmela",
+    "testo": "Se andate nella grotta, mangiate prima. Con la pancia vuota non si salva nessuno."
+   }
+  ],
+  "nunzio": [
+   {
+    "se": "purpu_sconfitto",
+    "vai": "nunzio_fine"
+   },
+   {
+    "chi": "nunzio",
+    "testo": "FIIIIIIIIIIIT! Fuori dall'acqua! Bagno vietato! Ci sono le meduse!"
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo, noi siamo sulla sabbia."
+   },
+   {
+    "chi": "nunzio",
+    "testo": "FIIIT! Per sicurezza. Sono il bagnino: fischio, quindi esisto."
+   },
+   {
+    "chi": "carla",
+    "testo": "Hai visto un polpo gigante portare via un pedalò, ieri?"
+   },
+   {
+    "chi": "nunzio",
+    "testo": "Ero in pausa pranzo. Dalle 12 alle 18."
+   }
+  ],
+  "nunzio_fine": [
+   {
+    "chi": "nunzio",
+    "testo": "FIIIT! Bagno libero! Ma senza tuffi a bomba. Soprattutto LUI."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Nunzio indica zio Ale, che sta già prendendo la rincorsa."
+   }
+  ],
+  "porta_arcile": [
+   {
+    "se": "purpu_sconfitto",
+    "vai": "porta_arcile_fine"
+   },
+   {
+    "chi": "narratore",
+    "testo": "La porta è chiusa. Da dentro: «Non usciamo finché quel polpo non torna buono!»"
+   }
+  ],
+  "porta_arcile_fine": [
+   {
+    "chi": "narratore",
+    "testo": "Dalla finestra arriva profumo di pasta con le sarde. Qualcuno canta."
+   }
+  ],
+  "pedalo_arcile": [
+   {
+    "se": "purpu_sconfitto",
+    "vai": "pedalo_fine"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Un pedalò a noleggio. C'è un cartello: «CHIUSO PER POLPO»."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Fammi indovinare. Il pedalò di zio Ale era uguale a questo."
+   }
+  ],
+  "pedalo_fine": [
+   {
+    "chi": "narratore",
+    "testo": "Il cartello adesso dice: «APERTO. Polpo escluso»."
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo, poverino. Pure lui vuole andare in pedalò."
+   }
+  ],
+  "meduse_riva": [
+   {
+    "chi": "narratore",
+    "testo": "Due meduse galleggiano nell'acqua bassa, tutte gonfie, e bloccano la via per gli scogli."
+   },
+   {
+    "chi": "carla",
+    "testo": "Non toccatele con le mani. Ve lo dico una volta sola."
+   },
+   {
+    "chi": "antonio",
+    "testo": "E coi piedi? Col pallone si può?"
+   }
+  ],
+  "grotta_arrivo": [
+   {
+    "chi": "narratore",
+    "testo": "Dentro la grotta l'acqua arriva alle caviglie. Sulle pareti brillano alghe azzurre, come lucine di Natale."
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo... è bellissimo. E fa paura. Tutte e due insieme."
+   },
+   {
+    "chi": "antonio",
+    "testo": "ZIO ALEEE! ZIA VALEEE!"
+   },
+   {
+    "chi": "narratore",
+    "testo": "...ALEEE... VALEEE... risponde l'eco."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Poi, da lontano, una voce che conoscete benissimo:"
+   },
+   {
+    "chi": "zia_vale",
+    "testo": "ALE! Te l'avevo detto di non fare i tuffi a bomba vicino alla grotta!"
+   },
+   {
+    "chi": "carla",
+    "testo": "È viva. Ed è arrabbiata. Quindi sta bene."
+   },
+   {
+    "chi": "aurora",
+    "testo": "Le voci vengono dal fondo della grotta. Andiamo!"
+   },
+   {
+    "imposta": "grotta_vista"
+   }
+  ],
+  "grotta_strettoia": [
+   {
+    "chi": "narratore",
+    "testo": "Nel passaggio stretto, una medusa e una murena fanno la guardia."
+   },
+   {
+    "chi": "carla",
+    "testo": "Non si passa di lato. Non si passa sopra. Si passa attraverso."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Finalmente parli la mia lingua!"
+   }
+  ],
+  "zio_ale_rete": [
+   {
+    "se": "aiutante:zio_ale",
+    "fine": true
+   },
+   {
+    "chi": "zio_ale",
+    "testo": "Picciotti! Sono qui, nella rete! Piano, che la bestia dorme...",
+    "glossa": [
+     "picciotti"
+    ]
+   }
+  ],
+  "masso_grotta": [
+   {
+    "se": "aiutante:zio_ale",
+    "fine": true
+   },
+   {
+    "chi": "narratore",
+    "testo": "Un masso enorme, mezzo sommerso, chiude il passaggio. Non si sposta di un millimetro."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Ci vorrebbe qualcuno di molto... pesante."
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo, non guardare me."
+   }
+  ],
+  "murena_prima": [
+   {
+    "chi": "narratore",
+    "testo": "Una murena gigante, lunga come un autobus, dorme arrotolata davanti a una rete. Dentro la rete c'è..."
+   },
+   {
+    "chi": "zio_ale",
+    "testo": "Psst! Picciotti! Sono io! Non fate rumore, se si sveglia sono guai!",
+    "glossa": [
+     "picciotti"
+    ]
+   },
+   {
+    "chi": "antonio",
+    "testo": "Zio Ale! Cosa ci fai lì dentro?"
+   },
+   {
+    "chi": "zio_ale",
+    "testo": "Un tuffo a bomba di troppo. Il polpo si è arrabbiato. Ha portato zia Vale più in fondo, e io sono rimasto qui con la guardia."
+   },
+   {
+    "chi": "carla",
+    "testo": "..."
+   },
+   {
+    "chi": "carla",
+    "testo": "Lasciate fare a me. Io e Ombra passiamo senza che se ne accorga."
+   },
+   {
+    "chi": "aurora",
+    "testo": "Carla, sei sicura? Se si sveglia..."
+   },
+   {
+    "chi": "carla",
+    "testo": "Esco dalla mia stanza senza farmi sentire da nessuno da anni. Questa è solo una murena."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Cosa fare?"
+   },
+   {
+    "scelta": [
+     {
+      "testo": "Carla passa di nascosto",
+      "vai": "murena_furtiva"
+     },
+     {
+      "testo": "Combattiamo tutti insieme",
+      "vai": "murena_battaglia"
+     }
+    ]
+   }
+  ],
+  "murena_furtiva": [
+   {
+    "chi": "narratore",
+    "testo": "Carla si avvolge nell'ombra e scivola lungo la parete. Un passo. Un altro. Non fa nemmeno «plic» nell'acqua."
+   },
+   {
+    "chi": "narratore",
+    "testo": "La murena apre un occhio... lo richiude... e russa."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Zac! Carla taglia la rete. Zio Ale è libero!"
+   },
+   {
+    "chi": "narratore",
+    "testo": "La murena si sveglia, vede la rete vuota, si offende moltissimo e sparisce nel buio della grotta."
+   },
+   {
+    "imposta": "carla_furtiva"
+   },
+   {
+    "imposta": "evita_scontro"
+   }
+  ],
+  "murena_battaglia": [
+   {
+    "chi": "isabella",
+    "testo": "Amo, la svegliamo con dolcezza!"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Cassatella starnutisce brillantini. La Murena gigante si sveglia, e non con dolcezza."
+   },
+   {
+    "chi": "carla",
+    "testo": "Grazie, Isabella. Davvero."
+   }
+  ],
+  "zio_ale_liberato": [
+   {
+    "se": "carla_furtiva",
+    "vai": "zio_ale_grazie_carla"
+   },
+   {
+    "chi": "narratore",
+    "testo": "La Murena gigante molla la presa e si addormenta. Zio Ale esce dalla rete strisciando."
+   },
+   {
+    "vai": "zio_ale_unito"
+   }
+  ],
+  "zio_ale_grazie_carla": [
+   {
+    "chi": "zio_ale",
+    "testo": "Carla, sei stata un fantasma! Non ti ho sentita nemmeno io!"
+   },
+   {
+    "chi": "carla",
+    "testo": "È il mio lavoro. Cioè, il mio hobby. Cioè, lascia stare."
+   },
+   {
+    "vai": "zio_ale_unito"
+   }
+  ],
+  "zio_ale_unito": [
+   {
+    "chi": "zio_ale",
+    "testo": "Grazie, picciotti! Adesso andiamo a prendere zia Vale. Il polpo l'ha portata dietro quel masso.",
+    "glossa": [
+     "picciotti"
+    ]
+   },
+   {
+    "chi": "aurora",
+    "testo": "Il masso non si sposta. Ci abbiamo provato."
+   },
+   {
+    "chi": "zio_ale",
+    "testo": "Non ci avete provato con un TUFFO A BOMBA."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Zio Ale prende la rincorsa, salta altissimo e si tuffa nell'acqua..."
+   },
+   {
+    "evento": "terremoto"
+   },
+   {
+    "chi": "narratore",
+    "testo": "SPLAAAASH! L'onda è così forte che il masso rotola via! Il passaggio a nord è aperto."
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo! Sei fortissimo!"
+   },
+   {
+    "chi": "zio_ale",
+    "testo": "Lo dico sempre, io: i tuffi a bomba servono."
+   },
+   {
+    "imposta": "aiutante:zio_ale"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Zio Ale è con voi! In battaglia, quando l'indicatore AIUTO è pieno, può fare il Tuffo a bomba su tutti i nemici. (Gli aiutanti si scelgono dal menu Gruppo.)"
+   }
+  ],
+  "guardiani_purpu": [
+   {
+    "chi": "narratore",
+    "testo": "Le ultime guardie di U Purpu bloccano il cunicolo. Dietro, si sente un rumore di ventose. E una voce che brontola."
+   },
+   {
+    "chi": "zio_ale",
+    "testo": "È lei! Zia Vale brontola sempre così quando ha fame."
+   }
+  ],
+  "pozza_grotta": [
+   {
+    "chi": "narratore",
+    "testo": "Una pozza d'acqua fresca, piena di alghe che brillano. Sembra quasi che faccia bene."
+   },
+   {
+    "cura": true
+   },
+   {
+    "chi": "narratore",
+    "testo": "PV e PE al massimo! Puoi tornare qui quando vuoi."
+   }
+  ],
+  "zia_vale_rete": [
+   {
+    "se": "purpu_sconfitto",
+    "fine": true
+   },
+   {
+    "chi": "zia_vale",
+    "testo": "Ragazzi! Sono qui! State attenti a quel polpo, e... vi siete messi la crema?"
+   }
+  ],
+  "purpu_prima": [
+   {
+    "chi": "narratore",
+    "testo": "In fondo alla grotta, su uno scoglio, c'è un polpo enorme. Viola. Con otto tentacoli e due occhioni tristi."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Accanto a lui, chiusa in una rete, zia Vale."
+   },
+   {
+    "chi": "purpu",
+    "testo": "ANDATE VIA! Gli umani mi hanno scaldato il mare! La mia tana è diventata una pentola!"
+   },
+   {
+    "chi": "aurora",
+    "testo": "Non sono stati gli umani! È Scirocco, il vento caldo! Ha ingannato anche Polifemo!"
+   },
+   {
+    "chi": "purpu",
+    "testo": "Bugie! Il vento me l'ha detto: «La colpa è di quelli che fanno i tuffi a bomba»."
+   },
+   {
+    "chi": "zio_ale",
+    "testo": "...Ok, su quello forse ha un pochino ragione."
+   },
+   {
+    "chi": "zia_vale",
+    "testo": "ADESSO BASTA."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Zia Vale si alza in piedi dentro la rete. Il polpo fa un salto indietro."
+   },
+   {
+    "chi": "zia_vale",
+    "testo": "Tu! Polpo! Ti sembra il modo? Ci hai rapito, mi hai fatto cadere il panino con la mortadella, e mi hai messo in una rete che puzza di pesce!"
+   },
+   {
+    "chi": "zia_vale",
+    "testo": "Otto braccia, e nemmeno una buona educazione! Tua madre cosa direbbe?"
+   },
+   {
+    "chi": "purpu",
+    "testo": "...Mia madre... direbbe di chiedere scusa..."
+   },
+   {
+    "chi": "zia_vale",
+    "testo": "E allora?"
+   },
+   {
+    "chi": "purpu",
+    "testo": "...NO! Prima vi faccio scappare tutti! Poi forse chiedo scusa!"
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo, ha detto «forse». Possiamo lavorarci."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Prima lo battiamo, poi ci lavoriamo!"
+   }
+  ],
+  "purpu_dopo": [
+   {
+    "chi": "narratore",
+    "testo": "U Purpu diventa tutto rosso. Poi bianco. Poi a righe. I polpi, quando si vergognano, cambiano colore."
+   },
+   {
+    "chi": "purpu",
+    "testo": "Ho perso... Scusate. Scusa, signora. Per il panino soprattutto."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Con un tentacolo, U Purpu apre la rete. Zia Vale è libera!"
+   },
+   {
+    "chi": "zia_vale",
+    "testo": "Ragazzi miei! Venite qua, fatevi abbracciare! Aurora, Carla, Antonio, Isabella... e chi è questo bel cagnolone?"
+   },
+   {
+    "evento": "abbaio"
+   },
+   {
+    "chi": "ciro",
+    "testo": "WOOF! (Traduzione: «Ciro. Piacere. Hai altri panini?»)"
+   },
+   {
+    "chi": "zia_vale",
+    "testo": "E adesso tu, polpo. Cosa ne facciamo di te?"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Cosa decidere per U Purpu?"
+   },
+   {
+    "scelta": [
+     {
+      "testo": "Torna a casa, ma niente rapimenti",
+      "vai": "purpu_casa"
+     },
+     {
+      "testo": "Vieni a giocare in spiaggia!",
+      "vai": "purpu_spiaggia"
+     },
+     {
+      "testo": "Prima chiedi scusa a tutti",
+      "vai": "purpu_scuse"
+     }
+    ]
+   }
+  ],
+  "purpu_casa": [
+   {
+    "chi": "aurora",
+    "testo": "Torna nella tua tana. Il mare tornerà fresco, quando fermeremo Scirocco."
+   },
+   {
+    "chi": "purpu",
+    "testo": "Grazie... Starò buono. Restituirò anche le reti dei pescatori. E i sandali che ho rubato."
+   },
+   {
+    "chi": "carla",
+    "testo": "Quanti sandali?"
+   },
+   {
+    "chi": "purpu",
+    "testo": "...Tanti."
+   },
+   {
+    "vai": "purpu_fine"
+   }
+  ],
+  "purpu_spiaggia": [
+   {
+    "chi": "antonio",
+    "testo": "Ti va una partita a pallone in spiaggia? Con otto piedi sei un portiere perfetto!"
+   },
+   {
+    "chi": "purpu",
+    "testo": "Otto braccia. Non piedi. Ma... sì! Nessuno mi ha mai chiesto di giocare!"
+   },
+   {
+    "chi": "antonio",
+    "testo": "Però tifi Roma."
+   },
+   {
+    "chi": "purpu",
+    "testo": "Cos'è la Roma?"
+   },
+   {
+    "chi": "carla",
+    "testo": "Ottima risposta."
+   },
+   {
+    "vai": "purpu_fine"
+   }
+  ],
+  "purpu_scuse": [
+   {
+    "chi": "carla",
+    "testo": "Prima chiedi scusa. A tutti. Anche a Rosalia, che si è presa uno spavento."
+   },
+   {
+    "chi": "purpu",
+    "testo": "Scusa a tutti. Scusa al pedalò. Scusa alla mortadella."
+   },
+   {
+    "chi": "zia_vale",
+    "testo": "Accettate. Tutte. Anche quella della mortadella."
+   },
+   {
+    "vai": "purpu_fine"
+   }
+  ],
+  "purpu_fine": [
+   {
+    "chi": "purpu",
+    "testo": "Il vento che ride... l'ho visto andare via ieri notte. Verso nord, lungo la costa. Ha detto che va dove i due mari si incontrano."
+   },
+   {
+    "chi": "aurora",
+    "testo": "Dove i due mari si incontrano... lo Stretto di Messina!"
+   },
+   {
+    "chi": "purpu",
+    "testo": "Tenete questa. È la mia perla più bella. Per chiedere scusa... e perché da quando è passato quel vento, punta sempre verso nord."
+   },
+   {
+    "dai": "perla_purpu",
+    "quantita": 1
+   },
+   {
+    "chi": "zia_vale",
+    "testo": "Io vengo con voi. Qualcuno deve pur preparare le merende a questi eroi."
+   },
+   {
+    "imposta": "aiutante:zia_vale"
+   },
+   {
+    "imposta": "purpu_sconfitto"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Zia Vale è con voi! In battaglia può offrire la Merenda della zia: cura tutto il gruppo. (Scegli chi portare in battaglia dal menu Gruppo.)"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Torniamo ad Arcile, a dare la bella notizia!"
+   }
+  ],
+  "arcile_festa": [
+   {
+    "se": "capitolo3_fine",
+    "fine": true
+   },
+   {
+    "chi": "narratore",
+    "testo": "Sulla spiaggia di Arcile c'è tutto il villaggio. Gli ombrelloni sono aperti. Nunzio fischia di gioia."
+   },
+   {
+    "chi": "zu_melo",
+    "testo": "Picciotti! L'acqua è già più fresca. E U Purpu ci ha restituito tutte le reti, piegate pure!",
+    "glossa": [
+     "picciotti"
+    ]
+   },
+   {
+    "chi": "zu_melo",
+    "testo": "Il villaggio vi ringrazia. Questi sono per voi."
+   },
+   {
+    "dai": "tari",
+    "quantita": 200
+   },
+   {
+    "dai": "cannolo",
+    "quantita": 2
+   },
+   {
+    "chi": "zia_vale",
+    "testo": "E adesso: MERENDA! Ho rifatto i panini. Con la mortadella. Nessun polpo li tocchi."
+   },
+   {
+    "chi": "zio_ale",
+    "testo": "Io intanto faccio un tuffo a bomba per festeggiare!"
+   },
+   {
+    "chi": "carla",
+    "testo": "NO."
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo, lascialo fare. Solo uno."
+   },
+   {
+    "chi": "narratore",
+    "testo": "SPLASH. Nunzio fischia. Tutti ridono."
+   },
+   {
+    "chi": "aurora",
+    "testo": "Scirocco va verso lo Stretto di Messina. Dobbiamo seguirlo."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Prima però finiamo i panini. Un eroe a pancia vuota non salva nessuno."
+   },
+   {
+    "chi": "zia_vale",
+    "testo": "Bravo. L'hai capito da solo o te l'ha detto Donna Carmela?"
+   },
+   {
+    "imposta": "capitolo3_fine"
+   },
+   {
+    "chi": "narratore",
+    "testo": "FINE DEL CAPITOLO 3! Zio Ale e zia Vale ora sono vostri aiutanti. Il viaggio verso lo Stretto di Messina continua nel capitolo 4, nella prossima versione del gioco."
+   }
+  ],
+  "zio_ale_spiaggia": [
+   {
+    "chi": "zio_ale",
+    "testo": "Tuffo a bomba numero 47 di oggi. Nunzio ha finito il fiato per fischiare."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Zio, la Roma ha vinto?"
+   },
+   {
+    "chi": "zio_ale",
+    "testo": "Antonio, siamo in una grotta da due giorni. Non lo so. Ma sì, sicuramente."
+   }
+  ],
+  "zia_vale_spiaggia": [
+   {
+    "chi": "zia_vale",
+    "testo": "Ragazzi, avete mangiato? Avete bevuto? Vi siete messi la crema?"
+   },
+   {
+    "chi": "carla",
+    "testo": "Sì. Sì. No."
+   },
+   {
+    "chi": "zia_vale",
+    "testo": "CARLA."
+   }
+  ]
+ }
+}

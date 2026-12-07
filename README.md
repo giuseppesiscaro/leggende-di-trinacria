@@ -3,7 +3,7 @@
 RPG a turni in pixel art, ambientato in una Sicilia fantasy, da giocare sul telefono.
 È una PWA: si installa sulla schermata Home e funziona anche offline.
 
-**Stato attuale: versione 0.4 (Fase 4, contenuti)**: i capitoli 1 e 2 sono giocabili dall'inizio alla fine. Catania (piazza del Duomo, Via Etnea, bottega dei pupi, armeria), i quattro cugini che si riuniscono, i sotterranei con il primo Guardiano; poi Aci Trezza, il cane Ciro e Polifemo, il ciclope triste. Tarì, equipaggiamento, negozi, mappa della Sicilia e percentuale di completamento. Musica ed effetti sonori chiptune.
+**Stato attuale: versione 0.5 (Fase 4, contenuti)**: i capitoli 1, 2 e 3 sono giocabili dall'inizio alla fine. Catania (piazza del Duomo, Via Etnea, bottega dei pupi, armeria), i quattro cugini che si riuniscono, i sotterranei con il primo Guardiano; poi Aci Trezza, il cane Ciro e Polifemo, il ciclope triste; poi Arcile, la grotta marina e U Purpu, il polpo gigante che ha rapito zio Ale e zia Vale. Tarì, equipaggiamento, negozi, mappa della Sicilia e percentuale di completamento. Musica ed effetti sonori chiptune.
 
 ---
 
@@ -26,10 +26,16 @@ di Mastro Turi (la porta sotto l'insegna), l'armeria di Mastro Nino (la porta so
 Polifemo lancia massi sulle barche dei pescatori: parlate con Zu Alfio sul pontile, trovate Ciro (il cane di Nedda,
 nascosto sotto le reti) e salite con lui sulla scogliera fino alla grotta del ciclope. Zu Tano vi riporta a Catania quando volete.
 
+**Capitolo 3**: finito il capitolo 2, Zu Tano (o U Liotru) vi porta ad **Arcile**, un villaggio di mare a sud di Catania.
+Zio Ale e zia Vale sono spariti col loro pedalò: chiedete in paese (Rosalia, in spiaggia, ha visto tutto) ed entrate nella
+grotta marina tra gli scogli a nord. Meduse, murene, scorfani e pesci palla sorvegliano i passaggi; la Murena gigante fa la
+guardia a zio Ale (Carla può provare a passare di nascosto), e in fondo U Purpu tiene prigioniera zia Vale.
+Zio Ale e zia Vale diventano aiutanti. Al chiosco di Donna Carmela si comprano armi e armature nuove.
+
 ### Tarì, equipaggiamento e negozi
 
 - I **tarì** (le monete dell'antico Regno di Sicilia) li lasciano i nemici e si trovano nei forzieri.
-- All'**armeria** di Mastro Nino (piazza del Duomo) e alla **bottega di Za' Concetta** (Aci Trezza) si compra e si vende
+- All'**armeria** di Mastro Nino (piazza del Duomo), alla **bottega di Za' Concetta** (Aci Trezza) e al **chiosco di Donna Carmela** (Arcile) si compra e si vende
   (a metà prezzo). Dopo la fine del capitolo 1 Mastro Nino ha merce nuova.
 - Ogni eroe ha tre posti: **arma** (ognuno la sua), **armatura** e **accessorio** (per tutti). Si cambiano dal menu, *Equipaggia*:
   la descrizione mostra di quanto cambiano le statistiche (es. "MAG 15>19").
@@ -51,14 +57,18 @@ quando perdono, *svaniscono o tornano buoni*.
 - **In alto** c'è l'ordine dei turni: chi è più veloce agisce prima. Il ritratto illuminato è chi agisce adesso.
 - **Comandi**: *Attacca*, *Abilità* (consumano PE), *Oggetti* (arancini, granite...), *Difendi* (dimezza i danni fino al tuo prossimo turno),
   *Aiuto* e *Fuga* (non funziona con i Guardiani). Per scegliere il bersaglio tocca la lista oppure direttamente il nemico.
-  Toccare lo schermo durante le animazioni le velocizza.
+- **Leggere prima di scegliere**: nelle liste di abilità e oggetti, il primo tocco mostra la descrizione (l'effetto è scritto
+  per primo, es. "Ridà 40 PV."), il secondo tocco la sceglie. I messaggi della battaglia restano fermi finché non tocchi lo schermo
+  (il segno ~ in fondo al messaggio). Chi preferisce i messaggi che scorrono da soli può scegliere *Opzioni > Battaglie: Automatici*.
 - **PV** (punti vita) e **PE** (punti energia). Un eroe a 0 PV è KO: Isabella può rianimarlo con *Soffio vitale*.
   Dopo una vittoria chi era KO si rialza con 1 PV.
 - **Elementi**: Fuoco, Acqua, Vento, Pietra. Ogni nemico ha debolezze (danni ×1,5) e resistenze (danni ×0,5).
 - **Stati**: stordito (salta il turno), accecato (spesso manca il colpo), scottato (perde PV ogni turno), difesa su, attacco su, invisibile.
 - **Aiutanti**: la barra *Aiuto* si riempie di uno a ogni turno; quando è piena (4) l'aiutante interviene.
   Sole (golden retriever) dà un *Colpo di coda* che stordisce sempre un nemico. Gli aiutanti salgono di livello usandoli.
-  Ciro (capitolo 2) fa un *Abbaio tonante* che può stordire tutti i nemici; gli aiutanti chiamabili sono al massimo due.
+  Ciro (capitolo 2) fa un *Abbaio tonante* che può stordire tutti i nemici. Zio Ale (capitolo 3) fa un *Tuffo a bomba* su tutti i nemici,
+  zia Vale offre la *Merenda della zia* che cura tutto il gruppo. In battaglia ne vengono al massimo **due**: si scelgono dal menu *Gruppo*
+  (quando ne arriva uno nuovo prende il posto di quello scelto da più tempo).
   **Fuori dalle battaglie**, se Ciro è nel gruppo, quando toccate un nemico debole (pecore, gabbiani) potete farlo
   scappare con un abbaio: niente battaglia, ma niente esperienza né tarì.
 - **Guardiani** (i boss): sono più resistenti (il primo agisce due volte per turno), dopo uno stordimento ne sono immuni per qualche turno,
@@ -69,14 +79,15 @@ quando perdono, *svaniscono o tornano buoni*.
 Prima di ogni battaglia il gioco salva in automatico.
 
 **Menu ≡**
-- *Gruppo*: tocca un personaggio per farlo camminare davanti.
-- *Zaino*: gli oggetti raccolti e i tarì, con la descrizione (si usano in battaglia con *Oggetti*).
+- *Gruppo*: tocca un personaggio per farlo camminare davanti; tocca un aiutante per portarlo in battaglia o lasciarlo a riposo.
+- *Zaino*: gli oggetti raccolti e i tarì, con la descrizione. Il **cibo si può usare anche qui**, fuori dalla battaglia:
+  tocca l'oggetto, poi chi lo mangia (primo tocco: vedi di quanto salgono PV o PE; secondo tocco: lo usa).
 - *Equipaggia*: armi, armature e accessori di ogni eroe.
 - *Mappa*: la mappa della Sicilia, l'obiettivo attuale e il completamento.
 - *Dizionario*: le parole siciliane incontrate, con il significato.
 - *Salva*: 3 slot, più **Salva su file** (sul telefono apre "Condividi": puoi salvarlo in File, Drive, WhatsApp...).
 - *Carica*: salvataggio automatico, 3 slot, oppure **Carica da file**.
-- *Opzioni*: difficoltà, velocità del testo, comandi per mancini, audio (musica ed effetti, si/no).
+- *Opzioni*: difficoltà, velocità del testo, comandi per mancini, messaggi delle battaglie (a tocco o automatici), audio (musica ed effetti, si/no).
   Su iPhone, se l'interruttore laterale del silenzioso è attivo, il gioco potrebbe non suonare.
 
 **Salvataggio automatico**: avviene a ogni cambio di zona, dopo ogni dialogo, all'apertura del menu e quando
@@ -120,10 +131,11 @@ Altri comandi:
 | `npm run build` | Prepara la versione da pubblicare nella cartella `dist/` |
 | `npm run anteprima` | Prova la versione di `dist/` (con modalità offline) su http://localhost:4173 |
 | `npm run icone` | Rigenera le icone dell'app dallo sprite dell'Etna |
-| `npm run simula` | Simula migliaia di partite (battaglie obbligatorie dei capitoli 1 e 2) per ogni difficoltà e stampa quanti superano ogni Guardiano (per bilanciare) |
+| `npm run simula` | Simula migliaia di partite (battaglie obbligatorie dei capitoli 1, 2 e 3) per ogni difficoltà e stampa quanti superano ogni Guardiano (per bilanciare) |
 | `node strumenti/prova-mobile.mjs` | Test automatico su telefoni simulati (serve Playwright; avvia prima `npm run anteprima`) |
 | `node strumenti/prova-capitolo1.mjs` | Gioca da solo tutto il capitolo 1, battaglie comprese (qualche minuto); alla fine salva `fine-capitolo1.json` nella cartella degli screenshot |
-| `node strumenti/prova-capitolo2.mjs` | Riparte da quel salvataggio e gioca tutto il capitolo 2 (va lanciato dopo il precedente) |
+| `node strumenti/prova-capitolo2.mjs` | Riparte da quel salvataggio e gioca tutto il capitolo 2 (va lanciato dopo il precedente); alla fine salva `fine-capitolo2.json` |
+| `node strumenti/prova-capitolo3.mjs` | Riparte da `fine-capitolo2.json` e gioca tutto il capitolo 3, compreso l'uso di un oggetto dallo Zaino |
 | `node strumenti/prova-battaglia.mjs` | Prova tre battaglie su schermi di misure diverse e salva gli screenshot |
 
 ---
@@ -143,16 +155,17 @@ se hai sbagliato qualcosa (una riga troppo corta, un colore inesistente...) ti d
 | `dati/npc.json` | Aspetto delle altre persone (Za Pina, Don Saro...) e dei personaggi speciali (U Liotru) |
 | `dati/dialoghi/capitolo1.json` | Tutti i dialoghi del capitolo 1 (spiegazione dei comandi nel campo `_nota`) |
 | `dati/dialoghi/capitolo2.json` | I dialoghi del capitolo 2 (Aci Trezza). Un dialogo può far viaggiare il gruppo con l'evento `viaggio:<mappa>:<x>:<y>:<direzione>` e aprire un negozio con `negozio:<id>` |
+| `dati/dialoghi/capitolo3.json` | I dialoghi del capitolo 3 (Arcile). Nel dialogo prima di uno scontro, `"imposta": "evita_scontro"` fa evitare la battaglia (il nemico sparisce senza dare esperienza) |
 | `dati/oggetti.json` | Gli oggetti (arancino, cannolo, granita...) con nome e descrizione |
 | `dati/glossario.json` | Le parole siciliane e il loro significato |
-| `dati/mappe/*.json` | Le mappe: piazza del Duomo, Via Etnea, bottega dei pupi, armeria, sotterranei, Aci Trezza, scogliera (con i nemici; `"debole": true` = Ciro lo fa scappare) |
+| `dati/mappe/*.json` | Le mappe: piazza del Duomo, Via Etnea, bottega dei pupi, armeria, sotterranei, Aci Trezza, scogliera, Arcile, grotta marina (con i nemici; `"debole": true` = Ciro lo fa scappare). Le condizioni si possono unire con `&` (es. `"purpu_sconfitto & !capitolo3_fine"`) |
 | `dati/equipaggiamento.json` | Armi, armature e accessori: bonus alle statistiche, chi li può usare, prezzo |
 | `dati/negozi.json` | Cosa vendono l'armeria e la bottega (anche merce che compare più avanti nella storia) e i prezzi del cibo |
 | `dati/mondo.json` | La mappa della Sicilia (luoghi e capitoli), gli obiettivi mostrati nel menu e i pesi della percentuale di completamento |
 | `dati/battaglia/eroi.json` | Statistiche degli eroi, crescita per livello, abilità e a che livello si imparano, esperienza per livello |
 | `dati/battaglia/abilita.json` | Le abilità (di eroi e nemici): costo in PE, bersaglio, potenza, elemento, stati |
 | `dati/battaglia/nemici.json` | I nemici: statistiche, debolezze, resistenze, esperienza, tarì e oggetti che lasciano |
-| `dati/battaglia/aiutanti.json` | Gli aiutanti (Sole, Ciro) e quanto serve per riempire la barra Aiuto |
+| `dati/battaglia/aiutanti.json` | Gli aiutanti (Sole, Ciro, zio Ale, zia Vale) e quanto serve per riempire la barra Aiuto. `bersaglio: "tutti_alleati"` = cura tutto il gruppo; `personaggio: true` = in battaglia compare il personaggio disegnato |
 | `dati/musica.json` | Le musiche chiptune, scritte come note (es. `A4:.5`) |
 
 ### Cambiare l'aspetto di un personaggio

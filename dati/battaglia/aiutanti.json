@@ -1,5 +1,5 @@
 {
- "_nota": "Aiutanti chiamabili in battaglia quando l'indicatore Aiuto è pieno (caricaNecessaria turni). Si ottengono con il flag 'aiutante:<id>'. potenza: danni = potenza + perLivello x livello medio del gruppo. Contro i boss i danni sono dimezzati e gli stordimenti non funzionano se il boss è ancora 'immune'. Il livello dell'aiutante sale ogni 3 chiamate (+15% di effetto per livello).",
+ "_nota": "Aiutanti chiamabili in battaglia quando l'indicatore Aiuto è pieno (caricaNecessaria turni). Si ottengono con il flag 'aiutante:<id>'. potenza: danni = potenza + perLivello x livello medio del gruppo. Contro i boss i danni sono dimezzati e gli stordimenti non funzionano se il boss è ancora 'immune'. Il livello dell'aiutante sale ogni 3 chiamate (+15% di effetto per livello). bersaglio può essere anche 'tutti_alleati' (cura i PV di tutto il gruppo). personaggio: true = è una persona e 'sprite' è l'id del personaggio (dati/personaggi.json); verso = fumetto quando entra. Si scelgono dal menu Gruppo (massimo 2 in battaglia).",
  "caricaNecessaria": 4,
  "aiutanti": {
   "sole": {
@@ -31,6 +31,35 @@
     "probabilita": 0.5,
     "turni": 1
    }
+  },
+  "zio_ale": {
+   "nome": "Zio Ale",
+   "sprite": "zio_ale",
+   "personaggio": true,
+   "verso": "SPLASH!",
+   "mossa": "Tuffo a bomba",
+   "descrizione": "Si tuffa a bomba vicino ai nemici: l'onda colpisce tutti e può stordirli.",
+   "frase": "Zio Ale: «Attenti agli schizzi!»",
+   "bersaglio": "tutti_nemici",
+   "potenza": 10,
+   "perLivello": 2,
+   "stato": {
+    "id": "stordito",
+    "probabilita": 0.25,
+    "turni": 1
+   }
+  },
+  "zia_vale": {
+   "nome": "Zia Vale",
+   "sprite": "zia_vale",
+   "personaggio": true,
+   "verso": "MERENDA!",
+   "mossa": "Merenda della zia",
+   "descrizione": "Arriva con la borsa frigo e rimette in forze tutto il gruppo (cura i PV di tutti).",
+   "frase": "Zia Vale: «Mangiate, che siete sciupati!»",
+   "bersaglio": "tutti_alleati",
+   "potenza": 20,
+   "perLivello": 4
   }
  }
 }

@@ -401,6 +401,108 @@
    "potenza": 9,
    "elemento": "acqua",
    "messaggio": "{chi} piange un lacrimone grande come un'onda!"
+  },
+  "puntura": {
+   "nome": "Puntura",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "nemico",
+   "tipo": "magico",
+   "potenza": 13,
+   "elemento": "acqua",
+   "stato": {
+    "id": "scottato",
+    "probabilita": 0.4,
+    "turni": 2
+   },
+   "messaggio": "{chi} punge con i filamenti: brucia!"
+  },
+  "morso_murena": {
+   "nome": "Morso",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "nemico",
+   "tipo": "fisico",
+   "potenza": 17,
+   "critico": 0.25,
+   "messaggio": "{chi} scatta fuori dalla tana e morde!"
+  },
+  "spine": {
+   "nome": "Spine velenose",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "tutti_nemici",
+   "tipo": "fisico",
+   "potenza": 8,
+   "stato": {
+    "id": "scottato",
+    "probabilita": 0.2,
+    "turni": 2
+   },
+   "messaggio": "{chi} drizza le spine: ahia!"
+  },
+  "gonfiata": {
+   "nome": "Gonfiata",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "se_stesso",
+   "tipo": "stato",
+   "stato": {
+    "id": "difesa_su",
+    "probabilita": 1,
+    "turni": 3
+   },
+   "messaggio": "{chi} si gonfia come un pallone!"
+  },
+  "stritolata": {
+   "nome": "Stritolata",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "nemico",
+   "tipo": "fisico",
+   "potenza": 20,
+   "stato": {
+    "id": "stordito",
+    "probabilita": 0.2,
+    "turni": 1
+   },
+   "messaggio": "{chi} si arrotola e stritola!"
+  },
+  "tentacolata": {
+   "nome": "Tentacolata",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "tutti_nemici",
+   "tipo": "fisico",
+   "potenza": 9,
+   "messaggio": "{chi} frusta con otto tentacoli insieme!"
+  },
+  "inchiostro": {
+   "nome": "Inchiostro",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "tutti_nemici",
+   "tipo": "stato",
+   "stato": {
+    "id": "accecato",
+    "probabilita": 0.4,
+    "turni": 2
+   },
+   "messaggio": "{chi} spruzza una nuvola di inchiostro nero!"
+  },
+  "stretta": {
+   "nome": "Stretta",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "nemico",
+   "tipo": "fisico",
+   "potenza": 24,
+   "stato": {
+    "id": "stordito",
+    "probabilita": 0.3,
+    "turni": 1
+   },
+   "messaggio": "{chi} afferra e stringe con le ventose!"
   }
  }
 }

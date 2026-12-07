@@ -27,12 +27,15 @@
    ]
   },
   {
-   "id": "taormina",
-   "nome": "Taormina",
-   "x": 137,
-   "y": 53,
+   "id": "arcile",
+   "nome": "Arcile",
+   "x": 131,
+   "y": 82,
    "capitolo": 3,
-   "mappe": []
+   "mappe": [
+    "arcile",
+    "grotta_marina"
+   ]
   },
   {
    "id": "stretto",
@@ -77,8 +80,32 @@
  ],
  "obiettivi": [
   {
+   "condizione": "capitolo3_fine",
+   "testo": "Scirocco va verso lo Stretto di Messina: il capitolo 4 arriverà presto! (Zu Tano vi riporta a Catania o ad Aci Trezza.)"
+  },
+  {
+   "condizione": "purpu_sconfitto",
+   "testo": "Zia Vale è libera! Tornate sulla spiaggia di Arcile a festeggiare."
+  },
+  {
+   "condizione": "aiutante:zio_ale",
+   "testo": "Il masso è sparito: segui il passaggio a nord fino alla tana di U Purpu e libera zia Vale."
+  },
+  {
+   "condizione": "grotta_vista",
+   "testo": "Cerca zio Ale e zia Vale nella grotta marina. Attenti alle strettoie!"
+  },
+  {
+   "condizione": "sentito_rosalia",
+   "testo": "Entra nella grotta marina, tra gli scogli a nord della spiaggia di Arcile."
+  },
+  {
+   "condizione": "arrivati_arcile",
+   "testo": "Chiedi in paese cosa è successo a zio Ale e zia Vale. Una ragazzina in spiaggia ha visto tutto..."
+  },
+  {
    "condizione": "capitolo2_fine",
-   "testo": "Scirocco è volato verso Taormina: il capitolo 3 arriverà presto! (Puoi tornare a Catania con il carretto di Zu Tano.)"
+   "testo": "Scirocco è volato a sud: chiedi a Zu Tano di portarvi ad Arcile, il villaggio sul mare."
   },
   {
    "condizione": "polifemo_amico",

@@ -62,10 +62,15 @@ export interface DefAiutante {
   mossa: string;
   descrizione: string;
   frase: string;
-  bersaglio: 'nemico' | 'tutti_nemici';
+  /** tutti_alleati = cura i PV di tutto il gruppo (es. zia Vale). */
+  bersaglio: 'nemico' | 'tutti_nemici' | 'tutti_alleati';
   potenza: number;
   perLivello: number;
   stato?: EffettoStato;
+  /** true = è una persona: entra in battaglia con il suo sprite da personaggio (non un cane). */
+  personaggio?: boolean;
+  /** Fumetto mostrato quando entra (predefinito: "BAU!"). */
+  verso?: string;
 }
 
 export interface DefOggettoBattaglia {
@@ -699,6 +704,16 @@ export class Battaglia {
     this.chiamate[id] = (this.chiamate[id] ?? 0) + 1;
     const forza = 1 + 0.15 * (eq.livello - 1);
     ev.push({ tipo: 'aiutante', id }, { tipo: 'messaggio', testo: `${def.nome}: ${def.mossa}!` }, { tipo: 'messaggio', testo: def.frase });
+    if (def.bersaglio === 'tutti_alleati') {
+      // Cura: non è dimezzata contro i boss
+      const v = (def.potenza + def.perLivello * this.opzioni.livelloMedio) * forza;
+      for (const t of this.vivi('eroi')) {
+        const prima = t.pv;
+        t.pv = Math.min(t.max.pv, t.pv + Math.max(1, Math.round(v * (0.95 + this.rnd() * 0.1))));
+        ev.push({ tipo: 'cura', bersaglio: t.uid, valore: t.pv - prima });
+      }
+      return;
+    }
     const bersagli =
       def.bersaglio === 'tutti_nemici'
         ? this.vivi('nemici')

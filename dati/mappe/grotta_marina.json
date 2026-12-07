@@ -1,0 +1,267 @@
+{
+  "_nota": "Grotta marina di Arcile (capitolo 3): la tana di U Purpu. Tre strettoie sorvegliate; zio Ale è prigioniero nella rete a ovest, dietro la Murena gigante (Carla può passare di nascosto). Liberato zio Ale, il suo tuffo sposta il masso che chiude il passaggio a nord. In fondo U Purpu tiene zia Vale.",
+  "id": "grotta_marina",
+  "nome": "Grotta marina",
+  "legenda": {
+    "~": "mare",
+    "a": "acqua_bassa",
+    "R": "roccia_grotta",
+    "g": "pavimento_grotta",
+    "l": "alghe_luminose",
+    "M": "masso_acqua"
+  },
+  "righe": [
+    "RRRRRRRRRRRRRRRRRRRR",
+    "RRRRRl~~~~~~~~lRRRRR",
+    "RRRR~~~aaaaaa~~~RRRR",
+    "RRRl~~aaggggaaa~lRRR",
+    "RRR~~aaggggggaa~~RRR",
+    "RRRl~aaggggggaa~lRRR",
+    "RRRRR~aagggggaa~RRRR",
+    "RRRRRRRaaggggaRRRRRR",
+    "RRRRRRRR~ggg~RRRRRRR",
+    "RRRRRRRRRRgRRRRRRRRR",
+    "RRRRRRRRRRgRRRRRRRRR",
+    "RRRRRRRlaaggalRRRRRR",
+    "RRRRRaagggggggaRRRRR",
+    "RRRRagggglggggaaRRRR",
+    "RRRRaggggRRggggaRRRR",
+    "RRRRRgggRRRRggaaRRRR",
+    "RRRRRRggRRRRRggRRRRR",
+    "RRRRRRRRRRRRRMMRRRRR",
+    "RRRRRRRRRRRRaaaaRRRR",
+    "RRgggRRRRRRaagggaRRR",
+    "RRgggRRRRRaagggggaRR",
+    "RRggggagggggggggaaRR",
+    "RRgggRRRRRgggRgggaRR",
+    "RRRRRRRRRaggggggaRRR",
+    "RRRRRRRRaaggggggRRRR",
+    "RRRRRRRRRRRgggRRRRRR",
+    "RRRRRRRRRRRRgRRRRRRR",
+    "RRRRRRRRRRRRgRRRRRRR",
+    "RRRRRRRlaaagggaalRRR",
+    "RRRRRaaggggggggggaRR",
+    "RRRRagggglgggRRgggRR",
+    "RRRaaggggRRRRRRggaRR",
+    "RRRagggRRRRRRRRRgRRR",
+    "RRRRggRRRRRRRRRRgRRR",
+    "RRRRRgRRRRRRRRRRRRRR",
+    "RRRRRgRRRRRRRRRRRRRR",
+    "RRRRRgggggaaRRRRRRRR",
+    "RRRRRRRaaggggaRRRRRR",
+    "RRRRRRRRaggaRRRRRRRR",
+    "RRRRRRRRaggaRRRRRRRR"
+  ],
+  "inizio": {
+    "x": 9,
+    "y": 38,
+    "direzione": "su"
+  },
+  "decorazioni": [
+    {
+      "sprite": "rete_prigione",
+      "x": 3,
+      "y": 20,
+      "condizione": "!aiutante:zio_ale",
+      "solida": true
+    },
+    {
+      "sprite": "pedalo",
+      "x": 2,
+      "y": 22
+    },
+    {
+      "sprite": "rete_prigione",
+      "x": 13,
+      "y": 3,
+      "condizione": "!purpu_sconfitto",
+      "solida": true
+    }
+  ],
+  "modifiche": [
+    {
+      "condizione": "aiutante:zio_ale",
+      "x": 13,
+      "y": 17,
+      "tile": "acqua_bassa"
+    },
+    {
+      "condizione": "aiutante:zio_ale",
+      "x": 14,
+      "y": 17,
+      "tile": "acqua_bassa"
+    }
+  ],
+  "uscite": [
+    {
+      "nome": "Arcile",
+      "x1": 8,
+      "y1": 39,
+      "x2": 11,
+      "y2": 39,
+      "attivazione": "bordo",
+      "verso": "arcile",
+      "arrivo": {
+        "x": 13,
+        "y": 1,
+        "direzione": "giu"
+      }
+    }
+  ],
+  "interazioni": [
+    {
+      "x1": 8,
+      "y1": 8,
+      "x2": 8,
+      "y2": 8,
+      "dialogo": "pozza_grotta"
+    },
+    {
+      "x1": 12,
+      "y1": 8,
+      "x2": 12,
+      "y2": 8,
+      "dialogo": "pozza_grotta"
+    },
+    {
+      "x1": 13,
+      "y1": 17,
+      "x2": 14,
+      "y2": 17,
+      "dialogo": "masso_grotta"
+    },
+    {
+      "x1": 3,
+      "y1": 20,
+      "x2": 3,
+      "y2": 20,
+      "dialogo": "zio_ale_rete"
+    },
+    {
+      "x1": 13,
+      "y1": 3,
+      "x2": 13,
+      "y2": 3,
+      "dialogo": "zia_vale_rete"
+    }
+  ],
+  "npc": [],
+  "forzieri": [
+    {
+      "id": "forziere_grotta_est",
+      "x": 16,
+      "y": 33,
+      "oggetto": "tari",
+      "quantita": 120
+    },
+    {
+      "id": "forziere_grotta_scoglio",
+      "x": 17,
+      "y": 21,
+      "oggetto": "arancino",
+      "quantita": 3
+    },
+    {
+      "id": "forziere_grotta_alghe",
+      "x": 7,
+      "y": 16,
+      "oggetto": "occhialini",
+      "quantita": 1
+    }
+  ],
+  "nemici": [
+    {
+      "id": "strettoia_1",
+      "x": 5,
+      "y": 34,
+      "sprite": "medusa",
+      "gruppo": [
+        "medusa",
+        "murena"
+      ],
+      "movimento": "fermo",
+      "dialogoPrima": "grotta_strettoia"
+    },
+    {
+      "id": "palle_est",
+      "x": 16,
+      "y": 30,
+      "sprite": "pesce_palla",
+      "gruppo": [
+        "pesce_palla",
+        "medusa"
+      ],
+      "movimento": "insegue"
+    },
+    {
+      "id": "strettoia_2",
+      "x": 12,
+      "y": 26,
+      "sprite": "scorfano",
+      "gruppo": [
+        "scorfano",
+        "pesce_palla",
+        "medusa"
+      ],
+      "movimento": "fermo"
+    },
+    {
+      "id": "murena_gigante",
+      "x": 6,
+      "y": 21,
+      "sprite": "murena_gigante",
+      "gruppo": [
+        "murena_gigante"
+      ],
+      "movimento": "fermo",
+      "boss": true,
+      "dialogoPrima": "murena_prima",
+      "dialogoDopo": "zio_ale_liberato"
+    },
+    {
+      "id": "murene_alghe",
+      "x": 6,
+      "y": 14,
+      "sprite": "murena",
+      "gruppo": [
+        "murena",
+        "murena"
+      ],
+      "movimento": "insegue"
+    },
+    {
+      "id": "strettoia_3",
+      "x": 10,
+      "y": 10,
+      "sprite": "murena",
+      "gruppo": [
+        "murena",
+        "scorfano",
+        "pesce_palla"
+      ],
+      "movimento": "fermo",
+      "dialogoPrima": "guardiani_purpu"
+    },
+    {
+      "id": "purpu",
+      "x": 9,
+      "y": 4,
+      "sprite": "purpu",
+      "gruppo": [
+        "purpu"
+      ],
+      "movimento": "fermo",
+      "boss": true,
+      "dialogoPrima": "purpu_prima",
+      "dialogoDopo": "purpu_dopo"
+    }
+  ],
+  "allArrivo": [
+    {
+      "condizione": "!grotta_vista",
+      "dialogo": "grotta_arrivo"
+    }
+  ],
+  "sfondoBattaglia": "mare",
+  "musica": "grotta"
+}

@@ -1289,14 +1289,14 @@
   "liotru_capitolo3": [
    {
     "chi": "liotru",
-    "testo": "Polifemo è tornato buono? Bravi, picciotti! Scirocco è andato verso Taormina: il capitolo 3 arriverà presto.",
+    "testo": "Polifemo è tornato buono? Bravi, picciotti! Scirocco è andato a sud, verso Arcile, il villaggio sul mare.",
     "glossa": [
      "picciotti"
     ]
    },
    {
     "chi": "liotru",
-    "testo": "Intanto, se volete, Zu Tano vi riporta ad Aci Trezza.",
+    "testo": "Zu Tano vi porta dove volete.",
     "glossa": [
      "zu"
     ]
@@ -1304,7 +1304,11 @@
    {
     "scelta": [
      {
-      "testo": "Sì, andiamo",
+      "testo": "Ad Arcile",
+      "vai": "zu_tano_va_arcile"
+     },
+     {
+      "testo": "Ad Aci Trezza",
       "vai": "liotru_parti"
      },
      {

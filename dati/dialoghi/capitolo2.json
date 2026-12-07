@@ -50,6 +50,10 @@
   ],
   "zu_tano": [
    {
+    "se": "capitolo2_fine",
+    "vai": "zu_tano_viaggio"
+   },
+   {
     "chi": "zu_tano",
     "testo": "Il carretto è pronto. Ferrari pure, più o meno."
    },
@@ -197,7 +201,7 @@
    },
    {
     "chi": "aurora",
-    "testo": "Grazie! Ma Scirocco è ancora là fuori. E va verso Taormina."
+    "testo": "Grazie! Ma Scirocco è ancora là fuori. E va verso sud, verso Arcile."
    },
    {
     "chi": "carla",
@@ -219,7 +223,7 @@
    },
    {
     "chi": "narratore",
-    "testo": "FINE DEL CAPITOLO 2! Ciro resta con voi. Il viaggio verso Taormina continua nel capitolo 3, nella prossima fase del gioco."
+    "testo": "FINE DEL CAPITOLO 2! Ciro resta con voi. Zu Tano può portarvi ad Arcile, a sud di Catania: lì comincia il capitolo 3!"
    }
   ],
   "zu_alfio_fine_dopo": [
@@ -790,7 +794,7 @@
    },
    {
     "chi": "polifemo",
-    "testo": "Scirocco l'ho visto volare a nord, verso Taormina. Rideva. Non mi piaceva come rideva."
+    "testo": "Scirocco l'ho visto volare a sud, lungo il mare, verso Arcile. Rideva. Non mi piaceva come rideva."
    },
    {
     "chi": "polifemo",
@@ -833,6 +837,32 @@
    {
     "chi": "polifemo",
     "testo": "Domenica vado a cena dai pescatori! Za' Concetta ha detto «cento cannoli». Spero che siano per me."
+   }
+  ],
+  "zu_tano_viaggio": [
+   {
+    "chi": "zu_tano",
+    "testo": "Il carretto è pronto. Ferrari pure, più o meno."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Dove andare con il carretto?"
+   },
+   {
+    "scelta": [
+     {
+      "testo": "Ad Arcile",
+      "vai": "zu_tano_va_arcile"
+     },
+     {
+      "testo": "A Catania",
+      "vai": "zu_tano_parti"
+     },
+     {
+      "testo": "Restiamo qui",
+      "vai": "zu_tano_resta"
+     }
+    ]
    }
   ]
  }

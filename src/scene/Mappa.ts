@@ -343,6 +343,12 @@ export class Mappa extends Phaser.Scene {
     }
     if (n.def.dialogoPrima) {
       await this.avviaDialogo(n.def.dialogoPrima);
+      // Una scelta nel dialogo può evitare lo scontro (es. Carla passa di nascosto)
+      if (stato.condizione('evita_scontro')) {
+        stato.imposta('evita_scontro', false);
+        this.evitato(n);
+        return;
+      }
       if (this.occupato) return;
     }
     this.occupato = true;
@@ -387,6 +393,17 @@ export class Mappa extends Phaser.Scene {
     });
     this.mostraAvviso('Scappato a gambe levate!', 1500);
     stato.salvaAuto();
+  }
+
+  /** Scontro evitato con una scelta nel dialogo: il nemico sparisce piano, senza esperienza.
+   *  Il dialogo "dopo" parte lo stesso (la storia va avanti in tutti e due i casi). */
+  private evitato(n: NemicoMappa): void {
+    stato.imposta(this.flagNemico(n.def));
+    this.nemici = this.nemici.filter((x) => x !== n);
+    this.tweens.killTweensOf(n.img);
+    this.tweens.add({ targets: n.img, alpha: 0, duration: 700, onComplete: () => n.img.destroy() });
+    stato.salvaAuto();
+    if (n.def.dialogoDopo) this.time.delayedCall(750, () => void this.avviaDialogo(n.def.dialogoDopo!));
   }
 
   /** Chiamata dalla scena Battaglia quando finisce (vittoria o fuga). */
@@ -782,7 +799,7 @@ export class Mappa extends Phaser.Scene {
     this.comandi.setAttivo(false);
     stato.salvaAuto();
     this.scene.pause();
-    this.scene.launch('MenuPausa');
+    this.scene.launch('MenuPausa', {}); // dati sempre espliciti: Phaser riusa quelli dell'ultimo avvio (es. un negozio)
     this.scene.bringToTop('MenuPausa');
   }
 

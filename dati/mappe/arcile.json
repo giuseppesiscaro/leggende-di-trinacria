@@ -1,0 +1,284 @@
+{
+  "_nota": "Arcile (capitolo 3): villaggio di mare a sud di Catania, con la spiaggia e i bagnanti. A nord, tra gli scogli, la grotta marina dove U Purpu ha trascinato il pedalò degli zii (si entra dopo aver parlato con Rosalia).",
+  "id": "arcile",
+  "nome": "Arcile",
+  "legenda": {
+    "~": "mare",
+    "p": "posidonia",
+    "a": "acqua_bassa",
+    "s": "sabbia_spiaggia",
+    "r": "riva_sabbia",
+    ",": "ciottoli",
+    "o": "scoglio",
+    "=": "pontile",
+    "#": "parete_roccia",
+    ":": "sentiero_roccia",
+    "G": "grotta",
+    ".": "basolato_bianco",
+    "T": "tetto",
+    "W": "muro",
+    "F": "finestra",
+    "P": "porta",
+    "h": "chiosco",
+    "c": "cassette",
+    "L": "lampione",
+    "f": "ficodindia",
+    "n": "reti"
+  },
+  "righe": [
+    "############GaaG~~~~",
+    "#ff#########:aao~~~~",
+    "#f:::f#####::aa~~~~~",
+    "#:::::::::::,aa~~p~~",
+    "TTTT....TTTT,,ss~~~~",
+    "WFWW....WFWW,sss~~~~",
+    "WWPW....WPWW,sss~~o~",
+    "............ssss~~~~",
+    "TTTTT..L.....sss~~~~",
+    "WFWFW........sssa~~~",
+    "WWPWW........sssaa~~",
+    "......hh.....ssss===",
+    "...........c..sss~~~",
+    "TTTT..........sssa~~",
+    "WFWW..........sssaa~",
+    "WPWW...,,,,...ssssa~",
+    ".......,nn,..sssssa~",
+    ".......,,,,..ssssss~",
+    "TTTT.........ssssss~",
+    "WFWW.........ssssss~",
+    "WWPW.........sssssaa",
+    ".............sssssaa",
+    "ff...........ssssss~",
+    "f............sssssss",
+    ".............sssssss",
+    "..........ssssssssss",
+    "......ssssssssssssss",
+    "ffff..ssssssssssssss",
+    "rrrrrrrrrrrrrrrrrrrr",
+    "~~~~~~~~~~p~~~~~~p~~"
+  ],
+  "inizio": {
+    "x": 3,
+    "y": 24,
+    "direzione": "destra"
+  },
+  "decorazioni": [
+    {
+      "sprite": "carretto",
+      "x": 0,
+      "y": 25,
+      "solida": true
+    },
+    {
+      "sprite": "ombrellone",
+      "x": 15,
+      "y": 24
+    },
+    {
+      "sprite": "ombrellone",
+      "x": 17,
+      "y": 21
+    },
+    {
+      "sprite": "ombrellone",
+      "x": 14,
+      "y": 19
+    },
+    {
+      "sprite": "pedalo",
+      "x": 17,
+      "y": 12
+    }
+  ],
+  "uscite": [
+    {
+      "nome": "Grotta marina",
+      "x1": 13,
+      "y1": 0,
+      "x2": 14,
+      "y2": 0,
+      "attivazione": "bordo",
+      "verso": "grotta_marina",
+      "condizione": "sentito_rosalia",
+      "arrivo": {
+        "x": 9,
+        "y": 38,
+        "direzione": "su"
+      }
+    },
+    {
+      "nome": "Grotta buia",
+      "x1": 13,
+      "y1": 0,
+      "x2": 14,
+      "y2": 0,
+      "attivazione": "bordo",
+      "verso": null,
+      "condizione": "!sentito_rosalia",
+      "messaggio": "Una grotta buia e mezza allagata... Prima chiediamo in paese cos'è successo."
+    },
+    {
+      "nome": "Strada per Catania",
+      "x1": 0,
+      "y1": 20,
+      "x2": 0,
+      "y2": 24,
+      "attivazione": "bordo",
+      "verso": null,
+      "messaggio": "La strada è lunga: chiedi un passaggio a Zu Tano!"
+    }
+  ],
+  "interazioni": [
+    {
+      "x1": 2,
+      "y1": 6,
+      "x2": 2,
+      "y2": 6,
+      "dialogo": "porta_arcile"
+    },
+    {
+      "x1": 9,
+      "y1": 6,
+      "x2": 9,
+      "y2": 6,
+      "dialogo": "porta_arcile"
+    },
+    {
+      "x1": 2,
+      "y1": 10,
+      "x2": 2,
+      "y2": 10,
+      "dialogo": "porta_arcile"
+    },
+    {
+      "x1": 1,
+      "y1": 15,
+      "x2": 1,
+      "y2": 15,
+      "dialogo": "porta_arcile"
+    },
+    {
+      "x1": 2,
+      "y1": 20,
+      "x2": 2,
+      "y2": 20,
+      "dialogo": "porta_arcile"
+    },
+    {
+      "x1": 17,
+      "y1": 12,
+      "x2": 18,
+      "y2": 12,
+      "dialogo": "pedalo_arcile"
+    }
+  ],
+  "npc": [
+    {
+      "id": "zu_tano",
+      "x": 2,
+      "y": 25,
+      "direzione": "destra",
+      "dialogo": "zu_tano_arcile"
+    },
+    {
+      "id": "donna_carmela",
+      "x": 8,
+      "y": 11,
+      "direzione": "giu",
+      "dialogo": "donna_carmela"
+    },
+    {
+      "id": "zu_melo",
+      "x": 19,
+      "y": 11,
+      "direzione": "sinistra",
+      "dialogo": "zu_melo"
+    },
+    {
+      "id": "rosalia",
+      "x": 15,
+      "y": 16,
+      "direzione": "giu",
+      "dialogo": "rosalia"
+    },
+    {
+      "id": "nunzio",
+      "x": 16,
+      "y": 22,
+      "direzione": "giu",
+      "dialogo": "nunzio",
+      "movimento": "vaga"
+    },
+    {
+      "id": "zio_ale",
+      "x": 13,
+      "y": 25,
+      "direzione": "destra",
+      "dialogo": "zio_ale_spiaggia",
+      "condizione": "purpu_sconfitto"
+    },
+    {
+      "id": "zia_vale",
+      "x": 11,
+      "y": 26,
+      "direzione": "su",
+      "dialogo": "zia_vale_spiaggia",
+      "condizione": "purpu_sconfitto"
+    }
+  ],
+  "forzieri": [
+    {
+      "id": "forziere_arcile_scogli",
+      "x": 1,
+      "y": 3,
+      "oggetto": "granita",
+      "quantita": 2
+    },
+    {
+      "id": "forziere_arcile_reti",
+      "x": 12,
+      "y": 16,
+      "oggetto": "tari",
+      "quantita": 80
+    }
+  ],
+  "nemici": [
+    {
+      "id": "meduse_riva",
+      "x": 14,
+      "y": 7,
+      "sprite": "medusa",
+      "gruppo": [
+        "medusa",
+        "medusa"
+      ],
+      "movimento": "fermo",
+      "dialogoPrima": "meduse_riva"
+    },
+    {
+      "id": "gabbiani_spiaggia",
+      "x": 9,
+      "y": 26,
+      "sprite": "gabbiano",
+      "gruppo": [
+        "gabbiano",
+        "gabbiano",
+        "gabbiano"
+      ],
+      "movimento": "vaga",
+      "debole": true
+    }
+  ],
+  "allArrivo": [
+    {
+      "condizione": "!arrivati_arcile",
+      "dialogo": "arcile_arrivo"
+    },
+    {
+      "condizione": "purpu_sconfitto & !capitolo3_fine",
+      "dialogo": "arcile_festa"
+    }
+  ],
+  "sfondoBattaglia": "mare",
+  "musica": "mare"
+}

@@ -20,6 +20,14 @@
     { "id": "arancino" }, { "id": "granita" }, { "id": "cannolo" }, { "id": "brioche" },
     { "id": "conchiglia_trezza" }, { "id": "mantello_madonie" }, { "id": "trinacria_argento" }
    ]
+  },
+  "chiosco_arcile": {
+   "nome": "Chiosco di Donna Carmela",
+   "merce": [
+    { "id": "arancino" }, { "id": "granita" }, { "id": "cannolo" }, { "id": "brioche" },
+    { "id": "conchiglia_tritone" }, { "id": "arpione_canna" }, { "id": "pallone_giallorosso" }, { "id": "briglie_posidonia" },
+    { "id": "muta_sub" }, { "id": "occhialini" }, { "id": "corazza_pupo" }
+   ]
   }
  }
 }
