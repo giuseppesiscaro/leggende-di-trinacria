@@ -705,12 +705,15 @@ export class Battaglia {
     const forza = 1 + 0.15 * (eq.livello - 1);
     ev.push({ tipo: 'aiutante', id }, { tipo: 'messaggio', testo: `${def.nome}: ${def.mossa}!` }, { tipo: 'messaggio', testo: def.frase });
     if (def.bersaglio === 'tutti_alleati') {
-      // Cura: non è dimezzata contro i boss
+      // Cura (non dimezzata contro i boss) e/o uno stato positivo per tutto il gruppo (es. attacco su)
       const v = (def.potenza + def.perLivello * this.opzioni.livelloMedio) * forza;
       for (const t of this.vivi('eroi')) {
-        const prima = t.pv;
-        t.pv = Math.min(t.max.pv, t.pv + Math.max(1, Math.round(v * (0.95 + this.rnd() * 0.1))));
-        ev.push({ tipo: 'cura', bersaglio: t.uid, valore: t.pv - prima });
+        if (v > 0) {
+          const prima = t.pv;
+          t.pv = Math.min(t.max.pv, t.pv + Math.max(1, Math.round(v * (0.95 + this.rnd() * 0.1))));
+          ev.push({ tipo: 'cura', bersaglio: t.uid, valore: t.pv - prima });
+        }
+        if (def.stato) this.applicaStato(t, def.stato, ev);
       }
       return;
     }

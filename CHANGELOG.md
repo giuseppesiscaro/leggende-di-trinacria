@@ -2,6 +2,34 @@
 
 Tutte le modifiche rilevanti al gioco, dalla più recente.
 
+## [0.6.0] - 2026-12-07 - Capitolo 4: Fiumicino
+
+### Aggiunto
+- **Capitolo 4, Fiumicino – Il mosaico di Tifeo**: alla festa di Arcile zia Vale riceve un messaggio di zia Sarah (sabbia rossa
+  e statue che si muovono nel porto romano); U Liotru conferma che solo i Romani avevano scritto chi manda Scirocco.
+  Zu Tano (o U Liotru) vi porta all'aeroporto di Catania e si vola a **Fiumicino**: l'aeroporto, il paese con il canale e le barche,
+  il bar di Sora Nina, Livia l'archeologa, Sor Settimio il custode. Si incontrano finalmente **zio Peppe e zia Sarah**.
+  Nel parco archeologico dei **Porti di Claudio e Traiano** (mattoni romani, colonne, pini e il bacino esagonale) anfore, pantegane
+  e legionari animati dalla sabbia rossa; la fontana che cura; il **Centurione di bronzo** come quarto Guardiano.
+  Momento di Isabella (scelta: chi toglie la sabbia dal mosaico? Ci riesce Cassatella), momento comico (il metal detector in aeroporto
+  e la storia infinita di zio Peppe "del 1987"), Antonio che grida "Forza Roma!" ai legionari. Il mosaico rivela il colpevole: **Tifeo**,
+  il gigante imprigionato sotto l'Etna, padre dei venti cattivi.
+- **Zio Peppe** (*Racconto infinito*: può stordire tutti i nemici) e **zia Sarah** (*Grinta della zia*: tutti attaccano più forte) diventano aiutanti.
+- Nemici nuovi: Legionario, Anfora, Pantegana; Centurione di bronzo. Sfondo di battaglia delle rovine.
+- Supplì e maritozzo; equipaggiamento del quarto livello (Lucerna romana, Pugio, Pallone della Lupa, Corona d'alloro, Lorica,
+  Moneta di Traiano) al bar di Sora Nina; la Tessera del mosaico.
+- Fiumicino compare sulla mappa della Sicilia (fuori dall'isola, in alto).
+- `strumenti/prova-capitolo4.mjs` gioca tutto il capitolo 4; la simulazione delle battaglie comprende il capitolo 4.
+
+### Modificato
+- Capitoli sulla mappa: lo Stretto di Messina passa al capitolo 5 e "I fondali" è stato tolto; le Eolie restano il 6, Siracusa il 7, l'Etna l'8.
+- La fine del capitolo 3 ora annuncia il volo per Fiumicino.
+- Gli aiutanti che "aiutano il gruppo" possono anche dare uno stato a tutti gli eroi (come l'attacco su di zia Sarah).
+
+### Corretto
+- Test automatici: il bot delle battaglie poteva restare bloccato quando un eroe aveva pochi PE (sceglieva *Abilità*,
+  non ne trovava una usabile e tornava indietro all'infinito) e non riconosceva il supplì come cibo.
+
 ## [0.5.1] - 2026-12-07
 
 ### Corretto

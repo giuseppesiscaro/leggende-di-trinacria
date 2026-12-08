@@ -38,18 +38,21 @@
    ]
   },
   {
+   "id": "fiumicino",
+   "nome": "Fiumicino (Roma)",
+   "x": 70,
+   "y": 6,
+   "capitolo": 4,
+   "mappe": [
+    "fiumicino",
+    "porto_traiano"
+   ]
+  },
+  {
    "id": "stretto",
    "nome": "Stretto di Messina",
    "x": 151,
    "y": 34,
-   "capitolo": 4,
-   "mappe": []
-  },
-  {
-   "id": "fondali",
-   "nome": "I fondali",
-   "x": 157,
-   "y": 48,
    "capitolo": 5,
    "mappe": []
   },
@@ -80,8 +83,32 @@
  ],
  "obiettivi": [
   {
+   "condizione": "capitolo4_fine",
+   "testo": "Il colpevole è Tifeo, sotto l'Etna! Scirocco va verso lo Stretto di Messina: il capitolo 5 arriverà presto! (Il pilota vi riporta a Catania.)"
+  },
+  {
+   "condizione": "mosaico_svelato",
+   "testo": "Avete letto il mosaico! Tornate a Fiumicino: al bar di Sora Nina vi aspettano per festeggiare."
+  },
+  {
+   "condizione": "centurione_sconfitto",
+   "testo": "Il centurione è tornato buono. Entrate nella sala del mosaico e togliete la sabbia rossa."
+  },
+  {
+   "condizione": "porto_visto",
+   "testo": "Attraversate il parco attorno al lago esagonale e salite fino alla sala del mosaico, in alto. Il centurione di bronzo fa la guardia."
+  },
+  {
+   "condizione": "permesso_custode",
+   "testo": "Il cancello è aperto: seguite la strada sterrata a sud di Fiumicino fino ai Porti di Claudio e Traiano."
+  },
+  {
+   "condizione": "arrivati_fiumicino",
+   "testo": "Parlate con Sor Settimio, il custode: è in fondo alla strada, vicino al cancello del parco archeologico."
+  },
+  {
    "condizione": "capitolo3_fine",
-   "testo": "Scirocco va verso lo Stretto di Messina: il capitolo 4 arriverà presto! (Zu Tano vi riporta a Catania o ad Aci Trezza.)"
+   "testo": "Volate a Fiumicino, da zio Peppe e zia Sarah! Chiedete a Zu Tano (o a U Liotru) di portarvi all'aeroporto."
   },
   {
    "condizione": "purpu_sconfitto",

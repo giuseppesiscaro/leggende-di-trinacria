@@ -68,7 +68,9 @@ export class MappaMondo extends Phaser.Scene {
         // Nome del luogo attuale, a sinistra del segno (la costa est è vicina al bordo)
         const n = testo(this, 0, 0, l.nome, 'font-chiaro');
         const fondo = this.add.rectangle(0, 0, n.width + 4, 10, 0x1b1622, 0.8).setOrigin(0);
-        const nx = Math.max(ox, Math.round(x - n.width - 7));
+        // ...ma se a sinistra non c'è spazio (es. Fiumicino, in alto a sinistra) va a destra, per non coprire il segno
+        const sinistra = Math.round(x - n.width - 7);
+        const nx = sinistra >= ox ? sinistra : Math.round(x + 7);
         fondo.setPosition(nx - 2, Math.round(y - 5));
         n.setPosition(nx, Math.round(y - 4)).setDepth(1);
       }

@@ -3,7 +3,7 @@
 RPG a turni in pixel art, ambientato in una Sicilia fantasy, da giocare sul telefono.
 È una PWA: si installa sulla schermata Home e funziona anche offline.
 
-**Stato attuale: versione 0.5 (Fase 4, contenuti)**: i capitoli 1, 2 e 3 sono giocabili dall'inizio alla fine. Catania (piazza del Duomo, Via Etnea, bottega dei pupi, armeria), i quattro cugini che si riuniscono, i sotterranei con il primo Guardiano; poi Aci Trezza, il cane Ciro e Polifemo, il ciclope triste; poi Arcile, la grotta marina e U Purpu, il polpo gigante che ha rapito zio Ale e zia Vale. Tarì, equipaggiamento, negozi, mappa della Sicilia e percentuale di completamento. Musica ed effetti sonori chiptune.
+**Stato attuale: versione 0.6 (Fase 4, contenuti)**: i capitoli 1, 2, 3 e 4 sono giocabili dall'inizio alla fine. Catania (piazza del Duomo, Via Etnea, bottega dei pupi, armeria), i quattro cugini che si riuniscono, i sotterranei con il primo Guardiano; poi Aci Trezza, il cane Ciro e Polifemo, il ciclope triste; poi Arcile, la grotta marina e U Purpu, il polpo gigante che ha rapito zio Ale e zia Vale; infine il volo per Fiumicino, zio Peppe e zia Sarah, i resti del porto romano di Claudio e Traiano e il mosaico che svela il colpevole. Tarì, equipaggiamento, negozi, mappa della Sicilia e percentuale di completamento. Musica ed effetti sonori chiptune.
 
 ---
 
@@ -32,10 +32,16 @@ grotta marina tra gli scogli a nord. Meduse, murene, scorfani e pesci palla sorv
 guardia a zio Ale (Carla può provare a passare di nascosto), e in fondo U Purpu tiene prigioniera zia Vale.
 Zio Ale e zia Vale diventano aiutanti. Al chiosco di Donna Carmela si comprano armi e armature nuove.
 
+**Capitolo 4**: finito il capitolo 3, Zu Tano (o U Liotru) vi porta all'aeroporto di Catania e si vola a **Fiumicino**, vicino a Roma,
+dove vi aspettano **zio Peppe e zia Sarah**. La sabbia rossa di Scirocco ha svegliato statue e anfore nel parco archeologico dei
+**Porti di Claudio e Traiano**: fatevi aprire il cancello da Sor Settimio, il custode, attraversate le rovine attorno al lago esagonale
+e battete il Centurione di bronzo. Nella sala del mosaico scoprirete chi c'è dietro Scirocco e i guai dell'Etna.
+Al bar di Sora Nina si comprano supplì, maritozzi e l'equipaggiamento del quarto livello; il pilota vi riporta a Catania.
+
 ### Tarì, equipaggiamento e negozi
 
 - I **tarì** (le monete dell'antico Regno di Sicilia) li lasciano i nemici e si trovano nei forzieri.
-- All'**armeria** di Mastro Nino (piazza del Duomo), alla **bottega di Za' Concetta** (Aci Trezza) e al **chiosco di Donna Carmela** (Arcile) si compra e si vende
+- All'**armeria** di Mastro Nino (piazza del Duomo), alla **bottega di Za' Concetta** (Aci Trezza), al **chiosco di Donna Carmela** (Arcile) e al **bar di Sora Nina** (Fiumicino) si compra e si vende
   (a metà prezzo). Dopo la fine del capitolo 1 Mastro Nino ha merce nuova.
 - Ogni eroe ha tre posti: **arma** (ognuno la sua), **armatura** e **accessorio** (per tutti). Si cambiano dal menu, *Equipaggia*:
   la descrizione mostra di quanto cambiano le statistiche (es. "MAG 15>19").
@@ -67,7 +73,8 @@ quando perdono, *svaniscono o tornano buoni*.
 - **Aiutanti**: la barra *Aiuto* si riempie di uno a ogni turno; quando è piena (4) l'aiutante interviene.
   Sole (golden retriever) dà un *Colpo di coda* che stordisce sempre un nemico. Gli aiutanti salgono di livello usandoli.
   Ciro (capitolo 2) fa un *Abbaio tonante* che può stordire tutti i nemici. Zio Ale (capitolo 3) fa un *Tuffo a bomba* su tutti i nemici,
-  zia Vale offre la *Merenda della zia* che cura tutto il gruppo. In battaglia ne vengono al massimo **due**: si scelgono dal menu *Gruppo*
+  zia Vale offre la *Merenda della zia* che cura tutto il gruppo. Zio Peppe (capitolo 4) attacca col *Racconto infinito*
+  (i nemici si addormentano: spesso li stordisce tutti), zia Sarah con la *Grinta della zia* (tutti attaccano più forte per qualche turno). In battaglia ne vengono al massimo **due**: si scelgono dal menu *Gruppo*
   (quando ne arriva uno nuovo prende il posto di quello scelto da più tempo).
   **Fuori dalle battaglie**, se Ciro è nel gruppo, quando toccate un nemico debole (pecore, gabbiani) potete farlo
   scappare con un abbaio: niente battaglia, ma niente esperienza né tarì.
@@ -136,7 +143,8 @@ Altri comandi:
 | `node strumenti/prova-mobile.mjs` | Test automatico su telefoni simulati (serve Playwright; avvia prima `npm run anteprima`) |
 | `node strumenti/prova-capitolo1.mjs` | Gioca da solo tutto il capitolo 1, battaglie comprese (qualche minuto); alla fine salva `fine-capitolo1.json` nella cartella degli screenshot |
 | `node strumenti/prova-capitolo2.mjs` | Riparte da quel salvataggio e gioca tutto il capitolo 2 (va lanciato dopo il precedente); alla fine salva `fine-capitolo2.json` |
-| `node strumenti/prova-capitolo3.mjs` | Riparte da `fine-capitolo2.json` e gioca tutto il capitolo 3, compreso l'uso di un oggetto dallo Zaino |
+| `node strumenti/prova-capitolo3.mjs` | Riparte da `fine-capitolo2.json` e gioca tutto il capitolo 3, compreso l'uso di un oggetto dallo Zaino; alla fine salva `fine-capitolo3.json` |
+| `node strumenti/prova-capitolo4.mjs` | Riparte da `fine-capitolo3.json` e gioca tutto il capitolo 4 (volo, Fiumicino, Porti di Claudio e Traiano); alla fine salva `fine-capitolo4.json` |
 | `node strumenti/prova-battaglia.mjs` | Prova tre battaglie su schermi di misure diverse e salva gli screenshot |
 
 ---
@@ -157,9 +165,10 @@ se hai sbagliato qualcosa (una riga troppo corta, un colore inesistente...) ti d
 | `dati/dialoghi/capitolo1.json` | Tutti i dialoghi del capitolo 1 (spiegazione dei comandi nel campo `_nota`) |
 | `dati/dialoghi/capitolo2.json` | I dialoghi del capitolo 2 (Aci Trezza). Un dialogo può far viaggiare il gruppo con l'evento `viaggio:<mappa>:<x>:<y>:<direzione>` e aprire un negozio con `negozio:<id>` |
 | `dati/dialoghi/capitolo3.json` | I dialoghi del capitolo 3 (Arcile). Nel dialogo prima di uno scontro, `"imposta": "evita_scontro"` fa evitare la battaglia (il nemico sparisce senza dare esperienza) |
+| `dati/dialoghi/capitolo4.json` | I dialoghi del capitolo 4 (Fiumicino e i Porti di Claudio e Traiano) |
 | `dati/oggetti.json` | Gli oggetti (arancino, cannolo, granita...) con nome e descrizione |
 | `dati/glossario.json` | Le parole siciliane e il loro significato |
-| `dati/mappe/*.json` | Le mappe: piazza del Duomo, Via Etnea, bottega dei pupi, armeria, sotterranei, Aci Trezza, scogliera, Arcile, grotta marina (con i nemici; `"debole": true` = Ciro lo fa scappare). Le condizioni si possono unire con `&` (es. `"purpu_sconfitto & !capitolo3_fine"`) |
+| `dati/mappe/*.json` | Le mappe: piazza del Duomo, Via Etnea, bottega dei pupi, armeria, sotterranei, Aci Trezza, scogliera, Arcile, grotta marina, Fiumicino, Porti di Claudio e Traiano (con i nemici; `"debole": true` = Ciro lo fa scappare). Le condizioni si possono unire con `&` (es. `"purpu_sconfitto & !capitolo3_fine"`) |
 | `dati/equipaggiamento.json` | Armi, armature e accessori: bonus alle statistiche, chi li può usare, prezzo |
 | `dati/negozi.json` | Cosa vendono l'armeria e la bottega (anche merce che compare più avanti nella storia) e i prezzi del cibo |
 | `dati/mondo.json` | La mappa della Sicilia (luoghi e capitoli), gli obiettivi mostrati nel menu e i pesi della percentuale di completamento |

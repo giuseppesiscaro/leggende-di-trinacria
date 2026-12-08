@@ -1,4 +1,4 @@
-// Simulazione automatica delle battaglie dei capitoli 1, 2 e 3 (per bilanciare i numeri).
+// Simulazione automatica delle battaglie dei capitoli 1, 2, 3 e 4 (per bilanciare i numeri).
 // Uso: npm run simula   (compila questo file con Vite e lo esegue con Node)
 // Un "giocatore automatico" ragionevole affronta in fila le battaglie dei sotterranei
 // e il boss, a tutte le difficoltà, e stampa quante volte vince.
@@ -8,7 +8,7 @@ import { daiEsperienza, eroeInBattaglia, livelloAiutante, nuovoStatoEroe, statis
 
 // Solo gli scontri OBBLIGATORI dei sotterranei, nell'ordine della mappa (caso più difficile: chi evita
 // gli scontri facoltativi arriva al Guardiano più debole). sole: da qui Sole è nel gruppo. oggetti: forzieri/scavi trovati prima.
-const SEQUENZA: { nemici: string[]; boss?: boolean; cura?: boolean; sole?: boolean; ciro?: boolean; arcile?: boolean; zioAle?: boolean; facoltativo?: boolean; oggetti?: Record<string, number> }[] = [
+const SEQUENZA: { nemici: string[]; boss?: boolean; cura?: boolean; sole?: boolean; ciro?: boolean; arcile?: boolean; zioAle?: boolean; roma?: boolean; facoltativo?: boolean; oggetti?: Record<string, number> }[] = [
   { nemici: ['pupo_stregato'] },
   { nemici: ['lapillo', 'lapillo', 'lapillo'], oggetti: { arancino: 2 } },
   { nemici: ['scarrafuni', 'scarrafuni'] },
@@ -27,6 +27,13 @@ const SEQUENZA: { nemici: string[]; boss?: boolean; cura?: boolean; sole?: boole
   { nemici: ['murena_gigante'], boss: true, facoltativo: true, oggetti: { arancino: 3 } },
   { nemici: ['murena', 'scorfano', 'pesce_palla'], zioAle: true },
   { nemici: ['purpu'], boss: true, cura: true },
+  // Capitolo 4: Fiumicino e i Porti di Claudio e Traiano. Da qui gli aiutanti sono zio Peppe e zia Sarah.
+  // Obbligatori: l'ingresso del parco, una delle due guardie del lago, la legione e il Centurione
+  // (la fontana, prima della legione, cura; ci si può tornare anche prima del boss).
+  { nemici: ['anfora', 'anfora', 'pantegana'], cura: true, roma: true, oggetti: { cannolo: 2, suppli: 2 } },
+  { nemici: ['legionario', 'anfora'], oggetti: { maritozzo: 2 } },
+  { nemici: ['legionario', 'legionario', 'anfora'], cura: true },
+  { nemici: ['centurione'], boss: true, cura: true },
 ];
 
 /** Giocatore "semplice": attacca sempre il primo nemico, usa l'aiutante se pronto e un arancino/cannolo
@@ -35,7 +42,7 @@ function scegliSemplice(_c: Combattente, b: Battaglia, inv: Record<string, numbe
   const vivi = b.vivi('nemici');
   if (b.aiutoPronto) return { tipo: 'aiutante', id: b.opzioni.aiutanti[0].id, bersaglio: vivi[0].uid };
   const grave = b.eroi.find((e) => e.pv > 0 && e.pv < e.max.pv * 0.3);
-  const cibo = inv.cannolo ? 'cannolo' : inv.arancino ? 'arancino' : null;
+  const cibo = inv.cannolo ? 'cannolo' : inv.suppli ? 'suppli' : inv.arancino ? 'arancino' : null;
   if (grave && cibo) return { tipo: 'oggetto', id: cibo, bersaglio: grave.uid };
   return { tipo: 'attacco', bersaglio: vivi[0].uid };
 }
@@ -49,6 +56,7 @@ function scegli(c: Combattente, b: Battaglia, inv: Record<string, number>): Azio
   if (b.aiutoPronto) return { tipo: 'aiutante', id: b.opzioni.aiutanti[0].id, bersaglio: vivi[0].uid };
   if (c.pv < c.max.pv * 0.3) {
     if (inv.cannolo) return { tipo: 'oggetto', id: 'cannolo', bersaglio: c.uid };
+    if (inv.suppli) return { tipo: 'oggetto', id: 'suppli', bersaglio: c.uid };
     if (inv.arancino) return { tipo: 'oggetto', id: 'arancino', bersaglio: c.uid };
   }
   if (c.id === 'isabella') {
@@ -66,7 +74,7 @@ function scegli(c: Combattente, b: Battaglia, inv: Record<string, number>): Azio
       if (puo('vampa')) return { tipo: 'abilita', id: 'vampa', bersaglio: bersaglio('fuoco').uid };
       if (puo('fiammata')) return { tipo: 'abilita', id: 'fiammata', bersaglio: bersaglio('fuoco').uid };
     }
-    if (c.pe < 5 && inv.granita) return { tipo: 'oggetto', id: 'granita', bersaglio: c.uid };
+    if (c.pe < 5 && (inv.maritozzo || inv.granita)) return { tipo: 'oggetto', id: inv.maritozzo ? 'maritozzo' : 'granita', bersaglio: c.uid };
   }
   if (c.id === 'antonio') {
     if (vivi.length >= 3 && puo('windmill')) return { tipo: 'abilita', id: 'windmill' };
@@ -80,6 +88,8 @@ function scegli(c: Combattente, b: Battaglia, inv: Record<string, number>): Azio
 const ARMI_BASE: Record<string, string> = { aurora: 'bastone_ulivo', carla: 'fionda_carrubo', antonio: 'pallone_cuoio', isabella: 'ferri_argento' };
 // ...e prima del capitolo 3 le armi del secondo livello (con i tarì dei capitoli 1 e 2) e il mantello.
 const ARMI_2: Record<string, string> = { aurora: 'bacchetta_ossidiana', carla: 'pugnale_corallo', antonio: 'pallone_rossazzurro', isabella: 'cappuccio_corno' };
+// ...e prima del capitolo 4 le armi del chiosco di Arcile e la muta da sub.
+const ARMI_3: Record<string, string> = { aurora: 'conchiglia_tritone', carla: 'arpione_canna', antonio: 'pallone_giallorosso', isabella: 'briglie_posidonia' };
 
 async function partita(diff: Difficolta, semplice = false, armeria = false, furtiva = false) {
   const eroi: Record<string, StatoEroe> = Object.fromEntries(PROTAGONISTI.map((p) => [p.id, nuovoStatoEroe(p.id)]));
@@ -89,6 +99,7 @@ async function partita(diff: Difficolta, semplice = false, armeria = false, furt
   let sole = false;
   let ciro = false;
   let zioAle = false;
+  let roma = false;
   let carica = 0;
   let usi = 0;
   const info: string[] = [];
@@ -104,11 +115,15 @@ async function partita(diff: Difficolta, semplice = false, armeria = false, furt
       if (armeria) for (const [id, e] of Object.entries(eroi)) e.equip = { arma: ARMI_2[id], armatura: 'mantello_madonie' };
     }
     if (s.zioAle) zioAle = true;
+    if (s.roma) {
+      roma = true;
+      if (armeria) for (const [id, e] of Object.entries(eroi)) e.equip = { arma: ARMI_3[id], armatura: 'muta_sub' };
+    }
     if (s.cura) for (const [id, e] of Object.entries(eroi)) { const m = statistiche(id, e.livello); e.pv = m.pv; e.pe = m.pe; }
     const livMedio = Object.values(eroi).reduce((a, e) => a + e.livello, 0) / 4;
     const b = new Battaglia(DATI_BATTAGLIA, Object.entries(eroi).map(([id, e]) => eroeInBattaglia(id, e)), s.nemici, {
       difficolta: diff, fuga: !s.boss, inventario: inv, // Due aiutanti in battaglia: quando arriva zio Ale prende il posto di Sole (come nel gioco)
-      aiutanti: zioAle ? [{ id: 'zio_ale', livello: 1 }, { id: 'ciro', livello: 1 }] : [...(sole ? [{ id: 'sole', livello: livelloAiutante(usi) }] : []), ...(ciro ? [{ id: 'ciro', livello: 1 }] : [])],
+      aiutanti: roma ? [{ id: 'zio_peppe', livello: 1 }, { id: 'zia_sarah', livello: 1 }] : zioAle ? [{ id: 'zio_ale', livello: 1 }, { id: 'ciro', livello: 1 }] : [...(sole ? [{ id: 'sole', livello: livelloAiutante(usi) }] : []), ...(ciro ? [{ id: 'ciro', livello: 1 }] : [])],
       caricaAiuto: carica, caricaNecessaria: DATI_BATTAGLIA.aiutanti ? 4 : 4, livelloMedio: livMedio,
     });
     const esito = await b.combatti({ scegli: async (c, bb) => (semplice ? scegliSemplice(c, bb, inv) : scegli(c, bb, inv)), mostra: async () => {} });

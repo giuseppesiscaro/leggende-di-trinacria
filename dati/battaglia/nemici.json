@@ -571,6 +571,149 @@
    ],
    "sconfitta": "U Purpu diventa tutto rosso dalla vergogna... e lascia andare zia Vale, con tutti e otto i tentacoli.",
    "tari": 320
+  },
+  "legionario": {
+   "nome": "Legionario di pietra",
+   "sprite": "legionario",
+   "statistiche": {
+    "pv": 170,
+    "pe": 0,
+    "att": 27,
+    "mag": 6,
+    "dif": 26,
+    "vel": 8
+   },
+   "elemento": "pietra",
+   "resistenze": [
+    "pietra"
+   ],
+   "esp": 18,
+   "abilita": [
+    {
+     "id": "lancia",
+     "probabilita": 0.35
+    }
+   ],
+   "oggetti": [
+    {
+     "id": "suppli",
+     "probabilita": 0.2
+    }
+   ],
+   "sconfitta": "La sabbia rossa esce dalle crepe: {nome} torna una statua e si mette sull'attenti.",
+   "tari": 24
+  },
+  "anfora": {
+   "nome": "Anfora stregata",
+   "sprite": "anfora",
+   "statistiche": {
+    "pv": 130,
+    "pe": 0,
+    "att": 22,
+    "mag": 22,
+    "dif": 18,
+    "vel": 14
+   },
+   "debolezze": [
+    "pietra"
+   ],
+   "resistenze": [
+    "fuoco"
+   ],
+   "esp": 16,
+   "abilita": [
+    {
+     "id": "rotolata",
+     "probabilita": 0.3
+    },
+    {
+     "id": "schizzo_olio",
+     "probabilita": 0.25
+    }
+   ],
+   "oggetti": [
+    {
+     "id": "maritozzo",
+     "probabilita": 0.2
+    }
+   ],
+   "sconfitta": "{nome} si ferma, fa «plop» e torna a contenere olio. Profumato.",
+   "tari": 20
+  },
+  "pantegana": {
+   "nome": "Pantegana",
+   "sprite": "pantegana",
+   "statistiche": {
+    "pv": 110,
+    "pe": 0,
+    "att": 25,
+    "mag": 4,
+    "dif": 12,
+    "vel": 24
+   },
+   "debolezze": [
+    "fuoco"
+   ],
+   "esp": 15,
+   "abilita": [
+    {
+     "id": "morsetto",
+     "probabilita": 0.35
+    }
+   ],
+   "oggetti": [
+    {
+     "id": "suppli",
+     "probabilita": 0.15
+    }
+   ],
+   "sconfitta": "{nome} squittisce e scappa nelle fogne romane. Che sono antichissime.",
+   "tari": 16
+  },
+  "centurione": {
+   "nome": "Centurione di bronzo",
+   "sprite": "centurione",
+   "statistiche": {
+    "pv": 1350,
+    "pe": 0,
+    "att": 25,
+    "mag": 22,
+    "dif": 22,
+    "vel": 12
+   },
+   "elemento": "pietra",
+   "resistenze": [
+    "pietra"
+   ],
+   "esp": 320,
+   "boss": true,
+   "azioni": 2,
+   "abilita": [
+    {
+     "id": "pilum",
+     "probabilita": 0.2
+    },
+    {
+     "id": "carica_legione",
+     "probabilita": 0.2
+    },
+    {
+     "id": "testuggine",
+     "probabilita": 0.1
+    },
+    {
+     "id": "vento_rosso",
+     "probabilita": 0.15
+    }
+   ],
+   "oggetti": [
+    {
+     "id": "maritozzo",
+     "probabilita": 1
+    }
+   ],
+   "sconfitta": "La sabbia rossa vola via dal Centurione. Resta una statua di bronzo, ferma, con l'aria un po' confusa.",
+   "tari": 350
   }
  }
 }

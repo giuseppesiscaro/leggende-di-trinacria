@@ -1,6 +1,6 @@
 {
  "_nota": "Negozi. merce: oggetti (da oggetti.json) o equipaggiamento (da equipaggiamento.json). condizione (facoltativa): la merce compare solo se è vera, es. dopo un capitolo. Il prezzo del cibo è in 'prezzi'.",
- "prezzi": { "arancino": 15, "granita": 20, "cannolo": 40, "brioche": 30 },
+ "prezzi": { "arancino": 15, "granita": 20, "cannolo": 40, "brioche": 30, "suppli": 30, "maritozzo": 35 },
  "negozi": {
   "armeria": {
    "nome": "Armeria di Mastro Nino",
@@ -27,6 +27,14 @@
     { "id": "arancino" }, { "id": "granita" }, { "id": "cannolo" }, { "id": "brioche" },
     { "id": "conchiglia_tritone" }, { "id": "arpione_canna" }, { "id": "pallone_giallorosso" }, { "id": "briglie_posidonia" },
     { "id": "muta_sub" }, { "id": "occhialini" }, { "id": "corazza_pupo" }
+   ]
+  },
+  "bar_fiumicino": {
+   "nome": "Bar di Sora Nina",
+   "merce": [
+    { "id": "suppli" }, { "id": "maritozzo" }, { "id": "arancino" }, { "id": "granita" },
+    { "id": "lucerna" }, { "id": "pugio" }, { "id": "pallone_lupa" }, { "id": "corona_alloro" },
+    { "id": "lorica" }, { "id": "moneta_traiano" }, { "id": "muta_sub" }
    ]
   }
  }

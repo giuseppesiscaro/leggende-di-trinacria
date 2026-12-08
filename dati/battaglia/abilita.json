@@ -503,6 +503,106 @@
     "turni": 1
    },
    "messaggio": "{chi} afferra e stringe con le ventose!"
+  },
+  "lancia": {
+   "nome": "Lancia",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "nemico",
+   "tipo": "fisico",
+   "potenza": 18,
+   "critico": 0.15,
+   "messaggio": "{chi} punta la lancia di pietra!"
+  },
+  "rotolata": {
+   "nome": "Rotolata",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "nemico",
+   "tipo": "fisico",
+   "potenza": 15,
+   "stato": {
+    "id": "stordito",
+    "probabilita": 0.15,
+    "turni": 1
+   },
+   "messaggio": "{chi} rotola addosso: TONK!"
+  },
+  "schizzo_olio": {
+   "nome": "Schizzo d'olio",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "nemico",
+   "tipo": "magico",
+   "potenza": 12,
+   "stato": {
+    "id": "accecato",
+    "probabilita": 0.4,
+    "turni": 2
+   },
+   "messaggio": "{chi} schizza olio d'oliva negli occhi!"
+  },
+  "morsetto": {
+   "nome": "Morsetto",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "nemico",
+   "tipo": "fisico",
+   "potenza": 14,
+   "critico": 0.3,
+   "messaggio": "{chi} morde le caviglie!"
+  },
+  "pilum": {
+   "nome": "Pilum",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "nemico",
+   "tipo": "fisico",
+   "potenza": 26,
+   "critico": 0.2,
+   "messaggio": "{chi} scaglia il pilum di bronzo!"
+  },
+  "carica_legione": {
+   "nome": "Carica della legione",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "tutti_nemici",
+   "tipo": "fisico",
+   "potenza": 11,
+   "stato": {
+    "id": "stordito",
+    "probabilita": 0.15,
+    "turni": 1
+   },
+   "messaggio": "{chi} carica a testa bassa: tremano le colonne!"
+  },
+  "testuggine": {
+   "nome": "Testuggine",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "se_stesso",
+   "tipo": "stato",
+   "stato": {
+    "id": "difesa_su",
+    "probabilita": 1,
+    "turni": 3
+   },
+   "messaggio": "{chi} si chiude dietro lo scudo, come una testuggine!"
+  },
+  "vento_rosso": {
+   "nome": "Vento rosso",
+   "descrizione": "",
+   "pe": 0,
+   "bersaglio": "tutti_nemici",
+   "tipo": "magico",
+   "potenza": 10,
+   "elemento": "vento",
+   "stato": {
+    "id": "accecato",
+    "probabilita": 0.3,
+    "turni": 2
+   },
+   "messaggio": "Dall'elmo di {chi} esce un vento di sabbia rossa!"
   }
  }
 }

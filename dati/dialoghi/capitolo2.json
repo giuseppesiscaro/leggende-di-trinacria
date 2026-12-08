@@ -849,6 +849,10 @@
     "testo": "Dove andare con il carretto?"
    },
    {
+    "se": "capitolo3_fine",
+    "vai": "zu_tano_viaggio_4"
+   },
+   {
     "scelta": [
      {
       "testo": "Ad Arcile",

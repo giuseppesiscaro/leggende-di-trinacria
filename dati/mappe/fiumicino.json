@@ -1,0 +1,280 @@
+{
+  "_nota": "Fiumicino (capitolo 4): l'aeroporto (in alto, si arriva in aereo da Catania), il paese con il bar di Sora Nina e il canale con le barche dei pescatori. A sud la strada sterrata per il parco archeologico dei Porti di Claudio e Traiano (si entra col permesso di Sor Settimio, il custode).",
+  "id": "fiumicino",
+  "nome": "Fiumicino",
+  "legenda": {
+    "A": "asfalto",
+    "-": "asfalto_linea",
+    ".": "basolato_bianco",
+    "v": "erba",
+    "~": "mare",
+    "=": "banchina",
+    "b": "barca",
+    "T": "tetto",
+    "W": "muro",
+    "F": "finestra",
+    "P": "porta",
+    "h": "chiosco",
+    "d": "sterrato",
+    "L": "lampione",
+    "c": "cassette"
+  },
+  "righe": [
+    "AAAAAAAAAAAAAAAAAAAA",
+    "AAAAAAAAAAAAAAAAAAAA",
+    "--------------------",
+    "AAAAAAAAAAAAAAAAAAAA",
+    "AAAAAAAAAAAAAAAAAAAA",
+    "TTTTTTTAAAAAATTTTTTT",
+    "WFWFWFWAAAAAAWFWFWFW",
+    "WWWPWWWAAAAAAWWWPWWW",
+    "vv..............=~~~",
+    "v...............=~b~",
+    "TTTT.....TTTT...=~~~",
+    "WFWW.....WFWW...=~~~",
+    "WWPW.....WPWW...=b~~",
+    ".......L........=~~~",
+    "vvvv....hh......=~~~",
+    "vvvv..c.........=~~~",
+    "TTTT............=~b~",
+    "WFWW....vvvv....=~~~",
+    "WPWW....vvvv....=~~~",
+    "........vvvv....=~~~",
+    "vv..............=~~~",
+    "TTTTT...........=~b~",
+    "WFWFW...........=~~~",
+    "WWPWW...........=~~~",
+    "vvvvv....dd.....=~~~",
+    "vvvvvv...dd....v=~~~",
+    "vvvvvvv..dd...vv=~~~",
+    "vvvvvvvv.dd..vvv=~~~",
+    "vvvvvvvvvddvvvvv=~~~",
+    "vvvvvvvvvddvvvvv=~~~"
+  ],
+  "inizio": {
+    "x": 9,
+    "y": 4,
+    "direzione": "giu"
+  },
+  "decorazioni": [
+    {
+      "sprite": "aereo",
+      "x": 3,
+      "y": 3,
+      "solida": true
+    },
+    {
+      "sprite": "pino",
+      "x": 9,
+      "y": 19,
+      "solida": true
+    },
+    {
+      "sprite": "pino",
+      "x": 1,
+      "y": 28,
+      "solida": true
+    },
+    {
+      "sprite": "pino",
+      "x": 13,
+      "y": 29,
+      "solida": true
+    },
+    {
+      "sprite": "pino",
+      "x": 0,
+      "y": 15,
+      "solida": true
+    }
+  ],
+  "uscite": [
+    {
+      "nome": "Porti di Claudio e Traiano",
+      "x1": 9,
+      "y1": 29,
+      "x2": 10,
+      "y2": 29,
+      "attivazione": "bordo",
+      "verso": "porto_traiano",
+      "condizione": "permesso_custode",
+      "arrivo": {
+        "x": 9,
+        "y": 38,
+        "direzione": "su"
+      }
+    },
+    {
+      "nome": "Cancello chiuso",
+      "x1": 9,
+      "y1": 29,
+      "x2": 10,
+      "y2": 29,
+      "attivazione": "bordo",
+      "verso": null,
+      "condizione": "!permesso_custode",
+      "messaggio": "Il cancello del parco archeologico è chiuso. Chiedi al custode, Sor Settimio."
+    },
+    {
+      "nome": "Pista",
+      "x1": 0,
+      "y1": 0,
+      "x2": 19,
+      "y2": 0,
+      "attivazione": "bordo",
+      "verso": null,
+      "messaggio": "Sulla pista non si cammina! Per tornare in Sicilia, chiedi al pilota."
+    }
+  ],
+  "interazioni": [
+    {
+      "x1": 3,
+      "y1": 7,
+      "x2": 3,
+      "y2": 7,
+      "dialogo": "porta_fiumicino"
+    },
+    {
+      "x1": 16,
+      "y1": 7,
+      "x2": 16,
+      "y2": 7,
+      "dialogo": "porta_fiumicino"
+    },
+    {
+      "x1": 2,
+      "y1": 12,
+      "x2": 2,
+      "y2": 12,
+      "dialogo": "porta_fiumicino"
+    },
+    {
+      "x1": 10,
+      "y1": 12,
+      "x2": 10,
+      "y2": 12,
+      "dialogo": "porta_fiumicino"
+    },
+    {
+      "x1": 1,
+      "y1": 18,
+      "x2": 1,
+      "y2": 18,
+      "dialogo": "porta_fiumicino"
+    },
+    {
+      "x1": 2,
+      "y1": 23,
+      "x2": 2,
+      "y2": 23,
+      "dialogo": "porta_fiumicino"
+    },
+    {
+      "x1": 3,
+      "y1": 3,
+      "x2": 5,
+      "y2": 3,
+      "dialogo": "aereo_fiumicino"
+    }
+  ],
+  "npc": [
+    {
+      "id": "pilota",
+      "x": 10,
+      "y": 6,
+      "direzione": "giu",
+      "dialogo": "pilota"
+    },
+    {
+      "id": "zio_peppe",
+      "x": 11,
+      "y": 13,
+      "direzione": "giu",
+      "dialogo": "zio_peppe"
+    },
+    {
+      "id": "zia_sarah",
+      "x": 12,
+      "y": 13,
+      "direzione": "giu",
+      "dialogo": "zia_sarah"
+    },
+    {
+      "id": "sora_nina",
+      "x": 10,
+      "y": 14,
+      "direzione": "sinistra",
+      "dialogo": "sora_nina"
+    },
+    {
+      "id": "livia",
+      "x": 14,
+      "y": 20,
+      "direzione": "sinistra",
+      "dialogo": "livia"
+    },
+    {
+      "id": "sor_settimio",
+      "x": 11,
+      "y": 26,
+      "direzione": "sinistra",
+      "dialogo": "sor_settimio"
+    }
+  ],
+  "forzieri": [
+    {
+      "id": "forziere_fiumicino_prato",
+      "x": 0,
+      "y": 9,
+      "oggetto": "suppli",
+      "quantita": 2
+    },
+    {
+      "id": "forziere_fiumicino_canale",
+      "x": 15,
+      "y": 15,
+      "oggetto": "tari",
+      "quantita": 100
+    }
+  ],
+  "nemici": [
+    {
+      "id": "pantegane_banchina",
+      "x": 16,
+      "y": 19,
+      "sprite": "pantegana",
+      "gruppo": [
+        "pantegana",
+        "pantegana"
+      ],
+      "movimento": "fermo",
+      "debole": true,
+      "dialogoPrima": "pantegane"
+    },
+    {
+      "id": "gabbiani_fiumicino",
+      "x": 4,
+      "y": 20,
+      "sprite": "gabbiano",
+      "gruppo": [
+        "gabbiano",
+        "gabbiano",
+        "gabbiano"
+      ],
+      "movimento": "vaga",
+      "debole": true
+    }
+  ],
+  "allArrivo": [
+    {
+      "condizione": "!arrivati_fiumicino",
+      "dialogo": "fiumicino_arrivo"
+    },
+    {
+      "condizione": "mosaico_svelato & !capitolo4_fine",
+      "dialogo": "fiumicino_festa"
+    }
+  ],
+  "sfondoBattaglia": "piazza",
+  "musica": "mare"
+}

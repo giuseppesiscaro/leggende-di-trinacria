@@ -1185,6 +1185,132 @@
         "ccccckkkkkkccccc",
         "cccccccccccccccc"
       ]
+    },
+    "erba": {
+      "solido": false,
+      "disegno": [
+        "VvvvvVvvvvvvvvvV",
+        "vvvvvvvvvvvvvvvv",
+        "VvvvVVvvvvvvvVvv",
+        "vvvvvvvvvlvvvvvv",
+        "vvvvvvvvvvvvvvvv",
+        "vvveVvvvvvvvvvvV",
+        "vvvvvvVvvvvvvvvv",
+        "vVVvvvvVvVvvvvvV",
+        "vvvvvvvvvvvvvvvv",
+        "vvvvvvvvvvvvvVvv",
+        "vVvvvvVvvvvVvvvv",
+        "vvvVvvvvvvvveVvv",
+        "vvvvvvvvvvVvvvVV",
+        "vvvvvlvvvvvvvVvv",
+        "Vvvvvvvvvvvvvvvv",
+        "vvvVvvvvvVvvvvvv"
+      ]
+    },
+    "laterizio": {
+      "solido": true,
+      "disegno": [
+        "wwwwwwwwwwwwwwww",
+        "TtttttttTttttttt",
+        "TTTTTTTTTTTTTTTT",
+        "ttttTrttttttTttt",
+        "ttttTtttttttTttt",
+        "TTTTTTTTTTTTTTTT",
+        "TtttttttTttttttt",
+        "TttrttttTtttttrr",
+        "TTTTTTTTTTTTTTTT",
+        "ttttTtttttttTttt",
+        "ttttTtttttttTttt",
+        "TTTTTTTTrTTTTTTT",
+        "TtttttttTttttttt",
+        "TtttttrtTttttttt",
+        "TTTTTTTTTTTTTTTT",
+        "TTTTTTTTTTTTTTTT"
+      ]
+    },
+    "sterrato": {
+      "solido": false,
+      "disegno": [
+        "yyyyyyyyyyyyyyyy",
+        "yyYyyyyyyyyyyyyy",
+        "yYyyyyyyyhyyyyyy",
+        "yyyyyhyyYYyyYyyy",
+        "yyyyyyhyyyyyyyyy",
+        "yyyyyyyyyyyyyyyy",
+        "YyyyhyyYyyyyyyyY",
+        "yyyyyyyyyyyyyyyY",
+        "yyyyyyyYyyyyyYyy",
+        "Yyyyyyyyyyyyyyyy",
+        "yYyyyyyyyyyyyyyy",
+        "yyyyhyyYyyhyyyyy",
+        "yyyyyyYyyyyyYyYy",
+        "yyyyyyyyYYyYyyyy",
+        "YyyyyyyyyyyyyyYy",
+        "yyhyyyyyyyyyyyyy"
+      ]
+    },
+    "banchina": {
+      "solido": false,
+      "disegno": [
+        "aaaaaaaaaGaaaaag",
+        "aaaaaaaaaaaaaaag",
+        "aaaaaaaaaaaaaaaG",
+        "aaaaaaaaaaaaaaag",
+        "aaaaaaaGaaaaGaag",
+        "aaGaaaaaaaaaaaag",
+        "aaaaaaaaaaaaaaag",
+        "gggggggggggggggg",
+        "aaaaaaagaaaaaaaG",
+        "aaaaaaagaaaaaaaa",
+        "aaaaaaagaaaaaaaa",
+        "aaaaaaagaaaaaaaa",
+        "aaaaGaagaaaaaaaG",
+        "aaaaaaagaaaaaaaa",
+        "aaaaaaagaaaaGaaa",
+        "ggggggGggggggggg"
+      ]
+    },
+    "asfalto": {
+      "solido": false,
+      "disegno": [
+        "ggggggGggGgggggg",
+        "ggGggggggggggggg",
+        "ggKggggggggggggg",
+        "gggggGggggKggggg",
+        "gggggggggggggggg",
+        "gggggggKGgggggKg",
+        "ggggKgggKGgggGgg",
+        "gggggggggggggggg",
+        "gggggggKgKgggggK",
+        "gggggggKgGGgKGgg",
+        "ggGKgggggKgggKgg",
+        "gKgggggGgggggggg",
+        "gggggggggggggggg",
+        "gggggggggggggggg",
+        "gggggggggKgggggg",
+        "ggggggggGgggKggg"
+      ]
+    },
+    "asfalto_linea": {
+      "solido": false,
+      "disegno": [
+        "ggggggGggGgggggg",
+        "ggGggggggggggggg",
+        "ggKggggggggggggg",
+        "gggggGggggKggggg",
+        "gggggggggggggggg",
+        "gggggggKGgggggKg",
+        "ggggKgggKGgggGgg",
+        "geeeeegggeeeeegg",
+        "geeeeegKgeeeeegK",
+        "gggggggKgGGgKGgg",
+        "ggGKgggggKgggKgg",
+        "gKgggggGgggggggg",
+        "gggggggggggggggg",
+        "gggggggggggggggg",
+        "gggggggggKgggggg",
+        "ggggggggGgggKggg"
+      ]
     }
   }
 }

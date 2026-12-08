@@ -1288,6 +1288,10 @@
   ],
   "liotru_capitolo3": [
    {
+    "se": "capitolo3_fine",
+    "vai": "liotru_capitolo4"
+   },
+   {
     "chi": "liotru",
     "testo": "Polifemo è tornato buono? Bravi, picciotti! Scirocco è andato a sud, verso Arcile, il villaggio sul mare.",
     "glossa": [

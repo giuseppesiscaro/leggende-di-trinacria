@@ -285,6 +285,82 @@
         "pantaloni": "rosso",
         "scarpe": "bianco"
       }
+    },
+    {
+      "id": "sor_settimio",
+      "nome": "Sor Settimio",
+      "aspetto": {
+        "altezza": 25,
+        "corporatura": "robusta",
+        "capelli": "calvo",
+        "coloreCapelli": "grigio_pietra",
+        "pelle": "pelle",
+        "occhiali": "contorno",
+        "barba": true,
+        "vestito": "maglia",
+        "coloreVestito": "verde_scuro",
+        "dettaglio": "oro",
+        "righe": false,
+        "pantaloni": "verde_scuro",
+        "scarpe": "contorno"
+      }
+    },
+    {
+      "id": "sora_nina",
+      "nome": "Sora Nina",
+      "aspetto": {
+        "altezza": 22,
+        "corporatura": "robusta",
+        "capelli": "ricci",
+        "coloreCapelli": "rosso_scuro",
+        "pelle": "pelle",
+        "occhiali": null,
+        "barba": false,
+        "vestito": "tunica",
+        "coloreVestito": "rosa",
+        "dettaglio": "bianco",
+        "righe": false,
+        "pantaloni": "rosa",
+        "scarpe": "contorno"
+      }
+    },
+    {
+      "id": "pilota",
+      "nome": "Pilota",
+      "aspetto": {
+        "altezza": 26,
+        "corporatura": "snella",
+        "capelli": "corti",
+        "coloreCapelli": "nero_capelli",
+        "pelle": "pelle",
+        "occhiali": null,
+        "barba": false,
+        "vestito": "maglia",
+        "coloreVestito": "blu_scuro",
+        "dettaglio": "oro",
+        "righe": false,
+        "pantaloni": "blu_scuro",
+        "scarpe": "contorno"
+      }
+    },
+    {
+      "id": "livia",
+      "nome": "Dottoressa Livia",
+      "aspetto": {
+        "altezza": 25,
+        "corporatura": "snella",
+        "capelli": "lisci_lunghi",
+        "coloreCapelli": "castano",
+        "pelle": "pelle",
+        "occhiali": "contorno",
+        "barba": false,
+        "vestito": "maglia",
+        "coloreVestito": "ocra",
+        "dettaglio": "bianco",
+        "righe": false,
+        "pantaloni": "castano",
+        "scarpe": "castano"
+      }
     }
   ],
   "speciali": [
@@ -350,6 +426,28 @@
         "sprite": "purpu",
         "x": 12,
         "y": 6,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "legionario",
+      "nome": "Legionario",
+      "ritratto": {
+        "sprite": "legionario",
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "centurione",
+      "nome": "Centurione di bronzo",
+      "ritratto": {
+        "sprite": "centurione",
+        "x": 8,
+        "y": 2,
         "w": 16,
         "h": 16
       }

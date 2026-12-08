@@ -1,0 +1,267 @@
+{
+  "_nota": "Porti di Claudio e Traiano (capitolo 4): rovine di mattoni romani attorno al bacino esagonale di Traiano. La sabbia rossa di Scirocco ha animato statue e anfore. Le due strade attorno al lago (sinistra e destra) hanno un passaggio sorvegliato ciascuna; in alto, oltre la fontana, il Centurione di bronzo fa la guardia alla sala del mosaico.",
+  "id": "porto_traiano",
+  "nome": "Porti di Claudio e Traiano",
+  "legenda": {
+    "v": "erba",
+    "~": "mare",
+    "d": "sterrato",
+    "X": "laterizio",
+    "o": "colonna",
+    "m": "mosaico",
+    "M": "macerie",
+    "w": "acqua"
+  },
+  "righe": [
+    "XXXXXXXXXXXXXXXXXXXX",
+    "XXXXmmmmmmmmmmmmXXXX",
+    "XXXommmmmmmmmmmmoXXX",
+    "XXXmmmmmmmmmmmmmmXXX",
+    "XXXommmmmmmmmmmmoXXX",
+    "XXXmmmmmmmmmmmmmmXXX",
+    "XXXXXXXmmmmmmXXXXXXX",
+    "XXXXXXXXmmmmXXXXXXXX",
+    "XXXXXXXXXmXXXXXXXXXX",
+    "XXXXXXXXXdXXXXXXXXXX",
+    "XvvvvvvvvdvvvvvvvvvX",
+    "XvovvvvvvdvvvvvwvovX",
+    "XvvvvvvvddddvvvvvvvX",
+    "XvvvvvvddvvddvvvvvvX",
+    "XXXXdvvvvvvvvvvdXXXX",
+    "XXXXdvXXXXXXXXvdXXXX",
+    "XXXvdvX~~~~~~XvdvXXX",
+    "XXvvdX~~~~~~~~XdvvXX",
+    "XXvdvX~~~~~~~~XvdvXX",
+    "XvvdXX~~~~~~~~XXdvvX",
+    "Xvdvv~~~~~~~~~~vvdvX",
+    "Xvdvv~~~~~~~~~~vvdvX",
+    "XvvdXX~~~~~~~~XXdvvX",
+    "XXvdvX~~~~~~~~XvdvXX",
+    "XXvvdX~~~~~~~~XdvvXX",
+    "XXXvdvX~~~~~~XvdvXXX",
+    "XXXXdvXXXXXXXXvdXXXX",
+    "XXXXXdXXXXXXXXdXXXXX",
+    "XXXvvdvvvvvvvvdvvXXX",
+    "XXvvvddddddddddvvvXX",
+    "XvovvvvvvddvvvvvovvX",
+    "XvvvvMvvvddvvvMvvvvX",
+    "XvvvvvvvvddvvvvvvvvX",
+    "XXXXXXXXvddvXXXXXXXX",
+    "XXXXXXXXXddXXXXXXXXX",
+    "XXXXXXXXXddXXXXXXXXX",
+    "XXXXXXXvvddvvXXXXXXX",
+    "XXXXXXvvvddvvvXXXXXX",
+    "XXXXXXvvvddvvvXXXXXX",
+    "XXXXXXXXvddvXXXXXXXX"
+  ],
+  "inizio": {
+    "x": 9,
+    "y": 38,
+    "direzione": "su"
+  },
+  "decorazioni": [
+    {
+      "sprite": "pino",
+      "x": 3,
+      "y": 32,
+      "solida": true
+    },
+    {
+      "sprite": "pino",
+      "x": 15,
+      "y": 32,
+      "solida": true
+    },
+    {
+      "sprite": "pino",
+      "x": 2,
+      "y": 13,
+      "solida": true
+    },
+    {
+      "sprite": "pino",
+      "x": 16,
+      "y": 13,
+      "solida": true
+    },
+    {
+      "sprite": "mosaico_tifeo",
+      "x": 8,
+      "y": 3,
+      "solida": true,
+      "condizione": "mosaico_svelato"
+    },
+    {
+      "sprite": "mosaico_coperto",
+      "x": 8,
+      "y": 3,
+      "solida": true,
+      "condizione": "!mosaico_svelato"
+    }
+  ],
+  "uscite": [
+    {
+      "nome": "Fiumicino",
+      "x1": 8,
+      "y1": 39,
+      "x2": 11,
+      "y2": 39,
+      "attivazione": "bordo",
+      "verso": "fiumicino",
+      "arrivo": {
+        "x": 9,
+        "y": 28,
+        "direzione": "su"
+      }
+    }
+  ],
+  "interazioni": [
+    {
+      "x1": 15,
+      "y1": 11,
+      "x2": 15,
+      "y2": 11,
+      "dialogo": "fontana_porto"
+    },
+    {
+      "x1": 8,
+      "y1": 2,
+      "x2": 10,
+      "y2": 3,
+      "dialogo": "mosaico"
+    },
+    {
+      "x1": 5,
+      "y1": 20,
+      "x2": 5,
+      "y2": 21,
+      "dialogo": "lago_esagonale"
+    },
+    {
+      "x1": 14,
+      "y1": 20,
+      "x2": 14,
+      "y2": 21,
+      "dialogo": "lago_esagonale"
+    }
+  ],
+  "npc": [],
+  "forzieri": [
+    {
+      "id": "forziere_porto_pini",
+      "x": 1,
+      "y": 32,
+      "oggetto": "maritozzo",
+      "quantita": 2
+    },
+    {
+      "id": "forziere_porto_colonne",
+      "x": 18,
+      "y": 10,
+      "oggetto": "tari",
+      "quantita": 150
+    },
+    {
+      "id": "forziere_porto_sala",
+      "x": 4,
+      "y": 1,
+      "oggetto": "moneta_traiano",
+      "quantita": 1
+    }
+  ],
+  "nemici": [
+    {
+      "id": "ingresso",
+      "x": 9,
+      "y": 34,
+      "sprite": "anfora",
+      "gruppo": [
+        "anfora",
+        "anfora",
+        "pantegana"
+      ],
+      "movimento": "fermo",
+      "dialogoPrima": "porto_ingresso"
+    },
+    {
+      "id": "pantegane_rovine",
+      "x": 13,
+      "y": 30,
+      "sprite": "pantegana",
+      "gruppo": [
+        "pantegana",
+        "pantegana",
+        "pantegana"
+      ],
+      "movimento": "vaga",
+      "debole": true
+    },
+    {
+      "id": "guardia_ovest",
+      "x": 5,
+      "y": 27,
+      "sprite": "legionario",
+      "gruppo": [
+        "legionario",
+        "anfora"
+      ],
+      "movimento": "fermo"
+    },
+    {
+      "id": "guardia_est",
+      "x": 14,
+      "y": 27,
+      "sprite": "legionario",
+      "gruppo": [
+        "legionario",
+        "anfora"
+      ],
+      "movimento": "fermo"
+    },
+    {
+      "id": "anfore_lago",
+      "x": 2,
+      "y": 20,
+      "sprite": "anfora",
+      "gruppo": [
+        "anfora",
+        "anfora"
+      ],
+      "movimento": "insegue"
+    },
+    {
+      "id": "legione",
+      "x": 9,
+      "y": 9,
+      "sprite": "legionario",
+      "gruppo": [
+        "legionario",
+        "legionario",
+        "anfora"
+      ],
+      "movimento": "fermo",
+      "dialogoPrima": "porto_legione"
+    },
+    {
+      "id": "centurione",
+      "x": 9,
+      "y": 7,
+      "sprite": "centurione",
+      "gruppo": [
+        "centurione"
+      ],
+      "movimento": "fermo",
+      "boss": true,
+      "dialogoPrima": "centurione_prima",
+      "dialogoDopo": "centurione_dopo"
+    }
+  ],
+  "allArrivo": [
+    {
+      "condizione": "!porto_visto",
+      "dialogo": "porto_arrivo"
+    }
+  ],
+  "sfondoBattaglia": "rovine",
+  "musica": "sotterranei"
+}

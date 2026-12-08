@@ -21,6 +21,12 @@
   "pallone_giallorosso": { "nome": "Pallone giallorosso", "tipo": "arma", "chi": ["antonio"], "bonus": { "att": 12, "vel": 2 }, "prezzo": 420, "descrizione": "Giallo e rosso come la Roma! Antonio lo abbraccia commosso. Gli altri fanno finta di niente." },
   "briglie_posidonia": { "nome": "Briglie di posidonia", "tipo": "arma", "chi": ["isabella"], "bonus": { "att": 6, "mag": 8 }, "prezzo": 420, "descrizione": "Intrecciate con le alghe del fondale. Cassatella dice che profumano di mare." },
   "muta_sub": { "nome": "Muta da sub", "tipo": "armatura", "bonus": { "dif": 10, "pv": 25 }, "prezzo": 480, "descrizione": "Gomma nera, aderente. Per metterla ci vuole mezz'ora, per toglierla un'ora." },
-  "occhialini": { "nome": "Occhialini da sub", "tipo": "accessorio", "bonus": { "vel": 2, "mag": 3, "pv": 10 }, "prezzo": 350, "descrizione": "Con questi vedi i pesci anche sott'acqua. E i pesci vedono te." }
+  "occhialini": { "nome": "Occhialini da sub", "tipo": "accessorio", "bonus": { "vel": 2, "mag": 3, "pv": 10 }, "prezzo": 350, "descrizione": "Con questi vedi i pesci anche sott'acqua. E i pesci vedono te." },
+  "lucerna": { "nome": "Lucerna romana", "tipo": "arma", "chi": ["aurora"], "bonus": { "mag": 19, "pe": 14 }, "prezzo": 640, "descrizione": "Una lampada a olio di terracotta, di duemila anni fa. La fiamma di Aurora ci sta dentro benissimo." },
+  "pugio": { "nome": "Pugio", "tipo": "arma", "chi": ["carla"], "bonus": { "att": 15, "vel": 4 }, "prezzo": 640, "descrizione": "Il pugnale dei legionari romani. Carla dice che è «abbastanza silenzioso»." },
+  "pallone_lupa": { "nome": "Pallone della Lupa", "tipo": "arma", "chi": ["antonio"], "bonus": { "att": 16, "vel": 2 }, "prezzo": 640, "descrizione": "Con la Lupa disegnata sopra. Antonio non vuole più darlo a nessuno. Nemmeno in partita." },
+  "corona_alloro": { "nome": "Corona d'alloro", "tipo": "arma", "chi": ["isabella"], "bonus": { "att": 8, "mag": 12 }, "prezzo": 640, "descrizione": "Come quella degli imperatori. Cassatella la porta sulle orecchie e si sente importantissima." },
+  "lorica": { "nome": "Lorica", "tipo": "armatura", "bonus": { "dif": 14, "pv": 35, "vel": -1 }, "prezzo": 720, "descrizione": "L'armatura a lamine dei legionari. Pesa, fa rumore, ma ferma quasi tutto." },
+  "moneta_traiano": { "nome": "Moneta di Traiano", "tipo": "accessorio", "bonus": { "vel": 3, "mag": 3, "pv": 15 }, "prezzo": 520, "descrizione": "Un sesterzio dell'imperatore Traiano, quello del porto esagonale. Porta fortuna ai viaggiatori." }
  }
 }

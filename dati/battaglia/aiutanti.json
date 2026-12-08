@@ -1,5 +1,5 @@
 {
- "_nota": "Aiutanti chiamabili in battaglia quando l'indicatore Aiuto è pieno (caricaNecessaria turni). Si ottengono con il flag 'aiutante:<id>'. potenza: danni = potenza + perLivello x livello medio del gruppo. Contro i boss i danni sono dimezzati e gli stordimenti non funzionano se il boss è ancora 'immune'. Il livello dell'aiutante sale ogni 3 chiamate (+15% di effetto per livello). bersaglio può essere anche 'tutti_alleati' (cura i PV di tutto il gruppo). personaggio: true = è una persona e 'sprite' è l'id del personaggio (dati/personaggi.json); verso = fumetto quando entra. Si scelgono dal menu Gruppo (massimo 2 in battaglia).",
+ "_nota": "Aiutanti chiamabili in battaglia quando l'indicatore Aiuto è pieno (caricaNecessaria turni). Si ottengono con il flag 'aiutante:<id>'. potenza: danni = potenza + perLivello x livello medio del gruppo. Contro i boss i danni sono dimezzati e gli stordimenti non funzionano se il boss è ancora 'immune'. Il livello dell'aiutante sale ogni 3 chiamate (+15% di effetto per livello). bersaglio può essere anche 'tutti_alleati' (cura i PV di tutto il gruppo; con 'stato' dà a tutti uno stato positivo, es. attacco_su). personaggio: true = è una persona e 'sprite' è l'id del personaggio (dati/personaggi.json); verso = fumetto quando entra. Si scelgono dal menu Gruppo (massimo 2 in battaglia).",
  "caricaNecessaria": 4,
  "aiutanti": {
   "sole": {
@@ -60,6 +60,40 @@
    "bersaglio": "tutti_alleati",
    "potenza": 20,
    "perLivello": 4
+  },
+  "zio_peppe": {
+   "nome": "Zio Peppe",
+   "sprite": "zio_peppe",
+   "personaggio": true,
+   "verso": "ZZZ...",
+   "mossa": "Racconto infinito",
+   "descrizione": "Racconta una storia lunghissima: i nemici si addormentano in piedi (stordisce spesso tutti i nemici).",
+   "frase": "Zio Peppe: «Allora, nel 1987...»",
+   "bersaglio": "tutti_nemici",
+   "potenza": 4,
+   "perLivello": 1,
+   "stato": {
+    "id": "stordito",
+    "probabilita": 0.45,
+    "turni": 1
+   }
+  },
+  "zia_sarah": {
+   "nome": "Zia Sarah",
+   "sprite": "zia_sarah",
+   "personaggio": true,
+   "verso": "FORZA!",
+   "mossa": "Grinta della zia",
+   "descrizione": "Fa il tifo per il gruppo: tutti attaccano più forte per qualche turno (attacco su).",
+   "frase": "Zia Sarah: «Su, ragazzi, fategli vedere chi siete!»",
+   "bersaglio": "tutti_alleati",
+   "potenza": 0,
+   "perLivello": 0,
+   "stato": {
+    "id": "attacco_su",
+    "probabilita": 1,
+    "turni": 3
+   }
   }
  }
 }

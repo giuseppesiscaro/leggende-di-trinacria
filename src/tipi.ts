@@ -126,7 +126,7 @@ export interface DefinizioneMappa {
   /** Dialoghi che partono da soli entrando nella mappa (se la condizione è vera). */
   allArrivo?: { condizione: string; dialogo: string }[];
   /** Sfondo delle battaglie in questa mappa. */
-  sfondoBattaglia?: 'sotterranei' | 'piazza' | 'mare';
+  sfondoBattaglia?: 'sotterranei' | 'piazza' | 'mare' | 'rovine';
   /** Musica di sottofondo (vedi dati/musica.json). */
   musica?: string;
 }

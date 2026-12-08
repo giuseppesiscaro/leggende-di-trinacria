@@ -11,6 +11,10 @@
     "testo": "Dove andare con il carretto?"
    },
    {
+    "se": "capitolo3_fine",
+    "vai": "zu_tano_arcile_4"
+   },
+   {
     "scelta": [
      {
       "testo": "A Catania",
@@ -884,8 +888,20 @@
     "testo": "SPLASH. Nunzio fischia. Tutti ridono."
    },
    {
+    "chi": "zia_vale",
+    "testo": "Aspettate, mi è arrivato un messaggio. È zia Sarah, da Fiumicino."
+   },
+   {
+    "chi": "zia_vale",
+    "testo": "Dice che là c'è sabbia rossa dappertutto, e che nel vecchio porto romano le statue si muovono di notte."
+   },
+   {
     "chi": "aurora",
-    "testo": "Scirocco va verso lo Stretto di Messina. Dobbiamo seguirlo."
+    "testo": "Sabbia rossa: è Scirocco! E i Romani scrivevano tutto. Forse là scopriamo chi lo manda e chi fa arrabbiare l'Etna."
+   },
+   {
+    "chi": "carla",
+    "testo": "Allora prendiamo un aereo. Zu Tano ci porta all'aeroporto di Catania."
    },
    {
     "chi": "antonio",
@@ -900,7 +916,7 @@
    },
    {
     "chi": "narratore",
-    "testo": "FINE DEL CAPITOLO 3! Zio Ale e zia Vale ora sono vostri aiutanti. Il viaggio verso lo Stretto di Messina continua nel capitolo 4, nella prossima versione del gioco."
+    "testo": "FINE DEL CAPITOLO 3! Zio Ale e zia Vale ora sono vostri aiutanti. Il capitolo 4 vi aspetta a Fiumicino, vicino a Roma: chiedete a Zu Tano di portarvi all'aeroporto."
    }
   ],
   "zio_ale_spiaggia": [

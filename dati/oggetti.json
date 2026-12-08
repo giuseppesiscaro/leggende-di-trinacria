@@ -39,6 +39,23 @@
       "nome": "Perla di U Purpu",
       "tipo": "chiave",
       "descrizione": "Una perla nera grande come una biglia: il regalo di scuse di U Purpu. È tiepida, e se la giri punta sempre verso nord, verso lo Stretto."
+    },
+    "suppli": {
+      "nome": "Supplì",
+      "tipo": "cura",
+      "valore": 60,
+      "descrizione": "Il cugino romano dell'arancino: riso, sugo e mozzarella che fa il filo come un telefono. Ridà 60 PV."
+    },
+    "maritozzo": {
+      "nome": "Maritozzo",
+      "tipo": "energia",
+      "valore": 60,
+      "descrizione": "Brioche romana ripiena di panna. Ti sporchi il naso, ma ne vale la pena. Ridà 60 PE."
+    },
+    "tessera_mosaico": {
+      "nome": "Tessera di mosaico",
+      "tipo": "chiave",
+      "descrizione": "Un quadratino nero caduto dal mosaico di Porto, con il disegno di un vento. È caldo come la sabbia rossa."
     }
   }
 }

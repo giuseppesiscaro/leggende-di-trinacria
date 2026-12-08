@@ -27,7 +27,7 @@ import type { Mappa } from './Mappa';
 export interface DatiAvvioBattaglia {
   nemici: string[];
   boss?: boolean;
-  sfondo?: 'sotterranei' | 'piazza' | 'mare';
+  sfondo?: 'sotterranei' | 'piazza' | 'mare' | 'rovine';
   /** Copia dello stato prima della battaglia (per "Riprova"). */
   istantanea: string;
 }
@@ -209,6 +209,28 @@ export class ScenaBattaglia extends Phaser.Scene implements Regia {
       }
       g.fillStyle(col('g'), 1).fillEllipse(W / 2, this.yNemici - 2, W - 10, 22);
       g.fillStyle(col('K'), 1).fillEllipse(W / 2, this.yNemici + 2, W - 30, 10);
+    } else if (this.dati.sfondo === 'rovine') {
+      // Rovine romane: cielo, prato, colonne spezzate, un pino a ombrello, terra battuta sotto i nemici
+      const orizzonte = 20 + Math.floor((this.yMsg - 20) * 0.45);
+      g.fillStyle(col('C'), 1).fillRect(0, 20, W, orizzonte - 20);
+      g.fillStyle(col('v'), 1).fillRect(0, orizzonte, W, this.yMsg - orizzonte);
+      g.fillStyle(col('V'), 1);
+      for (let y = orizzonte + 4, r = 0; y < this.yMsg; y += 7, r++) for (let x = (r % 2) * 9; x < W; x += 18) g.fillRect(x, y, 2, 1);
+      // muro di mattoni in lontananza
+      g.fillStyle(col('t'), 1).fillRect(0, orizzonte - 8, 46, 8);
+      g.fillStyle(col('T'), 1).fillRect(0, orizzonte - 5, 46, 1);
+      // colonne (una spezzata)
+      for (const [x, h] of [[W - 40, 30], [W - 24, 18], [52, 24]] as [number, number][]) {
+        g.fillStyle(col('w'), 1).fillRect(x, orizzonte - h, 7, h);
+        g.fillStyle(col('W'), 1).fillRect(x + 5, orizzonte - h, 2, h);
+        g.fillStyle(col('l'), 1).fillRect(x - 1, orizzonte - h - 2, 9, 2);
+      }
+      // pino a ombrello
+      g.fillStyle(col('h'), 1).fillRect(20, orizzonte - 22, 2, 22);
+      g.fillStyle(col('V'), 1).fillEllipse(21, orizzonte - 24, 34, 9);
+      g.fillStyle(col('v'), 1).fillEllipse(20, orizzonte - 25, 28, 6);
+      g.fillStyle(col('y'), 1).fillEllipse(W / 2, this.yNemici - 2, W - 10, 22);
+      g.fillStyle(col('Y'), 1).fillEllipse(W / 2, this.yNemici + 2, W - 30, 10);
     } else {
       // Muro di pietra lavica dei sotterranei
       g.fillStyle(muro, 1).fillRect(0, 20, W, this.yMsg - 20);

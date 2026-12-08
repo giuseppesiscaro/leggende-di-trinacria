@@ -46,7 +46,13 @@ await page.screenshot({ path: `${OUT}/c2-01-trezza.png` });
 // ---- Pescatori, Nedda, sentiero chiuso
 await parla(18, 15, []);
 ok((await salv()).flag.pescatori_parlato, 'Zu Alfio racconta di Polifemo');
-const nedda = await posNpc('nedda');
+// Nedda gironzola: ci si avvicina finché non è davvero accanto, poi le si parla
+let nedda = await posNpc('nedda');
+for (let k = 0; k < 6; k++) {
+  await vai(nedda.x, nedda.y, 1);
+  const qui = await m(); nedda = await posNpc('nedda');
+  if (Math.abs(qui.x - nedda.x) + Math.abs(qui.y - nedda.y) === 1) break;
+}
 await parla(nedda.x, nedda.y, []);
 await vai(4, 0); await tieni('ArrowUp', 500);
 ok((await m()).mappa === 'aci_trezza', 'senza Ciro il sentiero a nord è chiuso');

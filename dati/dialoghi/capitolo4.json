@@ -1,0 +1,949 @@
+{
+ "_nota": "Dialoghi del capitolo 4 (Fiumicino e i Porti di Claudio e Traiano). Spotlight: Isabella (e Cassatella) che svela il mosaico. Momento comico: i controlli in aeroporto e la storia infinita di zio Peppe.",
+ "dialoghi": {
+  "volo_proposta": [
+   {
+    "chi": "zu_tano",
+    "testo": "All'aeroporto? Con Ferrari? Ci vuole un po'. Ma ci arriviamo. Prima o poi."
+   },
+   {
+    "vai": "volo_fiumicino"
+   }
+  ],
+  "volo_fiumicino": [
+   {
+    "se": "arrivati_fiumicino",
+    "vai": "volo_di_nuovo"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Aeroporto di Catania. Il volo per Roma Fiumicino parte tra poco."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Ai controlli di sicurezza, Cassatella passa sotto il metal detector."
+   },
+   {
+    "chi": "narratore",
+    "testo": "BIIIIP! BIIIIP! BIIIIP!"
+   },
+   {
+    "chi": "carla",
+    "testo": "Sono i ferri degli zoccoli. Quattro zoccoli, quattro BIIIP."
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo, non è colpa sua. Ha le scarpe di metallo, come i cavalieri."
+   },
+   {
+    "chi": "aurora",
+    "testo": "Signora, è un unicorno da compagnia. È piccolo. Più o meno."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Cassatella starnutisce una nuvola di brillantini. L'addetta ai controlli decide che è meglio non fare domande."
+   },
+   {
+    "chi": "narratore",
+    "testo": "In volo. Dal finestrino si vede l'Etna. Fuma ancora, e il fumo è rossastro."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Stiamo andando a Roma! A ROMA! Forse vedo lo stadio dall'aereo!"
+   },
+   {
+    "chi": "carla",
+    "testo": "Antonio, atterriamo a Fiumicino. È vicino a Roma, ma non è lo stadio."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Vicino è già abbastanza. FORZA ROMA!"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Tutto l'aereo si gira a guardarlo. Metà applaude, metà no."
+   },
+   {
+    "evento": "viaggio:fiumicino:9:4:giu"
+   }
+  ],
+  "volo_di_nuovo": [
+   {
+    "chi": "narratore",
+    "testo": "Di nuovo in volo verso Fiumicino. Cassatella ormai conosce il metal detector: ci passa saltando."
+   },
+   {
+    "evento": "viaggio:fiumicino:9:4:giu"
+   }
+  ],
+  "zu_tano_arcile_4": [
+   {
+    "scelta": [
+     {
+      "testo": "A Catania",
+      "vai": "zu_tano_va_catania"
+     },
+     {
+      "testo": "Ad Aci Trezza",
+      "vai": "zu_tano_va_trezza"
+     },
+     {
+      "testo": "All'aeroporto (Roma)",
+      "vai": "volo_proposta"
+     },
+     {
+      "testo": "Restiamo qui",
+      "vai": "zu_tano_resta"
+     }
+    ]
+   }
+  ],
+  "zu_tano_viaggio_4": [
+   {
+    "scelta": [
+     {
+      "testo": "Ad Arcile",
+      "vai": "zu_tano_va_arcile"
+     },
+     {
+      "testo": "A Catania",
+      "vai": "zu_tano_parti"
+     },
+     {
+      "testo": "All'aeroporto (Roma)",
+      "vai": "volo_proposta"
+     },
+     {
+      "testo": "Restiamo qui",
+      "vai": "zu_tano_resta"
+     }
+    ]
+   }
+  ],
+  "liotru_capitolo4": [
+   {
+    "se": "arrivati_fiumicino",
+    "vai": "liotru_capitolo4_ancora"
+   },
+   {
+    "chi": "liotru",
+    "testo": "Picciotti, ascoltate. Ho parlato con il vento buono, quello di maestrale.",
+    "glossa": [
+     "picciotti"
+    ]
+   },
+   {
+    "chi": "liotru",
+    "testo": "Dice che Scirocco non agisce da solo. Qualcuno, sotto l'Etna, lo manda in giro. Ma chi sia... nessuno se lo ricorda più."
+   },
+   {
+    "chi": "liotru",
+    "testo": "Solo i Romani lo avevano scritto. Vicino a Roma, a Fiumicino, ci sono i resti del loro grande porto. E la sabbia rossa di Scirocco è arrivata fin lì."
+   },
+   {
+    "chi": "aurora",
+    "testo": "Allora andiamo a Fiumicino! Zio Peppe e zia Sarah abitano proprio lì!"
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo, prendiamo l'aereo? Cassatella non ha mai volato. Cioè, non con un aereo."
+   },
+   {
+    "vai": "liotru_capitolo4_ancora"
+   }
+  ],
+  "liotru_capitolo4_ancora": [
+   {
+    "chi": "liotru",
+    "testo": "Zu Tano vi porta dove volete. Anche all'aeroporto, se Ferrari è d'accordo.",
+    "glossa": [
+     "zu"
+    ]
+   },
+   {
+    "scelta": [
+     {
+      "testo": "All'aeroporto (Roma)",
+      "vai": "volo_proposta"
+     },
+     {
+      "testo": "Ad Arcile",
+      "vai": "zu_tano_va_arcile"
+     },
+     {
+      "testo": "Ad Aci Trezza",
+      "vai": "liotru_parti"
+     },
+     {
+      "testo": "Restiamo qui",
+      "vai": "liotru_aspetta"
+     }
+    ]
+   }
+  ],
+  "fiumicino_arrivo": [
+   {
+    "imposta": "arrivati_fiumicino"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Fiumicino. L'aereo si ferma sulla pista. In fondo, vicino al canale, due persone sbracciano come matte."
+   },
+   {
+    "chi": "zia_sarah",
+    "testo": "Ragazziii! Siete arrivati! Fatevi abbracciare! Tutti! Anche l'unicorno!"
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo! Zia Sarah!"
+   },
+   {
+    "chi": "zio_peppe",
+    "testo": "Eccoli, gli eroi della Sicilia. Sapete, questo mi ricorda una storia. Allora, nel 1987..."
+   },
+   {
+    "chi": "zia_sarah",
+    "testo": "Peppe. No. Non adesso."
+   },
+   {
+    "chi": "zio_peppe",
+    "testo": "Ma è corta!"
+   },
+   {
+    "chi": "zia_sarah",
+    "testo": "Non è mai corta."
+   },
+   {
+    "chi": "aurora",
+    "testo": "Zia, U Liotru dice che nei resti del porto romano c'è scritto chi sta mandando Scirocco in giro."
+   },
+   {
+    "chi": "zia_sarah",
+    "testo": "Il porto di Claudio e Traiano! È qui dietro, a sud del paese. Ma da tre giorni succedono cose strane."
+   },
+   {
+    "chi": "zia_sarah",
+    "testo": "È arrivata la sabbia rossa. Dappertutto. E Sor Settimio, il custode, giura che di notte le statue camminano."
+   },
+   {
+    "chi": "zio_peppe",
+    "testo": "E le anfore. Ho visto un'anfora attraversare la strada. Sulle strisce, almeno."
+   },
+   {
+    "chi": "carla",
+    "testo": "Allora dobbiamo entrarci. Stasera, prima che faccia buio."
+   },
+   {
+    "chi": "zia_sarah",
+    "testo": "Da soli? Neanche per sogno. Veniamo con voi."
+   },
+   {
+    "chi": "zio_peppe",
+    "testo": "Io racconto le storie. Funzionano meglio di una ninna nanna, lo dicono tutti."
+   },
+   {
+    "imposta": "aiutante:zio_peppe"
+   },
+   {
+    "imposta": "aiutante:zia_sarah"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Zio Peppe e zia Sarah sono con voi! In battaglia zio Peppe fa il Racconto infinito (i nemici si addormentano) e zia Sarah la Grinta della zia (tutti attaccano più forte)."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Ora in battaglia vengono loro due. Puoi cambiare gli aiutanti dal menu Gruppo."
+   },
+   {
+    "chi": "zia_sarah",
+    "testo": "Prima, però, parlate con Sor Settimio: ha lui le chiavi del cancello. Lo trovate in fondo alla strada, verso il parco."
+   }
+  ],
+  "zio_peppe": [
+   {
+    "se": "capitolo4_fine",
+    "vai": "zio_peppe_fine"
+   },
+   {
+    "chi": "zio_peppe",
+    "testo": "Allora, nel 1987 ero alla stazione. Il treno era in ritardo. Allora mi siedo. E vicino a me c'era un signore con un cappello..."
+   },
+   {
+    "chi": "antonio",
+    "testo": "..."
+   },
+   {
+    "chi": "zio_peppe",
+    "testo": "...un cappello verde. No, blu. No, aspetta..."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Antonio si è addormentato in piedi. Ora capite come funziona il Racconto infinito."
+   }
+  ],
+  "zio_peppe_fine": [
+   {
+    "chi": "zio_peppe",
+    "testo": "Ve l'ho mai raccontata quella del 1987?"
+   },
+   {
+    "chi": "carla",
+    "testo": "Sì. Tre volte."
+   },
+   {
+    "chi": "zio_peppe",
+    "testo": "E com'è finita?"
+   },
+   {
+    "chi": "carla",
+    "testo": "Non è mai finita."
+   }
+  ],
+  "zia_sarah": [
+   {
+    "se": "capitolo4_fine",
+    "vai": "zia_sarah_fine"
+   },
+   {
+    "se": "mosaico_svelato",
+    "vai": "zia_sarah_mosaico"
+   },
+   {
+    "se": "permesso_custode",
+    "vai": "zia_sarah_parco"
+   },
+   {
+    "chi": "zia_sarah",
+    "testo": "Sor Settimio è in fondo alla strada, vicino al cancello del parco. Se vi dà il permesso, entriamo."
+   },
+   {
+    "chi": "zia_sarah",
+    "testo": "E se avete fame, Sora Nina al bar fa i supplì migliori di Fiumicino. Il supplì è come un arancino, ma romano."
+   },
+   {
+    "chi": "antonio",
+    "testo": "L'arancino è più buono."
+   },
+   {
+    "chi": "zia_sarah",
+    "testo": "Questo non dirlo a Sora Nina."
+   }
+  ],
+  "zia_sarah_parco": [
+   {
+    "chi": "zia_sarah",
+    "testo": "Il cancello è aperto. Seguite la strada sterrata a sud. Restiamo vicini!"
+   }
+  ],
+  "zia_sarah_mosaico": [
+   {
+    "chi": "zia_sarah",
+    "testo": "Tifeo, sotto l'Etna... Chi l'avrebbe detto. Torniamo in paese, Sora Nina ci aspetta."
+   }
+  ],
+  "zia_sarah_fine": [
+   {
+    "chi": "zia_sarah",
+    "testo": "Quando andate allo Stretto, mi raccomando: giubbotto, merenda e niente tuffi a bomba. Ho sentito di zio Ale."
+   }
+  ],
+  "sora_nina": [
+   {
+    "chi": "sora_nina",
+    "testo": "Ciao, ragazzi! Supplì caldi e maritozzi con la panna, appena fatti!"
+   },
+   {
+    "evento": "negozio:bar_fiumicino"
+   },
+   {
+    "chi": "sora_nina",
+    "testo": "Tornate quando volete. Il forno è sempre acceso."
+   }
+  ],
+  "livia": [
+   {
+    "se": "mosaico_svelato",
+    "vai": "livia_mosaico"
+   },
+   {
+    "chi": "livia",
+    "testo": "Ciao! Sono Livia, archeologa. Studio il porto romano qui dietro."
+   },
+   {
+    "chi": "livia",
+    "testo": "Lo fece costruire l'imperatore Claudio, perché Roma aveva bisogno di grano, e il grano arrivava dal mare. Anche dalla Sicilia!"
+   },
+   {
+    "chi": "livia",
+    "testo": "Poi l'imperatore Traiano ci aggiunse un bacino a forma di esagono: sei lati, e le navi ormeggiate tutt'intorno."
+   },
+   {
+    "chi": "livia",
+    "testo": "E sapete come fecero il faro? Affondarono una nave gigante, quella che aveva portato un obelisco dall'Egitto, e ci costruirono sopra. Lo racconta Plinio, uno scrittore romano."
+   },
+   {
+    "chi": "carla",
+    "testo": "Un faro sopra una nave affondata. Geniale."
+   },
+   {
+    "chi": "livia",
+    "testo": "Oggi il mare è più lontano: il Tevere ha portato tanta sabbia e la costa si è spostata. Ma il lago esagonale c'è ancora!"
+   },
+   {
+    "chi": "livia",
+    "testo": "Però... quella sabbia rossa non è del Tevere. È arrivata con il vento caldo, tre giorni fa. E da allora nel parco non ci entra più nessuno."
+   }
+  ],
+  "livia_mosaico": [
+   {
+    "chi": "livia",
+    "testo": "Un mosaico con Tifeo? Qui? Devo assolutamente vederlo! Domani porto tutti i colleghi."
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo, portali piano. Il centurione sta dormendo."
+   }
+  ],
+  "sor_settimio": [
+   {
+    "se": "permesso_custode",
+    "vai": "sor_settimio_dopo"
+   },
+   {
+    "se": "!arrivati_fiumicino",
+    "vai": "sor_settimio_dopo"
+   },
+   {
+    "chi": "sor_settimio",
+    "testo": "Volete entrare nel parco? Io? Ad aprirvi? Adesso?"
+   },
+   {
+    "chi": "sor_settimio",
+    "testo": "Sentite, sono quarant'anni che faccio il custode. Le statue sono sempre state ferme. Ferme! È il loro lavoro!"
+   },
+   {
+    "chi": "sor_settimio",
+    "testo": "Poi è arrivato quel vento rosso. E l'altra notte il centurione di bronzo mi ha detto: «Alt! Chi va là?»"
+   },
+   {
+    "chi": "sor_settimio",
+    "testo": "Io ho detto: «Settimio, il custode». E lui: «Nessuno passa». A casa mia! Cioè, al lavoro mio!"
+   },
+   {
+    "chi": "zia_sarah",
+    "testo": "Settimio, questi ragazzi hanno già sistemato un ciclope e un polpo gigante."
+   },
+   {
+    "chi": "sor_settimio",
+    "testo": "...Un ciclope? Vero?"
+   },
+   {
+    "chi": "antonio",
+    "testo": "Ora è buono. Fa il formaggio."
+   },
+   {
+    "chi": "sor_settimio",
+    "testo": "E va bene. Il cancello è aperto. Ma io resto qui. Qualcuno deve pur fare la guardia... alla guardiola."
+   },
+   {
+    "imposta": "permesso_custode"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Il cancello del parco archeologico è aperto! È in fondo alla strada sterrata, a sud."
+   }
+  ],
+  "sor_settimio_dopo": [
+   {
+    "se": "capitolo4_fine",
+    "vai": "sor_settimio_fine"
+   },
+   {
+    "chi": "sor_settimio",
+    "testo": "Io resto qui. Se vedete il centurione, ditegli che il custode lo saluta. Da lontano."
+   }
+  ],
+  "sor_settimio_fine": [
+   {
+    "chi": "sor_settimio",
+    "testo": "Il centurione è tornato al suo posto. Fermo. Come una brava statua. Grazie, ragazzi!"
+   }
+  ],
+  "pilota": [
+   {
+    "se": "!arrivati_fiumicino",
+    "vai": "pilota_benvenuti"
+   },
+   {
+    "chi": "pilota",
+    "testo": "Il volo per Catania è pronto quando volete. L'unicorno viaggia gratis: nessuno sa come fargli il biglietto."
+   },
+   {
+    "scelta": [
+     {
+      "testo": "Torniamo a Catania",
+      "vai": "volo_catania"
+     },
+     {
+      "testo": "Restiamo qui",
+      "vai": "pilota_resta"
+     }
+    ]
+   }
+  ],
+  "pilota_benvenuti": [
+   {
+    "chi": "pilota",
+    "testo": "Benvenuti a Fiumicino!"
+   }
+  ],
+  "pilota_resta": [
+   {
+    "chi": "pilota",
+    "testo": "Va bene. Io intanto lucido i finestrini."
+   }
+  ],
+  "volo_catania": [
+   {
+    "chi": "narratore",
+    "testo": "L'aereo decolla verso la Sicilia. Cassatella guarda le nuvole e prova a mangiarne una."
+   },
+   {
+    "evento": "viaggio:catania:12:16:su"
+   }
+  ],
+  "porta_fiumicino": [
+   {
+    "chi": "narratore",
+    "testo": "La porta è chiusa. Da dentro si sente una radio: stanno trasmettendo la partita."
+   }
+  ],
+  "aereo_fiumicino": [
+   {
+    "chi": "narratore",
+    "testo": "L'aereo che vi ha portato qui. Cassatella lo guarda con molto sospetto."
+   }
+  ],
+  "pantegane": [
+   {
+    "chi": "narratore",
+    "testo": "Due topi grossi come gatti sbucano dalla banchina, tutti coperti di sabbia rossa."
+   },
+   {
+    "chi": "zia_sarah",
+    "testo": "Le pantegane del canale! Di solito scappano. Questa sabbia le ha fatte diventare cattive!"
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo, sono solo topini arrabbiati."
+   }
+  ],
+  "porto_arrivo": [
+   {
+    "imposta": "porto_visto"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Il parco archeologico dei porti di Claudio e Traiano. Muri di mattoni rossi, colonne, pini. E sabbia rossa dappertutto."
+   },
+   {
+    "chi": "zia_sarah",
+    "testo": "Qui duemila anni fa arrivavano le navi da tutto il Mediterraneo. Il grano per Roma passava da qui."
+   },
+   {
+    "chi": "aurora",
+    "testo": "Questa sabbia... è la stessa che si porta dietro Scirocco. È passato di qua."
+   },
+   {
+    "chi": "carla",
+    "testo": "Guardate laggiù. Quelle anfore si sono mosse."
+   },
+   {
+    "chi": "zio_peppe",
+    "testo": "Ve l'avevo detto. Sulle strisce, però."
+   }
+  ],
+  "porto_ingresso": [
+   {
+    "chi": "narratore",
+    "testo": "Due anfore e una pantegana bloccano il sentiero. Le anfore fanno «toc toc» saltellando."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Un'anfora che saltella. Ora ho visto tutto."
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo, attento: sono di coccio, se cadono si fanno male. E fanno male anche a te."
+   }
+  ],
+  "lago_esagonale": [
+   {
+    "se": "lago_visto",
+    "vai": "lago_esagonale_2"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Il lago a forma di esagono: è il bacino del porto di Traiano. Sei lati, tutti uguali."
+   },
+   {
+    "chi": "zia_sarah",
+    "testo": "Una volta qui c'erano le navi, ormeggiate tutt'intorno. Oggi ci sono le anatre."
+   },
+   {
+    "chi": "antonio",
+    "testo": "E l'esagono perché?"
+   },
+   {
+    "chi": "carla",
+    "testo": "Perché così le navi si mettevano su tutti i lati, e c'era posto per tante."
+   },
+   {
+    "chi": "zia_sarah",
+    "testo": "Brava, Carla. Proprio così."
+   },
+   {
+    "imposta": "lago_visto"
+   }
+  ],
+  "lago_esagonale_2": [
+   {
+    "chi": "narratore",
+    "testo": "Il bacino esagonale di Traiano. Un'anatra vi guarda, poi torna a fare l'anatra."
+   }
+  ],
+  "fontana_porto": [
+   {
+    "chi": "narratore",
+    "testo": "Una vecchia fontana romana. L'acqua scorre ancora, freschissima. Zia Sarah ci bagna un fazzoletto e lo passa a tutti."
+   },
+   {
+    "cura": true
+   },
+   {
+    "chi": "narratore",
+    "testo": "PV e PE al massimo! Puoi tornare qui quando vuoi."
+   }
+  ],
+  "porto_legione": [
+   {
+    "chi": "legionario",
+    "testo": "ALT! Chi va là? Nessuno passa! Ordine del centurione!"
+   },
+   {
+    "chi": "antonio",
+    "testo": "Ehi, voi siete romani, no? Allora... FORZA ROMA!"
+   },
+   {
+    "chi": "narratore",
+    "testo": "I legionari si fermano. Si guardano. Alzano lo scudo in alto."
+   },
+   {
+    "chi": "legionario",
+    "testo": "...FORZA ROMA!"
+   },
+   {
+    "chi": "antonio",
+    "testo": "Visto? Siamo amici. Ora ci fate passare?"
+   },
+   {
+    "chi": "legionario",
+    "testo": "No. Ordine del centurione. Però FORZA ROMA."
+   },
+   {
+    "chi": "carla",
+    "testo": "Ci hai provato."
+   }
+  ],
+  "centurione_prima": [
+   {
+    "chi": "narratore",
+    "testo": "In cima alla scala, davanti alla sala del mosaico, c'è una statua di bronzo grande il doppio di zio Peppe. Gli occhi brillano di rosso."
+   },
+   {
+    "chi": "centurione",
+    "testo": "FERMI! Io sono il Centurione. Il Signore dei Venti mi ha svegliato e mi ha dato un ordine: nessuno deve vedere il mosaico."
+   },
+   {
+    "chi": "aurora",
+    "testo": "Il Signore dei Venti? Chi è?"
+   },
+   {
+    "chi": "centurione",
+    "testo": "Il suo nome è scritto lì dentro. Per questo nessuno deve entrare."
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo, sei tutto pieno di sabbia. Non ti prude?"
+   },
+   {
+    "chi": "centurione",
+    "testo": "...Un po'. MA ORA BASTA PARLARE! TESTUGGINE!"
+   }
+  ],
+  "centurione_dopo": [
+   {
+    "chi": "narratore",
+    "testo": "La sabbia rossa scivola via dal bronzo. Gli occhi del Centurione tornano scuri e tranquilli."
+   },
+   {
+    "chi": "centurione",
+    "testo": "Ahhh... Che sollievo. Era come avere la sabbia nei sandali. Per tre giorni."
+   },
+   {
+    "chi": "centurione",
+    "testo": "Mi dispiace, ragazzi. Il vento caldo mi ha preso la testa. Io sono una statua: il mio lavoro è stare fermo e fare bella figura."
+   },
+   {
+    "chi": "centurione",
+    "testo": "Il mosaico che volete è nella sala. Ma il vento l'ha coperto di sabbia rossa, così nessuno può leggerlo."
+   },
+   {
+    "chi": "zio_peppe",
+    "testo": "Bravo centurione. Sai, questo mi ricorda il 1987..."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Il centurione torna al suo posto e si mette sull'attenti. Fermissimo. Forse per non sentire la storia."
+   },
+   {
+    "imposta": "centurione_sconfitto"
+   }
+  ],
+  "mosaico": [
+   {
+    "se": "mosaico_svelato",
+    "vai": "mosaico_dopo"
+   },
+   {
+    "chi": "narratore",
+    "testo": "Un grande mosaico sul pavimento, tutto coperto da uno strato di sabbia rossa. Non si vede niente."
+   },
+   {
+    "chi": "carla",
+    "testo": "Dobbiamo togliere la sabbia. Ma come?"
+   },
+   {
+    "vai": "mosaico_scelta"
+   }
+  ],
+  "mosaico_scelta": [
+   {
+    "scelta": [
+     {
+      "testo": "Antonio soffia forte",
+      "vai": "mosaico_soffio"
+     },
+     {
+      "testo": "Carla spazza con le mani",
+      "vai": "mosaico_mani"
+     },
+     {
+      "testo": "Isabella chiede a Cassatella",
+      "vai": "mosaico_cassatella"
+     }
+    ]
+   }
+  ],
+  "mosaico_soffio": [
+   {
+    "chi": "narratore",
+    "testo": "Antonio prende un respiro enorme e soffia. FFFFFFFF!"
+   },
+   {
+    "chi": "narratore",
+    "testo": "La sabbia si alza in una nuvola rossa... e torna giù. Tutta. In faccia ad Antonio."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Pfff. Ho la sabbia anche nelle orecchie. Forza Roma comunque."
+   },
+   {
+    "vai": "mosaico_scelta"
+   }
+  ],
+  "mosaico_mani": [
+   {
+    "chi": "narratore",
+    "testo": "Carla comincia a spazzare con le mani. Una tessera. Due tessere. Tre tessere."
+   },
+   {
+    "chi": "carla",
+    "testo": "Il mosaico è di... circa cinquantamila tessere. Ci metto fino a Natale."
+   },
+   {
+    "vai": "mosaico_scelta"
+   }
+  ],
+  "mosaico_cassatella": [
+   {
+    "chi": "isabella",
+    "testo": "Amo, ci pensi tu? Una bella scrollata, come dopo il bagno."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Cassatella scuote la criniera. Poi la coda. Poi starnutisce una nuvola di brillantini. ETCIÙ!"
+   },
+   {
+    "chi": "narratore",
+    "testo": "I brillantini spazzano via tutta la sabbia. Il mosaico brilla come nuovo."
+   },
+   {
+    "chi": "isabella",
+    "testo": "Brava, amo. Sei la più brava di tutti."
+   },
+   {
+    "imposta": "mosaico_svelato"
+   },
+   {
+    "vai": "mosaico_lettura"
+   }
+  ],
+  "mosaico_lettura": [
+   {
+    "chi": "narratore",
+    "testo": "Il mosaico mostra un gigante con le gambe di serpente, schiacciato sotto una montagna che sputa fuoco. Dalla sua bocca escono venti di tutti i colori."
+   },
+   {
+    "chi": "zia_sarah",
+    "testo": "Lo conosco. Nei miti greci è Tifeo, un gigante terribile. Zeus lo sconfisse e lo imprigionò sotto una montagna... sotto l'Etna."
+   },
+   {
+    "chi": "aurora",
+    "testo": "Sotto l'Etna? Allora è lui! Il terremoto, il fumo rosso..."
+   },
+   {
+    "chi": "zia_sarah",
+    "testo": "E guardate qui: dalla bocca escono i venti. Il poeta Esiodo racconta che da Tifeo nascono i venti cattivi, quelli che portano le tempeste."
+   },
+   {
+    "chi": "carla",
+    "testo": "Scirocco è uno dei suoi venti. Lo manda Tifeo, per liberarsi."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Quindi il colpevole è un gigante con le gambe di serpente che vive sotto un vulcano. Perfetto. Proprio facile."
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo, noi abbiamo un unicorno."
+   },
+   {
+    "chi": "zia_sarah",
+    "testo": "C'è un'ultima tessera staccata, qui nell'angolo. Ha la forma di una piccola rosa dei venti. Prendetela voi."
+   },
+   {
+    "dai": "tessera_mosaico",
+    "quantita": 1
+   },
+   {
+    "chi": "aurora",
+    "testo": "La perla di U Purpu punta a nord, verso lo Stretto di Messina. Scirocco è andato lì."
+   },
+   {
+    "chi": "zio_peppe",
+    "testo": "E se Tifeo è il padre dei venti cattivi... prima o poi dovremo cercare chi comanda quelli buoni."
+   },
+   {
+    "chi": "zia_sarah",
+    "testo": "Eolo, il re dei venti. Abita alle Isole Eolie. Ma un passo alla volta."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Avete scoperto chi c'è dietro Scirocco! Tornate a Fiumicino: Sora Nina vi aspetta per festeggiare."
+   }
+  ],
+  "mosaico_dopo": [
+   {
+    "chi": "narratore",
+    "testo": "Il mosaico di Tifeo, il gigante sotto l'Etna. I venti escono dalla sua bocca come nastri colorati."
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo, è brutto ma è fatto bene."
+   }
+  ],
+  "fiumicino_festa": [
+   {
+    "se": "capitolo4_fine",
+    "fine": true
+   },
+   {
+    "chi": "narratore",
+    "testo": "Al bar di Sora Nina c'è mezza Fiumicino. Sor Settimio è uscito dalla guardiola. Livia sta già chiamando i colleghi."
+   },
+   {
+    "chi": "sora_nina",
+    "testo": "Avete rimesso a posto il centurione! Questi sono per voi, offre la casa."
+   },
+   {
+    "dai": "tari",
+    "quantita": 250
+   },
+   {
+    "dai": "suppli",
+    "quantita": 2
+   },
+   {
+    "dai": "maritozzo",
+    "quantita": 2
+   },
+   {
+    "chi": "sor_settimio",
+    "testo": "Sono andato a controllare. Le statue sono tutte ferme. Ferme! Che bellezza."
+   },
+   {
+    "chi": "antonio",
+    "testo": "Sora Nina, il supplì è buonissimo. Ma l'arancino è più buono."
+   },
+   {
+    "chi": "sora_nina",
+    "testo": "Ripetilo e il maritozzo te lo scordi."
+   },
+   {
+    "chi": "antonio",
+    "testo": "...Il supplì è buonissimo."
+   },
+   {
+    "chi": "zio_peppe",
+    "testo": "Questa festa mi ricorda il 1987. Allora: ero alla stazione..."
+   },
+   {
+    "chi": "zia_sarah",
+    "testo": "Peppe."
+   },
+   {
+    "chi": "zio_peppe",
+    "testo": "...e ho perso il treno. FINE."
+   },
+   {
+    "chi": "narratore",
+    "testo": "Silenzio. Poi un applauso fortissimo: dopo trentanove anni, la storia del 1987 è finita."
+   },
+   {
+    "chi": "isabella",
+    "testo": "Amo, bravissimo! Era bellissima!"
+   },
+   {
+    "chi": "aurora",
+    "testo": "Adesso sappiamo chi è il colpevole: Tifeo. E Scirocco è il suo messaggero."
+   },
+   {
+    "chi": "carla",
+    "testo": "Prossima fermata: lo Stretto di Messina."
+   },
+   {
+    "chi": "zia_sarah",
+    "testo": "Noi veniamo con voi. Qualcuno deve tenervi d'occhio. E qualcuno deve addormentare i nemici."
+   },
+   {
+    "imposta": "capitolo4_fine"
+   },
+   {
+    "chi": "narratore",
+    "testo": "FINE DEL CAPITOLO 4! Zio Peppe e zia Sarah ora sono vostri aiutanti. Il pilota vi riporta a Catania quando volete. Il viaggio verso lo Stretto di Messina continua nel capitolo 5, nella prossima versione del gioco."
+   }
+  ]
+ }
+}

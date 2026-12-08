@@ -42,22 +42,22 @@ export function creaBot(page, ok, OUT) {
         if (v.includes('Riprova la battaglia')) { i = v.indexOf('Riprova la battaglia'); B.sconfitte++; }
         else if (v[0] === 'Attacca') {
           const chi = (msg.match(/Tocca a (\S+)!/) || [])[1];
-          if (B.chi !== chi || B.turno !== s.motore.turno) B.saltaCura = false; // nuovo turno: si può riprovare a curare
+          if (B.chi !== chi || B.turno !== s.motore.turno) { B.saltaCura = false; B.saltaAbilita = false; } // nuovo turno: si può riprovare a curare
           B.chi = chi; B.turno = s.motore.turno;
           if (chi === 'Isabella' && (ko.length || basso.length) && !B.saltaCura) { B.piano = 'cura'; i = 1; }
           else if (!dis[4]) { B.piano = 'aiuto'; i = 4; }
           else if (basso.length && !dis[2] && chi !== 'Isabella') { B.piano = 'oggetto'; i = 2; }
-          else if (chi !== 'Isabella' && s.motore.attivo?.pe >= 4) { B.piano = 'abilita'; i = 1; }
+          else if (chi !== 'Isabella' && s.motore.attivo?.pe >= 4 && !B.saltaAbilita) { B.piano = 'abilita'; i = 1; }
           else { B.piano = 'attacco'; i = 0; }
         } else if (B.piano === 'abilita' && v.includes('< Indietro') && !v.includes(E[0].nome)) {
           const pref = ['Pioggia di lapilli', 'Fiammata', 'Tiro a giro', 'Colpo furtivo'].find((n) => usabile(n));
-          if (pref) { i = v.indexOf(pref); B.piano = 'bersaglio'; } else { B.piano = 'attacco'; i = v.length - 1; }
+          if (pref) { i = v.indexOf(pref); B.piano = 'bersaglio'; } else { B.piano = 'attacco'; B.saltaAbilita = true; i = v.length - 1; }
         } else if (B.piano === 'cura' && v.includes('Corno curativo')) {
           B.cura = ko.length && usabile('Soffio vitale') ? 'Soffio vitale' : basso.length >= 2 && usabile('Arcobaleno') ? 'Arcobaleno' : 'Corno curativo';
           i = v.indexOf(B.cura);
           if (dis[i]) { B.piano = 'attacco'; B.saltaCura = true; i = v.length - 1; }
-        } else if (B.piano === 'oggetto' && v.some((x) => /Arancino|Cannolo/.test(x))) {
-          i = v.findIndex((x) => /Cannolo|Arancino/.test(x));
+        } else if (B.piano === 'oggetto' && v.some((x) => /Arancino|Cannolo|Supplì/.test(x))) {
+          i = v.findIndex((x) => /Cannolo|Supplì|Arancino/.test(x));
         } else if (B.piano === 'cura' || B.piano === 'oggetto') {
           const t = B.piano === 'cura' && B.cura === 'Soffio vitale' ? ko[0] : basso[0];
           i = Math.max(0, t ? v.indexOf(t.nome) : 0);
