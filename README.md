@@ -1,5 +1,27 @@
 # Le Leggende di Trinacria
 
+> **Ramo `nuova-versione` — prototipo azione (fase 0).** Su questo ramo la pagina del gioco apre il **prototipo
+> in tempo reale** (stile action a stanze, ispirato a Soul Knight, tutto disegnato da zero). La versione a turni
+> resta su `main` ed è quella pubblicata. Il codice del gioco a turni è ancora qui (`src/main.ts` e scene), ma non viene avviato.
+>
+> **Il prototipo**: una sala del Porto di Traiano da ripulire da tre ondate di nemici (pantegane, anfore che sparano cocci,
+> legionari col pilum e, alla fine, il Centurione). Poi si apre il forziere e si esce dal cancello.
+> - **Due cugini in campo**: uno lo guidi tu, l'altro lo guida il computer. Tocca un ritratto in alto per guidare quel cugino
+>   (se non era in campo, prende il posto del tuo).
+> - **Pollice sinistro**: joystick (compare dove appoggi il dito). **Pollice destro**: tieni premuto per attaccare, la mira è automatica.
+> - **Tasto arancio**: abilità (costa energia; le gocce blu la ricaricano). **AIUTO**: zio Peppe grida "Forza Roma!" e stordisce tutti (ricarica 25 s).
+> - Aurora: palla di fuoco che esplode, *Pioggia di lapilli*. Carla: fionda veloce, *Scatto furtivo* (4 colpi critici).
+>   Antonio: pallone che rimbalza, *Windmill* (gira e respinge i proiettili). Isabella su Cassatella: scintille che attraversano, *Corno curativo*.
+> - Vita, scudo (si ricarica se non vieni colpito per 3 secondi) ed energia in alto a sinistra. Se cade un cugino si rialza a fine ondata;
+>   se cadono tutti e due si riprova la stanza.
+> - Sul computer: WASD/frecce, J o spazio per attaccare, K abilità, L aiuto, 1-4 per scegliere il cugino, ESC pausa.
+>
+> Le regole (danni, vita, ondate, difficoltà) sono tutte in cima a `src/azione/ScenaStanza.ts`; sprite in `src/azione/sprite.ts`,
+> pianta della stanza in `src/azione/stanza.ts`, interfaccia in `src/azione/Hud.ts`.
+> Prove automatiche (con l'anteprima avviata): `node strumenti/prova-azione.mjs normale` (il pilota automatico gioca la stanza)
+> e `node strumenti/prova-azione-tocchi.mjs` (joystick e attacco insieme, abilità, cambio cugino, pausa).
+> Le prove del gioco a turni (`prova-capitolo*.mjs`) funzionano solo su `main`.
+
 RPG a turni in pixel art, ambientato in una Sicilia fantasy, da giocare sul telefono.
 È una PWA: si installa sulla schermata Home e funziona anche offline.
 

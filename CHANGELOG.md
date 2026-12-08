@@ -2,6 +2,20 @@
 
 Tutte le modifiche rilevanti al gioco, dalla più recente.
 
+
+## [Prototipo azione, fase 0] — ramo `nuova-versione`, 2026-12-08
+
+Prima prova del gioco rifatto in tempo reale (stile action a stanze, ispirato a Soul Knight; nessun asset copiato).
+Non sostituisce la versione 0.6: serve a far provare ai ragazzi se il nuovo modo di giocare è divertente.
+
+- Schermo verticale 216 pixel di larghezza, scala a numero intero (pixel nitidi), fascia alta per le informazioni e fascia bassa per i comandi.
+- Una sala del Porto di Traiano (pavimento di travertino, mosaico, muri di mattoni romani in vista 3/4, colonne, bracieri, casse e vasi da rompere).
+- Due cugini in campo (uno guidato dal computer), cambio toccando i ritratti; armi e abilità diverse per Aurora, Carla, Antonio e Isabella su Cassatella.
+- Tasto Aiuto con zio Peppe; mira automatica; vita, scudo che si ricarica, energia.
+- Nemici: pantegane, anfore che sparano cocci, legionari col pilum, Centurione (ventaglio di pilum e carica). Tre ondate, tre difficoltà.
+- Forziere e cancello a stanza ripulita, riepilogo finale; se cadono tutti e due i cugini si riprova la stanza.
+- Prove automatiche: pilota automatico che gioca la stanza in tutte le difficoltà, prova dei comandi a tocco con due dita.
+
 ## [0.6.0] - 2026-12-07 - Capitolo 4: Fiumicino
 
 ### Aggiunto
