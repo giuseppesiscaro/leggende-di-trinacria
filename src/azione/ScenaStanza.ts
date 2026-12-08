@@ -1,6 +1,6 @@
 // Prototipo "azione" (fase 0): una stanza del Porto di Traiano da ripulire in tempo reale.
-// Due cugini in campo: uno lo guidi tu, l'altro lo guida il computer. Tre ondate di nemici,
-// poi il forziere e il cancello che si apre. L'interfaccia (HUD e comandi) è nella scena "Hud".
+// Si sceglie un cugino all'inizio; col tasto Aiuto si chiama per qualche secondo un altro cugino,
+// guidato dal computer. Tre ondate di nemici, poi il forziere e il cancello che si apre. L'interfaccia (HUD e comandi) è nella scena "Hud".
 import Phaser from 'phaser';
 import { testo, type NomeFont } from '../grafica/font';
 import { audio, type Effetto } from '../sistemi/audio';
@@ -25,11 +25,12 @@ interface DefArma {
   perfora?: boolean; // la scintilla di Isabella attraversa i nemici
   esplode?: number; // raggio dell'esplosione della palla di fuoco
   impugnata?: string; // arma disegnata in mano (si gira verso il bersaglio)
+  mischia?: number; // attacco corpo a corpo: raggio del fendente (niente proiettile)
 }
 const ARMI: Record<IdEroe, DefArma> = {
   aurora: { tex: 'fuoco', cadenza: 430, velocita: 150, danno: 4, vita: 1100, esplode: 13, impugnata: 'bastone' },
-  carla: { tex: 'sasso', cadenza: 210, velocita: 215, danno: 2, vita: 800, impugnata: 'fionda' },
-  antonio: { tex: 'pallone', cadenza: 560, velocita: 155, danno: 4, vita: 1700, rimbalzi: 3 },
+  carla: { tex: '', cadenza: 270, velocita: 0, danno: 4, vita: 0, impugnata: 'pugnale', mischia: 22 },
+  antonio: { tex: 'pallone', cadenza: 490, velocita: 155, danno: 4, vita: 1700, rimbalzi: 3 },
   isabella: { tex: 'scintilla', cadenza: 470, velocita: 170, danno: 5, vita: 470, perfora: true },
 };
 export const ABILITA: Record<IdEroe, { nome: string; costo: number; ricarica: number }> = {
@@ -38,8 +39,52 @@ export const ABILITA: Record<IdEroe, { nome: string; costo: number; ricarica: nu
   antonio: { nome: 'Windmill', costo: 35, ricarica: 5000 },
   isabella: { nome: 'Corno curativo', costo: 50, ricarica: 8000 },
 };
-const VELOCITA_EROE: Record<IdEroe, number> = { aurora: 70, carla: 78, antonio: 72, isabella: 84 };
-export const RICARICA_AIUTO = 25000;
+const VELOCITA_EROE: Record<IdEroe, number> = { aurora: 70, carla: 84, antonio: 72, isabella: 80 };
+/** Vita in più o in meno rispetto a quella della difficoltà. */
+const PV_EROE: Record<IdEroe, number> = { aurora: -1, carla: 0, antonio: 0, isabella: 1 };
+/** Ogni quanto si può chiamare un cugino in aiuto, e per quanto resta. */
+export const RICARICA_AIUTO = 20000;
+export const DURATA_AIUTO = 10000;
+
+/** Scheda di ogni cugino per la schermata di scelta (statistiche da 1 a 5). */
+export const SCHEDE: Record<IdEroe, { ruolo: string; arma: string; abilita: string; vita: number; attacco: number; velocita: number; portata: number }> = {
+  aurora: {
+    ruolo: 'Maga del fuoco',
+    arma: 'Palla di fuoco: esplode e brucia chi sta vicino.',
+    abilita: 'Pioggia di lapilli: sassi di fuoco cadono sui nemici.',
+    vita: 2,
+    attacco: 4,
+    velocita: 2,
+    portata: 5,
+  },
+  carla: {
+    ruolo: 'Lama silenziosa',
+    arma: 'Pugnale: colpi rapidi da vicino, para i pilum.',
+    abilita: 'Scatto furtivo: balza sul nemico, poi 4 colpi critici.',
+    vita: 3,
+    attacco: 5,
+    velocita: 5,
+    portata: 1,
+  },
+  antonio: {
+    ruolo: 'Campione del pallone',
+    arma: 'Pallone: rimbalza sui muri e sui nemici.',
+    abilita: 'Windmill: gira su se stesso e respinge i colpi.',
+    vita: 3,
+    attacco: 3,
+    velocita: 3,
+    portata: 4,
+  },
+  isabella: {
+    ruolo: 'In groppa a Cassatella',
+    arma: 'Scintille: corte, ma attraversano i nemici.',
+    abilita: 'Corno curativo: cura e stordisce chi è vicino.',
+    vita: 4,
+    attacco: 3,
+    velocita: 4,
+    portata: 2,
+  },
+};
 
 type TipoNemico = 'pantegana' | 'anfora' | 'legionario' | 'centurione';
 const DEF_NEMICI: Record<TipoNemico, { pv: number; vel: number; raggio: number; cadenza: number; monete: [number, number] }> = {
@@ -51,7 +96,7 @@ const DEF_NEMICI: Record<TipoNemico, { pv: number; vel: number; raggio: number; 
 
 const DIFFICOLTA: Record<Difficolta, { pv: number; pvNemici: number; velNemici: number; cadenzaNemici: number; ondate: TipoNemico[][] }> = {
   facile: {
-    pv: 8,
+    pv: 10,
     pvNemici: 0.8,
     velNemici: 0.8,
     cadenzaNemici: 1.3,
@@ -62,7 +107,7 @@ const DIFFICOLTA: Record<Difficolta, { pv: number; pvNemici: number; velNemici: 
     ],
   },
   normale: {
-    pv: 6,
+    pv: 7,
     pvNemici: 1,
     velNemici: 1,
     cadenzaNemici: 1,
@@ -116,6 +161,8 @@ interface Eroe {
   mulinoColpo: number;
   mira: Phaser.Math.Vector2;
   lontanoDa: number; // da quanto il compagno è rimasto lontano (per riportarlo vicino)
+  fendenteInizio: number; // per far oscillare il pugnale
+  colpitiScatto: Set<Nemico>;
 }
 
 interface Nemico {
@@ -176,8 +223,7 @@ export interface Ingresso {
   dy: number;
   attacco: boolean;
   abilita: boolean;
-  aiuto: boolean;
-  scegli: IdEroe | null;
+  aiuto: IdEroe | null; // cugino chiamato in aiuto
 }
 
 export type Fase = 'inizio' | 'gioco' | 'ripulita' | 'vittoria' | 'sconfitta';
@@ -190,7 +236,10 @@ export class ScenaStanza extends Phaser.Scene {
   difficolta: Difficolta = 'normale';
   eroi = {} as Record<IdEroe, Eroe>;
   controllato: IdEroe = 'aurora';
-  compagno: IdEroe = 'antonio';
+  eroeScelto: IdEroe = 'aurora';
+  /** Cugino chiamato in aiuto (null se non c'è). */
+  compagno: IdEroe | null = null;
+  supportoFino = 0;
   energia = 100;
   energiaMax = 100;
   tari = 0;
@@ -200,7 +249,7 @@ export class ScenaStanza extends Phaser.Scene {
   aiutoPronto = 0;
   nemici: Nemico[] = [];
   boss: Nemico | null = null;
-  ingresso: Ingresso = { dx: 0, dy: 0, attacco: false, abilita: false, aiuto: false, scegli: null };
+  ingresso: Ingresso = { dx: 0, dy: 0, attacco: false, abilita: false, aiuto: null };
   /** Per i test: il cugino guidato da te si muove e combatte da solo. */
   autopilota = false;
   statistiche = { inizio: 0, fine: 0, colpiSubiti: 0, nemiciSconfitti: 0, cadute: 0 };
@@ -228,8 +277,9 @@ export class ScenaStanza extends Phaser.Scene {
     super('Stanza');
   }
 
-  init(dati: { difficolta?: Difficolta; autopilota?: boolean }): void {
+  init(dati: { difficolta?: Difficolta; eroe?: IdEroe; autopilota?: boolean }): void {
     this.difficolta = dati.difficolta ?? this.difficolta;
+    this.eroeScelto = dati.eroe ?? this.eroeScelto;
     this.autopilota = dati.autopilota ?? false;
   }
 
@@ -252,9 +302,10 @@ export class ScenaStanza extends Phaser.Scene {
     this.energia = this.energiaMax;
     this.aiutoPronto = 0;
     this.fase = 'inizio';
-    this.controllato = 'aurora';
-    this.compagno = 'antonio';
-    this.ingresso = { dx: 0, dy: 0, attacco: false, abilita: false, aiuto: false, scegli: null };
+    this.controllato = this.eroeScelto;
+    this.compagno = null;
+    this.supportoFino = 0;
+    this.ingresso = { dx: 0, dy: 0, attacco: false, abilita: false, aiuto: null };
     this.statistiche = { inizio: this.time.now, fine: 0, colpiSubiti: 0, nemiciSconfitti: 0, cadute: 0 };
     this.ondateTotali = DIFFICOLTA[this.difficolta].ondate.length;
 
@@ -269,7 +320,6 @@ export class ScenaStanza extends Phaser.Scene {
 
     for (const id of EROI) this.eroi[id] = this.creaEroe(id);
     this.entraInCampo(this.controllato, 7 * T + 8, 24 * T + 8);
-    this.entraInCampo(this.compagno, 6 * T, 25 * T + 4);
 
     this.physics.add.collider(this.gruppoEroi, this.muri);
     this.physics.add.collider(this.gruppoNemici, this.muri);
@@ -367,7 +417,7 @@ export class ScenaStanza extends Phaser.Scene {
     const alto = spr.height;
     spr.body!.setSize(10, 6).setOffset((spr.width - 10) / 2, alto - 7);
     spr.setCollideWorldBounds(true);
-    const pvMax = DIFFICOLTA[this.difficolta].pv;
+    const pvMax = DIFFICOLTA[this.difficolta].pv + PV_EROE[id];
     const e: Eroe = {
       id,
       spr,
@@ -393,6 +443,8 @@ export class ScenaStanza extends Phaser.Scene {
       mulinoColpo: 0,
       mira: new Phaser.Math.Vector2(0, -1),
       lontanoDa: 0,
+      fendenteInizio: -1e9,
+      colpitiScatto: new Set(),
     };
     this.esciDalCampo(e);
     return e;
@@ -421,7 +473,8 @@ export class ScenaStanza extends Phaser.Scene {
 
   update(time: number, delta: number): void {
     const dt = Math.min(delta, 50) / 1000;
-    this.gestisciScelta(time);
+    // il cugino chiamato in aiuto se ne va dopo qualche secondo
+    if (this.compagno && time > this.supportoFino) this.congedaSupporto();
     for (const id of EROI) {
       const e = this.eroi[id];
       if (!e.inCampo) continue;
@@ -430,6 +483,7 @@ export class ScenaStanza extends Phaser.Scene {
         else this.guidaComputer(e, time, id === this.controllato);
         this.aggiornaScudo(e, time);
         this.aggiornaMulino(e, time);
+        this.aggiornaScatto(e, time);
       }
       this.aggiornaAspettoEroe(e, time);
     }
@@ -439,30 +493,7 @@ export class ScenaStanza extends Phaser.Scene {
     this.controllaForziereEUscita();
     this.disegnaMirino();
     this.ingresso.abilita = false;
-    this.ingresso.aiuto = false;
-  }
-
-  /** Tocco su un ritratto: il cugino scelto lo guidi tu. */
-  private gestisciScelta(time: number): void {
-    const id = this.ingresso.scegli;
-    this.ingresso.scegli = null;
-    if (!id || id === this.controllato || time < this.cambioPronto || this.fase === 'vittoria' || this.fase === 'sconfitta') return;
-    const nuovo = this.eroi[id];
-    if (nuovo.ko) return;
-    this.cambioPronto = time + 500;
-    const vecchio = this.eroi[this.controllato];
-    if (id === this.compagno) {
-      this.compagno = this.controllato;
-    } else {
-      // il nuovo cugino prende il posto di quello che guidavi
-      const { x, y } = vecchio.spr;
-      this.esciDalCampo(vecchio);
-      this.particelle.bianco.explode(14, x, y);
-      this.entraInCampo(id, x, y);
-    }
-    this.controllato = id;
-    this.cameras.main.startFollow(this.eroi[id].spr, true, 0.15, 0.15);
-    this.suona('conferma');
+    this.ingresso.aiuto = null;
   }
 
   private guidaGiocatore(e: Eroe, time: number): void {
@@ -476,12 +507,13 @@ export class ScenaStanza extends Phaser.Scene {
     else if (dx || dy) e.mira.set(dx, dy).normalize();
     if (this.ingresso.attacco && time >= e.prossimoColpo) this.spara(e, time, 1);
     if (this.ingresso.abilita) this.usaAbilita(e, time, true);
-    if (this.ingresso.aiuto) this.chiamaAiuto(time);
+    if (this.ingresso.aiuto) this.chiamaAiuto(time, this.ingresso.aiuto);
   }
 
   /** Il computer guida il compagno (e, nei test, anche il cugino principale). */
   private guidaComputer(e: Eroe, time: number, principale: boolean): void {
-    const capo = this.eroi[principale ? this.compagno : this.controllato];
+    const capo = this.eroi[this.controllato]; // per il cugino d'aiuto: chi deve seguire
+    const mischia = ARMI[e.id].mischia;
     const vel = VELOCITA_EROE[e.id] * (principale ? 1 : 0.95);
     const nemico = this.nemicoVicino(e.spr.x, e.spr.y, principale ? 400 : 140, !principale);
     if (principale) this.bersaglio = nemico;
@@ -497,8 +529,8 @@ export class ScenaStanza extends Phaser.Scene {
       if (nemico) {
         const d = Phaser.Math.Distance.Between(e.spr.x, e.spr.y, nemico.spr.x, nemico.spr.y);
         const visto = this.inVista(e.spr.x, e.spr.y, nemico.spr.x, nemico.spr.y);
-        if (d > 75 || !visto) meta = nemico.spr;
-        else if (d < 40) meta = { x: e.spr.x * 2 - nemico.spr.x, y: e.spr.y * 2 - nemico.spr.y };
+        if (d > (mischia ? 12 : 75) || !visto) meta = nemico.spr;
+        else if (!mischia && d < 40) meta = { x: e.spr.x * 2 - nemico.spr.x, y: e.spr.y * 2 - nemico.spr.y };
       } else if (this.forziere && !this.forziereAperto) meta = this.forziere;
       else if (this.fase === 'ripulita') meta = { x: 7 * T, y: 2 * T };
       else {
@@ -518,11 +550,17 @@ export class ScenaStanza extends Phaser.Scene {
       if ((e.spr.body as Phaser.Physics.Arcade.Body).blocked.left || (e.spr.body as Phaser.Physics.Arcade.Body).blocked.right) vy = vy >= 0 ? 1 : -1;
     } else {
       const d = Phaser.Math.Distance.Between(e.spr.x, e.spr.y, capo.spr.x, capo.spr.y);
-      if (d > 34) {
+      const dn = nemico ? Phaser.Math.Distance.Between(e.spr.x, e.spr.y, nemico.spr.x, nemico.spr.y) : Infinity;
+      if (mischia && nemico && dn > 12 && d < 120) {
+        // Carla va addosso al nemico
+        const v = new Phaser.Math.Vector2(nemico.spr.x - e.spr.x, nemico.spr.y - e.spr.y).normalize();
+        vx = v.x;
+        vy = v.y;
+      } else if (d > 34) {
         const v = new Phaser.Math.Vector2(capo.spr.x - e.spr.x, capo.spr.y - e.spr.y).normalize();
         vx = v.x;
         vy = v.y;
-      } else if (nemico && Phaser.Math.Distance.Between(e.spr.x, e.spr.y, nemico.spr.x, nemico.spr.y) < 36) {
+      } else if (!mischia && nemico && dn < 36) {
         const v = new Phaser.Math.Vector2(e.spr.x - nemico.spr.x, e.spr.y - nemico.spr.y).normalize();
         vx = v.x;
         vy = v.y;
@@ -540,7 +578,8 @@ export class ScenaStanza extends Phaser.Scene {
     e.spr.setVelocity(vx * vel, vy * vel);
     if (nemico && this.inVista(e.spr.x, e.spr.y, nemico.spr.x, nemico.spr.y - this.centroY(nemico))) {
       e.mira.set(nemico.spr.x - e.spr.x, nemico.spr.y - this.centroY(nemico) - e.spr.y).normalize();
-      if (time >= e.prossimoColpo) this.spara(e, time, principale ? 1 : 1.3);
+      const vicino = !mischia || Phaser.Math.Distance.Between(e.spr.x, e.spr.y, nemico.spr.x, nemico.spr.y) < mischia + nemico.raggio;
+      if (time >= e.prossimoColpo && vicino) this.spara(e, time, principale ? 1 : 1.3);
       // il computer usa l'abilità quando serve, gratis ma con ricarica più lunga
       if (time >= e.abilitaPronta) {
         const vicini = this.nemici.filter((n) => Phaser.Math.Distance.Between(n.spr.x, n.spr.y, e.spr.x, e.spr.y) < 90).length;
@@ -548,11 +587,14 @@ export class ScenaStanza extends Phaser.Scene {
           (e.id === 'aurora' && vicini >= 2) ||
           (e.id === 'antonio' && vicini >= 2 && Phaser.Math.Distance.Between(nemico.spr.x, nemico.spr.y, e.spr.x, e.spr.y) < 40) ||
           (e.id === 'carla' && vicini >= 1) ||
-          (e.id === 'isabella' && (capo.pv <= capo.pvMax / 2 || e.pv <= e.pvMax / 2));
+          (e.id === 'isabella' && (capo.pv <= capo.pvMax / 2 || e.pv <= e.pvMax / 2 || !principale));
         if (serve) this.usaAbilita(e, time, principale);
       }
     } else if (vx || vy) e.mira.set(vx, vy).normalize();
-    if (principale && this.fase === 'gioco' && time >= this.aiutoPronto && this.nemici.length >= 3) this.chiamaAiuto(time);
+    if (principale && this.fase === 'gioco' && time >= this.aiutoPronto && this.nemici.length >= 3) {
+      const altri = EROI.filter((id) => id !== this.controllato);
+      this.chiamaAiuto(time, altri[Math.floor(Math.random() * altri.length)]);
+    }
   }
 
   private aggiornaScudo(e: Eroe, time: number): void {
@@ -580,7 +622,9 @@ export class ScenaStanza extends Phaser.Scene {
     // lampeggio durante l'invulnerabilità
     s.setAlpha(time < e.invulnFino && time >= e.scattoFino && Math.floor(time / 80) % 2 === 0 ? 0.35 : 1);
     if (e.arma) {
-      const a = Math.atan2(e.mira.y, e.mira.x);
+      let a = Math.atan2(e.mira.y, e.mira.x);
+      const t = (time - e.fendenteInizio) / 130;
+      if (t >= 0 && t < 1) a += (e.mira.x < 0 ? 1 : -1) * (1.2 - 2.4 * t); // il pugnale taglia l'aria
       e.arma
         .setPosition(s.x + (s.flipX ? -3 : 3), s.y + 5)
         .setRotation(a)
@@ -600,6 +644,10 @@ export class ScenaStanza extends Phaser.Scene {
   private spara(e: Eroe, time: number, lentezza: number): void {
     const a = ARMI[e.id];
     e.prossimoColpo = time + a.cadenza * lentezza;
+    if (a.mischia) {
+      this.fendente(e, time, a.mischia, a.danno);
+      return;
+    }
     const dir = e.mira.clone().normalize();
     const ox = e.spr.x + dir.x * 8;
     const oy = e.spr.y + 4 + dir.y * 8;
@@ -643,10 +691,16 @@ export class ScenaStanza extends Phaser.Scene {
     this.scritta(e.spr.x, e.spr.y - 16, ab.nome, 'font-oro');
     if (e.id === 'aurora') this.pioggiaDiLapilli(e);
     else if (e.id === 'carla') {
-      const d = this.ingresso.dx || this.ingresso.dy ? new Phaser.Math.Vector2(this.ingresso.dx, this.ingresso.dy) : e.mira.clone();
-      if (!consumaEnergia || this.autopilota) d.copy(e.mira).rotate(Math.PI / 2);
+      // balza verso il nemico più vicino (se non c'è, dove punta il joystick)
+      const n = this.nemicoVicino(e.spr.x, e.spr.y, 110, true);
+      const d = n
+        ? new Phaser.Math.Vector2(n.spr.x - e.spr.x, n.spr.y - e.spr.y)
+        : e.id === this.controllato && (this.ingresso.dx || this.ingresso.dy)
+          ? new Phaser.Math.Vector2(this.ingresso.dx, this.ingresso.dy)
+          : e.mira.clone();
       e.scattoDir.copy(d.normalize());
-      e.scattoFino = time + 180;
+      e.scattoFino = time + (n ? Math.min(200, (Phaser.Math.Distance.Between(n.spr.x, n.spr.y, e.spr.x, e.spr.y) / 330) * 1000) : 180);
+      e.colpitiScatto.clear();
       e.invulnFino = Math.max(e.invulnFino, time + 300);
       e.critici = 4;
       for (let k = 1; k <= 4; k++)
@@ -661,7 +715,7 @@ export class ScenaStanza extends Phaser.Scene {
       this.suona('critico');
     } else {
       // Isabella: il corno di Cassatella cura i cugini in campo e stordisce chi è vicino
-      for (const id of [this.controllato, this.compagno]) {
+      for (const id of this.inCampo()) {
         const c = this.eroi[id];
         if (c.ko) continue;
         const prima = c.pv;
@@ -722,23 +776,85 @@ export class ScenaStanza extends Phaser.Scene {
     }
   }
 
-  private chiamaAiuto(time: number): void {
-    if (time < this.aiutoPronto || this.fase !== 'gioco') return;
+  /** Chiama un cugino in aiuto: arriva, usa subito la sua abilità e combatte per qualche secondo. */
+  private chiamaAiuto(time: number, id: IdEroe): void {
+    if (time < this.aiutoPronto || this.fase !== 'gioco' || this.compagno || id === this.controllato) return;
     this.aiutoPronto = time + RICARICA_AIUTO;
+    this.supportoFino = time + DURATA_AIUTO;
+    this.compagno = id;
+    const e = this.eroi[id];
     const capo = this.eroi[this.controllato].spr;
-    const peppe = this.add.sprite(capo.x + 18, capo.y - 4, 'eroe_zio_peppe', 0).setDepth(capo.depth).setFlipX(true);
-    this.particelle.bianco.explode(14, peppe.x, peppe.y);
-    this.scritta(peppe.x, peppe.y - 18, 'FORZA ROMA!', 'font-oro', 1400);
-    this.cameras.main.shake(200, 0.006);
-    for (const n of [...this.nemici]) {
-      n.storditoFino = time + 2500;
-      this.colpisciNemico(n, 3, false, peppe.x, peppe.y, 0);
-    }
+    e.pv = e.pvMax;
+    e.scudo = e.scudoMax;
+    e.ko = false;
+    e.abilitaPronta = 0;
+    e.prossimoColpo = 0;
+    e.invulnFino = time + 800;
+    const x = Phaser.Math.Clamp(capo.x + (capo.x > LARGHEZZA_STANZA / 2 ? -18 : 18), T + 8, LARGHEZZA_STANZA - T - 8);
+    this.entraInCampo(id, x, capo.y + 2);
+    this.scritta(x, capo.y - 20, `${NOMI[id]} arriva!`, 'font-verde', 1200);
     this.suona('magia');
-    this.time.delayedCall(1600, () => {
-      this.particelle.bianco.explode(14, peppe.x, peppe.y);
-      peppe.destroy();
+    // appena arriva usa la sua abilità (gratis)
+    this.time.delayedCall(250, () => {
+      if (this.compagno === id) this.usaAbilita(e, this.time.now, false);
     });
+  }
+
+  /** Il cugino d'aiuto torna a casa (tempo finito o troppi colpi presi). */
+  private congedaSupporto(): void {
+    const id = this.compagno;
+    if (!id) return;
+    const e = this.eroi[id];
+    this.compagno = null;
+    this.particelle.bianco.explode(14, e.spr.x, e.spr.y);
+    e.mulinoFino = 0;
+    e.scattoFino = 0;
+    e.ko = false;
+    e.spr.setAngle(0).setAlpha(1);
+    this.esciDalCampo(e);
+  }
+
+  private inCampo(): IdEroe[] {
+    return this.compagno ? [this.controllato, this.compagno] : [this.controllato];
+  }
+
+  /** Fendente del pugnale di Carla: colpisce davanti a sé e respinge i proiettili. */
+  private fendente(e: Eroe, time: number, portata: number, danno: number): void {
+    const a = Math.atan2(e.mira.y, e.mira.x);
+    const cx = e.spr.x;
+    const cy = e.spr.y + 3;
+    e.fendenteInizio = time;
+    const g = this.add.graphics().setDepth(4200);
+    g.lineStyle(3, 0xfbf7ef, 0.9).beginPath().arc(cx, cy, portata - 3, a - 1, a + 1).strokePath();
+    g.lineStyle(1, 0xa7d8f0, 0.9).beginPath().arc(cx, cy, portata - 7, a - 0.8, a + 0.8).strokePath();
+    this.tweens.add({ targets: g, alpha: 0, duration: 150, onComplete: () => g.destroy() });
+    const critico = e.critici > 0 || Math.random() < 0.08;
+    if (e.critici > 0) e.critici--;
+    const davanti = (x: number, y: number, r: number) =>
+      Phaser.Math.Distance.Between(cx, cy, x, y) < r && Math.abs(Phaser.Math.Angle.Wrap(Math.atan2(y - cy, x - cx) - a)) < 1.15;
+    for (const n of [...this.nemici])
+      if (davanti(n.spr.x, n.spr.y - this.centroY(n), portata + n.raggio)) this.colpisciNemico(n, danno * (critico ? 2 : 1), critico, cx, cy, 130);
+    for (const p of this.proiettili)
+      if (!p.amico && p.vita > 0 && davanti(p.img.x, p.img.y, portata + 4)) {
+        p.vita = 0;
+        this.particelle.oro.explode(5, p.img.x, p.img.y);
+        this.scritta(p.img.x, p.img.y - 6, 'Parato!', 'font-azzurro', 450);
+      }
+    const ox = cx + Math.cos(a) * 14;
+    const oy = cy + Math.sin(a) * 14;
+    const o = this.ostacoli.get(`${Math.floor(ox / T)},${Math.floor(oy / T)}`);
+    if (o) this.danneggiaOstacolo(Math.floor(ox / T), Math.floor(oy / T), o, danno);
+    this.suona('mancato', 120);
+  }
+
+  /** Durante lo scatto Carla colpisce chi attraversa. */
+  private aggiornaScatto(e: Eroe, time: number): void {
+    if (time >= e.scattoFino) return;
+    for (const n of [...this.nemici])
+      if (!e.colpitiScatto.has(n) && Phaser.Math.Distance.Between(n.spr.x, n.spr.y, e.spr.x, e.spr.y) < n.raggio + 9) {
+        e.colpitiScatto.add(n);
+        this.colpisciNemico(n, 3, false, e.spr.x, e.spr.y, 120);
+      }
   }
 
   // ---------------------------------------------------------------- nemici
@@ -951,7 +1067,7 @@ export class ScenaStanza extends Phaser.Scene {
       }
     }
     // contatto: le pantegane mordono, il centurione travolge
-    for (const id of [this.controllato, this.compagno]) {
+    for (const id of this.inCampo()) {
       const h = this.eroi[id];
       if (h.ko || !h.inCampo) continue;
       const dist = Phaser.Math.Distance.Between(h.spr.x, h.spr.y + 4, s.x, s.y + (n.tipo === 'centurione' ? 8 : 0));
@@ -1020,7 +1136,7 @@ export class ScenaStanza extends Phaser.Scene {
   private controllaFineOndata(): void {
     if (this.nemici.length > 0 || this.daComparire > 0 || this.fase !== 'gioco') return;
     // a fine ondata chi era a terra si rialza
-    for (const id of [this.controllato, this.compagno]) {
+    for (const id of this.inCampo()) {
       const e = this.eroi[id];
       if (e.ko) this.rialza(e);
     }
@@ -1067,7 +1183,7 @@ export class ScenaStanza extends Phaser.Scene {
       this.fase = 'vittoria';
       this.statistiche.fine = this.time.now;
       e.spr.setVelocity(0, 0);
-      this.eroi[this.compagno].spr.setVelocity(0, 0);
+      if (this.compagno) this.eroi[this.compagno].spr.setVelocity(0, 0);
       audio.musica('vittoria');
       (this.scene.get('Hud') as { mostraFine?: () => void }).mostraFine?.();
     }
@@ -1099,6 +1215,11 @@ export class ScenaStanza extends Phaser.Scene {
   }
 
   private atterra(e: Eroe): void {
+    if (e.id !== this.controllato) {
+      this.scritta(e.spr.x, e.spr.y - 14, `${NOMI[e.id]} torna a casa!`, 'font-grigio', 1200);
+      this.congedaSupporto();
+      return;
+    }
     e.ko = true;
     e.mulinoFino = 0;
     this.statistiche.cadute++;
@@ -1107,18 +1228,10 @@ export class ScenaStanza extends Phaser.Scene {
     e.arma?.setVisible(false);
     this.scritta(e.spr.x, e.spr.y - 14, `${NOMI[e.id]} è a terra!`, 'font-rosso', 1400);
     this.suona('sconfitta');
-    const altro = this.eroi[e.id === this.controllato ? this.compagno : this.controllato];
-    if (altro.ko) {
-      this.fase = 'sconfitta';
-      this.statistiche.fine = this.time.now;
-      for (const n of this.nemici) n.spr.setVelocity(0, 0);
-      this.time.delayedCall(900, () => (this.scene.get('Hud') as { mostraSconfitta?: () => void }).mostraSconfitta?.());
-    } else if (e.id === this.controllato) {
-      // guidi tu il cugino ancora in piedi
-      this.compagno = this.controllato;
-      this.controllato = altro.id;
-      this.cameras.main.startFollow(altro.spr, true, 0.15, 0.15);
-    }
+    this.fase = 'sconfitta';
+    this.statistiche.fine = this.time.now;
+    for (const n of this.nemici) n.spr.setVelocity(0, 0);
+    this.time.delayedCall(900, () => (this.scene.get('Hud') as { mostraSconfitta?: () => void }).mostraSconfitta?.());
   }
 
   private rialza(e: Eroe): void {
@@ -1205,7 +1318,7 @@ export class ScenaStanza extends Phaser.Scene {
           }
         }
       } else {
-        for (const id of [this.controllato, this.compagno]) {
+        for (const id of this.inCampo()) {
           const e = this.eroi[id];
           if (e.ko || !e.inCampo) continue;
           if (Phaser.Math.Distance.Between(p.img.x, p.img.y, e.spr.x, e.spr.y + 3) < 7) {
@@ -1335,7 +1448,7 @@ export class ScenaStanza extends Phaser.Scene {
   private eroeVicino(x: number, y: number): Eroe | null {
     let migliore: Eroe | null = null;
     let dm = Infinity;
-    for (const id of [this.controllato, this.compagno]) {
+    for (const id of this.inCampo()) {
       const e = this.eroi[id];
       if (e.ko || !e.inCampo) continue;
       const d = Phaser.Math.Distance.Between(x, y, e.spr.x, e.spr.y);

@@ -3,6 +3,17 @@
 Tutte le modifiche rilevanti al gioco, dalla più recente.
 
 
+
+## [Prototipo azione, fase 0 — seconda versione] — ramo `nuova-versione`, 2026-12-08
+
+Cambiamenti dopo la prima prova dei ragazzi.
+
+- **Un cugino alla volta**, scelto all'inizio in una schermata con le sue statistiche (vita, attacco, velocità, distanza), arma e abilità.
+- **Il tasto Aiuto chiama un cugino**: si sceglie quale fra tre bolle; arriva, usa subito la sua abilità e combatte per 10 secondi (ricarica 20 secondi). Zio Peppe per ora non c'è più.
+- **Carla combatte solo corpo a corpo** con il pugnale: fendenti rapidi davanti a sé che parano i pilum e i cocci. *Scatto furtivo* ora balza verso il nemico più vicino e colpisce chi attraversa.
+- Un po' più di vita (Facile 10, Normale 7, Difficile 5; Aurora una in meno, Isabella una in più). Se il tuo cugino cade si riprova la stanza.
+- Antonio tira il pallone un po' più spesso.
+
 ## [Prototipo azione, fase 0] — ramo `nuova-versione`, 2026-12-08
 
 Prima prova del gioco rifatto in tempo reale (stile action a stanze, ispirato a Soul Knight; nessun asset copiato).

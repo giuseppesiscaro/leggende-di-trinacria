@@ -342,6 +342,11 @@ const SPRITE_PICCOLI: Record<string, { g: Griglia; c: Colori }> = {
     g: ['..........OOO.', '.........OeaO.', 'OOOOOOOOOOarrO', 'LLLLLLLLLOarrO', 'OOOOOOOOO.OOO.'],
     c: { O: 'contorno', L: 'legno', e: 'oro', a: 'arancio', r: 'rosso' },
   },
+  pugnale: {
+    // impugnatura a sinistra, lama a destra
+    g: ['...O.......', 'OOOgOOOOOO.', 'LLLgwwwwwlO', 'OOOgOOOOOO.', '...O.......'],
+    c: { O: 'contorno', L: 'castano', g: 'oro', w: 'bianco', l: 'calcare_ombra' },
+  },
   fionda: { g: ['....O.O', 'OOOOsOs', 'LLLLsss', 'OOOOsOs', '....O.O'], c: { O: 'contorno', L: 'legno', s: 'legno_scuro' } },
   stordito: { g: ['.O...O.', 'OeO.OeO', '.O...O.'], c: { O: 'contorno', e: 'oro' } },
 };
