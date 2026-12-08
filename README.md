@@ -7,7 +7,7 @@
 > **Il prototipo**: una sala del Porto di Traiano da ripulire da tre ondate di nemici (pantegane, anfore che sparano cocci,
 > legionari col pilum e, alla fine, il Centurione). Poi si apre il forziere e si esce dal cancello.
 > - **All'inizio si sceglie il cugino**, con la sua scheda: vita, attacco, velocità, distanza, arma e abilità. Poi la difficoltà e *Gioca!*
-> - **Un cugino alla volta.** Il tasto **AIUTO** fa comparire tre bolle con gli altri cugini: quello che tocchi arriva, usa subito
+> - **Un cugino alla volta.** Il tasto **AIUTO** fa comparire tre bolle grandi con gli altri cugini: quello che tocchi arriva, usa subito
 >   la sua abilità e combatte al tuo fianco per 10 secondi (guidato dal computer). Si può richiamare ogni 20 secondi.
 > - **Pollice sinistro**: joystick (compare dove appoggi il dito). **Pollice destro**: tieni premuto per attaccare, la mira è automatica.
 > - **Tasto arancio**: abilità (costa energia; le gocce blu la ricaricano).

@@ -59,7 +59,7 @@ await p.waitForFunction(() => window.__azione.scene.getScene('Stanza').fase === 
 await tap(conv.W - 82, conv.H - 60);
 await p.waitForTimeout(200);
 await p.screenshot({ path: OUT + 'tocchi-scelta-aiuto.png' });
-await tap(conv.W - 82 - 34, conv.H - 60 + 2);
+await tap(conv.W / 2 - 60, conv.H - 78 - 30);
 await p.waitForTimeout(600);
 let s2 = await stato();
 ok(s2.compagno === 'aurora', `dalla bolla arriva Aurora in aiuto (${s2.compagno})`);

@@ -24,7 +24,7 @@ export class Hud extends Phaser.Scene {
   private icone: Record<string, Phaser.GameObjects.Image> = {};
   private ritratto!: Phaser.GameObjects.Image;
   /** Scelta del cugino da chiamare in aiuto: le tre bolle compaiono sopra il tasto. */
-  private sceltaAiuto: { fino: number; bolle: { id: IdEroe; x: number; y: number; img: Phaser.GameObjects.Image }[] } | null = null;
+  private sceltaAiuto: { fino: number; bolle: { id: IdEroe; x: number; y: number; img: Phaser.GameObjects.Image; nome: Phaser.GameObjects.BitmapText }[] } | null = null;
   private ultimoAiuto: IdEroe | null = null;
   private joy: { id: number; ox: number; oy: number; x: number; y: number } | null = null;
   private attaccoId: number | null = null;
@@ -107,7 +107,7 @@ export class Hud extends Phaser.Scene {
     if (this.pannello) return;
     const W = this.scale.width;
     if (this.sceltaAiuto) {
-      const b = this.sceltaAiuto.bolle.find((b) => Phaser.Math.Distance.Between(p.x, p.y, b.x, b.y) <= 14);
+      const b = this.sceltaAiuto.bolle.find((b) => Phaser.Math.Distance.Between(p.x, p.y, b.x, b.y) <= 24);
       if (b) return this.chiamaCugino(b.id);
       this.chiudiSceltaAiuto();
       if (this.dentro(p, this.tasti.aiuto, 4)) return;
@@ -133,21 +133,30 @@ export class Hud extends Phaser.Scene {
   private apriSceltaAiuto(): void {
     const st = this.stanza;
     if (st.time.now < st.aiutoPronto || st.compagno || st.fase !== 'gioco') return;
-    const t = this.tasti.aiuto;
-    const posti = [
-      [t.x - 34, t.y + 2],
-      [t.x - 24, t.y - 26],
-      [t.x + 4, t.y - 34],
-    ];
+    // tre bolle grandi in fila, sopra la fascia dei comandi e lontane dai tasti
+    const { width: W, height: H } = this.scale;
+    const y = H - BASSA - 30;
     const altri = EROI.filter((id) => id !== st.controllato);
     this.sceltaAiuto = {
-      fino: this.time.now + 3500,
-      bolle: altri.map((id, i) => ({ id, x: posti[i][0], y: posti[i][1], img: this.add.image(posti[i][0], posti[i][1], `testa_${id}`).setDepth(10) })),
+      fino: this.time.now + 4500,
+      bolle: altri.map((id, i) => {
+        const x = Math.round(W / 2 + (i - 1) * 60);
+        return {
+          id,
+          x,
+          y,
+          img: this.add.image(x, y - 2, `testa_${id}`).setScale(2).setDepth(10),
+          nome: testo(this, Math.round(x - larghezzaTesto(NOMI[id]) / 2), y + 22, NOMI[id], 'font-oro').setDepth(10),
+        };
+      }),
     };
   }
 
   private chiudiSceltaAiuto(): void {
-    for (const b of this.sceltaAiuto?.bolle ?? []) b.img.destroy();
+    for (const b of this.sceltaAiuto?.bolle ?? []) {
+      b.img.destroy();
+      b.nome.destroy();
+    }
     this.sceltaAiuto = null;
   }
 
@@ -293,9 +302,12 @@ export class Hud extends Phaser.Scene {
     g.lineStyle(1, num(attesa && !st.compagno ? 'basalto' : 'oro')).strokeCircle(tc.x, tc.y, tc.r);
     this.testi.aiuto.setFont(attesa ? 'font-grigio' : 'font-oro');
     // bolle per scegliere il cugino
-    for (const b of this.sceltaAiuto?.bolle ?? []) {
-      g.fillStyle(num('blu_scuro'), 0.95).fillCircle(b.x, b.y, 12);
-      g.lineStyle(1, num('bianco')).strokeCircle(b.x, b.y, 12);
+    if (this.sceltaAiuto) {
+      g.fillStyle(num('contorno'), 0.55).fillRect(0, this.sceltaAiuto.bolle[0].y - 26, W, 60);
+      for (const b of this.sceltaAiuto.bolle) {
+        g.fillStyle(num('blu_scuro'), 0.95).fillCircle(b.x, b.y, 20);
+        g.lineStyle(2, num('oro')).strokeCircle(b.x, b.y, 20);
+      }
     }
     void time;
   }

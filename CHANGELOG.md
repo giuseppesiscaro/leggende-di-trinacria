@@ -13,6 +13,7 @@ Cambiamenti dopo la prima prova dei ragazzi.
 - **Carla combatte solo corpo a corpo** con il pugnale: fendenti rapidi davanti a sé che parano i pilum e i cocci. *Scatto furtivo* ora balza verso il nemico più vicino e colpisce chi attraversa.
 - Un po' più di vita (Facile 10, Normale 7, Difficile 5; Aurora una in meno, Isabella una in più). Se il tuo cugino cade si riprova la stanza.
 - Antonio tira il pallone un po' più spesso.
+- Bolle dell'aiuto più grandi, in fila sopra i comandi, con il nome del cugino sotto (dopo la seconda prova dei ragazzi).
 
 ## [Prototipo azione, fase 0] — ramo `nuova-versione`, 2026-12-08
 
