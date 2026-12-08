@@ -7,8 +7,8 @@ require('node:fs').mkdirSync(OUT, { recursive: true });
 
 const diff = process.argv[2] || 'normale';
 const eroe = process.argv[3] || 'aurora';
-// terzo argomento facoltativo: "stretto" per partire direttamente da Torre Faro
-const partenza = process.argv[4] === 'stretto' ? 'torre_faro' : 'fiumicino';
+// terzo argomento facoltativo: "stretto" per partire da Torre Faro, "cap1" dal capitolo 1 (Catania)
+const partenza = process.argv[4] === 'stretto' ? 'torre_faro' : process.argv[4] === 'cap1' ? 'catania' : 'fiumicino';
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 216 * 2, height: 420 * 2 }, deviceScaleFactor: 1 });
 const errori = [];
@@ -38,7 +38,7 @@ for (let i = 0; i < 3000; i++) {
   ultimo = chiave;
   if (s.area && !viste.has(s.area) && !s.dialogo) { viste.add(s.area); await p.waitForTimeout(500); await p.screenshot({ path: OUT + `${diff}-${eroe}-${s.area}.png` }); }
   if (s.dialogo && !viste.has('dialogo')) { viste.add('dialogo'); await p.waitForTimeout(200); await p.screenshot({ path: OUT + `${diff}-${eroe}-dialogo.png` }); }
-  if ((s.area === 'porto_centurione' || s.area === 'stretto_cariddi') && s.nemici >= 2 && !viste.has('boss-' + s.area)) { viste.add('boss-' + s.area); fotoBoss = true; await p.screenshot({ path: OUT + `${diff}-${eroe}-${s.area}-boss.png` }); }
+  if ((s.area === 'porto_centurione' || s.area === 'stretto_cariddi' || s.area === 'sott_turbine') && s.nemici >= 2 && !viste.has('boss-' + s.area)) { viste.add('boss-' + s.area); fotoBoss = true; await p.screenshot({ path: OUT + `${diff}-${eroe}-${s.area}-boss.png` }); }
   if (false) { fotoBoss = true; await p.screenshot({ path: OUT + `${diff}-${eroe}-centurione.png` }); }
   if (s.fase === 'sconfitta') {
     if (riprove++ >= 3) { await p.screenshot({ path: OUT + `${diff}-${eroe}-fine.png` }); break; }

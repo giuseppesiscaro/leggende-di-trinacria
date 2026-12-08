@@ -1,13 +1,27 @@
 # Le Leggende di Trinacria
 
-> **Ramo `nuova-versione` — prototipo azione (prova 3: lo Stretto di Messina).** Su questo ramo la pagina del gioco apre il **prototipo
+> **Ramo `nuova-versione` — prototipo azione (prova 4: il capitolo 1, Catania).** Su questo ramo la pagina del gioco apre il **prototipo
 > in tempo reale** (stile action a stanze, ispirato a Soul Knight, tutto disegnato da zero). La versione a turni
 > resta su `main` ed è quella pubblicata. Il codice del gioco a turni è ancora qui (`src/main.ts` e scene), ma non viene avviato.
+>
+> **La prova 4**: la storia riparte **dal capitolo 1**, come nel gioco a turni, con i **testi originali**
+> (cambiate solo le spiegazioni dei comandi e la frase finale). Nella schermata iniziale **Si parte da: Capitolo 1**
+> (l'inizio della storia), **Fiumicino** o **Stretto**. Il capitolo 1 si gioca **tutto con Aurora**.
+> - **Piazza del Duomo**: il Liotru, la facciata del Duomo, l'Amenano, le bancarelle del pesce. Ci sono Za' Pina, Gnazio,
+>   Antonio e Carla; da lì si va in **Via Etnea** (Don Saro, Isabella, il turista), nella **bottega dei pupi** di Mastro Turi
+>   e nell'**armeria** di Mastro Nino. I cugini trovati non giocano al posto di Aurora: si chiamano col tasto **AIUTO**.
+> - **L'armeria è un negozio semplice**: arancino (+3 vita), scudo in più, cuore in più, pagati in tarì.
+> - **Le Terme sotto il Duomo** (sette stanze): buie finché non si accendono le torce, poi pupi stregati, lapilli che saltano,
+>   vampate che sparano fiammelle, scarrafuni che zigzagano. Si trova **Sole** (si chiama con AIUTO: gira la coda e stordisce),
+>   c'è la sorgente che cura e alla fine il boss **Turbine di Sabbia** (anelli di granelli, spirale, carica contro i muri).
+> - Tornati in piazza, il Liotru chiude il capitolo. I capitoli 2 (Aci Trezza) e 3 (Arcile) non sono ancora fatti in tempo reale:
+>   per ora dopo il capitolo 1 compare il riquadro di fine.
+> - Sopra le porte della piazza c'è il cartello (Via Etnea, Pupi, Armeria).
 >
 > **La prova 3**: dopo la festa a Fiumicino si parte per lo **Stretto di Messina**. Nella schermata iniziale si può
 > scegliere **Si parte da: Fiumicino** (tutta la storia) o **Stretto** (direttamente il livello nuovo).
 > - **Torre Faro**: il paese da esplorare, col Pilone, la passerella del pesce spada, i laghetti e le casette.
->   Ci sono zio Peppe, zia Sarah, Za Pina (cura), Nonna Tindara (racconta il cuntu di Colapesce) e il Capitano Ninu,
+>   Ci sono zio Peppe, zia Sarah, Za Nunzia (cura), Nonna Tindara (racconta il cuntu di Colapesce) e il Capitano Ninu,
 >   che dà il giubbotto di salvataggio: senza, il cancello verso la costa non si apre.
 > - **La costa**: sei stanze (spiaggia, reti dei pescatori, barca rovesciata con la sorgente e la Fata Morgana, scogli,
 >   faro di Capo Peloro, gorgo di Cariddi) con **nemici nuovi**: granchi che scattano di lato e pizzicano, gabbiani che
@@ -41,8 +55,8 @@
 > Dove sono le cose: regole (danni, vita, difficoltà) in cima a `src/azione/ScenaStanza.ts`; stanze, porte, nemici e personaggi
 > in `src/azione/aree.ts`; pittura delle stanze in `src/azione/stanza.ts`; sprite in `src/azione/sprite.ts`; interfaccia e minimappa
 > in `src/azione/Hud.ts`. I dialoghi sono quelli di `dati/dialoghi/capitolo4.json`, mostrati con la scena `Dialogo` del gioco a turni.
-> Prove automatiche (con l'anteprima avviata): `node strumenti/prova-azione.mjs normale carla` (il pilota automatico gioca tutta la prova,
-> dialoghi compresi) e `node strumenti/prova-azione-tocchi.mjs` (scelta, dialoghi, joystick e attacco insieme, Parla, cancello, porte, aiuto, pausa).
+> Prove automatiche (con l'anteprima avviata): `node strumenti/prova-azione.mjs normale carla` (il pilota automatico gioca tutta la prova; aggiungi `cap1` per il capitolo 1 o `stretto` per lo Stretto,
+> dialoghi compresi) e `node strumenti/prova-azione-tocchi.mjs` (scelta, dialoghi, joystick e attacco insieme, Parla, cancello, porte, aiuto, pausa, Stretto, capitolo 1).
 > Le prove del gioco a turni (`prova-capitolo*.mjs`) funzionano solo su `main`.
 
 RPG a turni in pixel art, ambientato in una Sicilia fantasy, da giocare sul telefono.

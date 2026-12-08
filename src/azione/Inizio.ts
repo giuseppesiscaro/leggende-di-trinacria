@@ -6,6 +6,12 @@ import { avvolgiTesto, larghezzaTesto } from '../ui/finestra';
 import { EROI, NOMI, SCHEDE, type Difficolta, type IdEroe } from './ScenaStanza';
 import { creaSprite, num } from './sprite';
 
+type Partenza = 'catania' | 'fiumicino' | 'torre_faro';
+const PARTENZE: [Partenza, string][] = [
+  ['catania', 'Capitolo 1'],
+  ['fiumicino', 'Fiumicino'],
+  ['torre_faro', 'Stretto'],
+];
 const DIFFICOLTA: [Difficolta, string][] = [
   ['facile', 'Facile'],
   ['normale', 'Normale'],
@@ -15,8 +21,9 @@ const DIFFICOLTA: [Difficolta, string][] = [
 export class InizioAzione extends Phaser.Scene {
   private eroe: IdEroe = 'aurora';
   private difficolta: Difficolta = 'normale';
-  /** Da dove si parte: Fiumicino (tutta la storia) o direttamente lo Stretto. */
-  private partenza: 'fiumicino' | 'torre_faro' = 'fiumicino';
+  /** Da dove si parte: dall'inizio della storia (Catania), da Fiumicino o direttamente dallo Stretto. */
+  private partenza: Partenza = 'catania';
+  private avviso = '';
 
   constructor() {
     super('InizioAzione');
@@ -28,7 +35,9 @@ export class InizioAzione extends Phaser.Scene {
     // si ricorda l'ultima scelta (anche dopo "Cambia cugino")
     this.eroe = (this.registry.get('eroe') as IdEroe) ?? 'aurora';
     this.difficolta = (this.registry.get('difficolta') as Difficolta) ?? 'normale';
-    this.partenza = (this.registry.get('partenza') as 'fiumicino' | 'torre_faro') ?? (new URLSearchParams(location.search).get('partenza') === 'stretto' ? 'torre_faro' : 'fiumicino');
+    const daIndirizzo = new URLSearchParams(location.search).get('partenza');
+    this.partenza = (this.registry.get('partenza') as Partenza) ?? (daIndirizzo === 'stretto' ? 'torre_faro' : daIndirizzo === 'fiumicino' ? 'fiumicino' : 'catania');
+    if (this.partenza === 'catania') this.eroe = 'aurora';
     this.disegna();
     this.scale.on('resize', this.disegna, this);
     this.events.once('shutdown', () => this.scale.off('resize', this.disegna, this));
@@ -39,7 +48,9 @@ export class InizioAzione extends Phaser.Scene {
   }
 
   private scegli(id: IdEroe): void {
-    this.eroe = id;
+    // nel capitolo 1 si gioca con Aurora: gli altri cugini si trovano in piazza
+    if (this.partenza === 'catania' && id !== 'aurora') this.avviso = 'Nel capitolo 1 si gioca con Aurora!';
+    else this.eroe = id;
     this.disegna();
   }
 
@@ -98,26 +109,23 @@ export class InizioAzione extends Phaser.Scene {
     }
 
     // difficoltà e "Gioca!" in fondo
-    const yb = Math.max(y + 30, H - 62);
+    const yb = Math.max(y + 44, H - 62);
+    const lw = Math.floor((W - 40 - 8) / 3);
     // da dove si parte
     const ys = yb - 22;
-    testo(this, 20, ys + 5, 'Si parte da:', 'font-grigio');
-    (
-      [
-        ['fiumicino', 'Fiumicino'],
-        ['torre_faro', 'Stretto'],
-      ] as const
-    ).forEach(([d, nome], i) => {
-      const x = 92 + i * 54;
+    testo(this, 20, ys - 11, this.avviso || 'Si parte da:', this.avviso ? 'font-oro' : 'font-grigio');
+    this.avviso = '';
+    PARTENZE.forEach(([d, nome], i) => {
+      const x = 20 + i * (lw + 4);
       const scelta = d === this.partenza;
-      const r = this.add.rectangle(x, ys, 50, 18, num(scelta ? 'blu' : 'blu_scuro')).setOrigin(0).setStrokeStyle(1, num(scelta ? 'oro' : 'basalto'));
+      const r = this.add.rectangle(x, ys, lw, 18, num(scelta ? 'blu' : 'blu_scuro')).setOrigin(0).setStrokeStyle(1, num(scelta ? 'oro' : 'basalto'));
       r.setInteractive().on('pointerup', () => {
         this.partenza = d;
+        if (d === 'catania') this.eroe = 'aurora';
         this.disegna();
       });
-      testo(this, Math.round(x + 25 - larghezzaTesto(nome) / 2), ys + 5, nome, scelta ? 'font-oro' : 'font-chiaro');
+      testo(this, Math.round(x + lw / 2 - larghezzaTesto(nome) / 2), ys + 5, nome, scelta ? 'font-oro' : 'font-chiaro');
     });
-    const lw = Math.floor((W - 40 - 8) / 3);
     DIFFICOLTA.forEach(([d, nome], i) => {
       const x = 20 + i * (lw + 4);
       const scelta = d === this.difficolta;

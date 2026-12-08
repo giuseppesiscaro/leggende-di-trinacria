@@ -4,7 +4,8 @@ import Phaser from 'phaser';
 import { testo, type NomeFont } from '../grafica/font';
 import { larghezzaTesto } from '../ui/finestra';
 import { AREE } from './aree';
-import { ABILITA, DURATA_AIUTO, EROI, NOMI, RICARICA_AIUTO, SCHEDE, ScenaStanza, type IdEroe } from './ScenaStanza';
+import { stato } from '../sistemi/stato';
+import { ABILITA, DURATA_AIUTO, NOMI, NOMI_AIUTI, RICARICA_AIUTO, SCHEDE, ScenaStanza, type IdAiuto, type IdEroe } from './ScenaStanza';
 import { num } from './sprite';
 
 const ALTA = ScenaStanza.FASCIA_ALTA;
@@ -25,8 +26,8 @@ export class Hud extends Phaser.Scene {
   private icone: Record<string, Phaser.GameObjects.Image> = {};
   private ritratto!: Phaser.GameObjects.Image;
   /** Scelta del cugino da chiamare in aiuto: le tre bolle compaiono sopra il tasto. */
-  private sceltaAiuto: { fino: number; bolle: { id: IdEroe; x: number; y: number; img: Phaser.GameObjects.Image; nome: Phaser.GameObjects.BitmapText }[] } | null = null;
-  private ultimoAiuto: IdEroe | null = null;
+  private sceltaAiuto: { fino: number; bolle: { id: IdAiuto; x: number; y: number; img: Phaser.GameObjects.Image; nome: Phaser.GameObjects.BitmapText }[] } | null = null;
+  private ultimoAiuto: IdAiuto | null = null;
   private joy: { id: number; ox: number; oy: number; x: number; y: number } | null = null;
   private attaccoId: number | null = null;
   private pannello: Phaser.GameObjects.Container | null = null;
@@ -51,8 +52,8 @@ export class Hud extends Phaser.Scene {
     this.testi.ruolo.setText(SCHEDE[this.stanza.controllato].ruolo);
     this.icone.attacco = this.add.image(0, 0, 'fuoco').setScale(2);
     this.icone.abilita = this.add.image(0, 0, 'lapillo').setScale(2);
-    this.ultimoAiuto = EROI.find((id) => id !== this.stanza.controllato)!;
-    this.icone.aiuto = this.add.image(0, 0, `testa_${this.ultimoAiuto}`);
+    this.ultimoAiuto = this.stanza.aiutiDisponibili()[0] ?? null;
+    this.icone.aiuto = this.add.image(0, 0, `testa_${this.ultimoAiuto ?? this.stanza.controllato}`);
     this.icone.tari = this.add.image(0, 0, 'moneta').setScale(1);
     this.icone.parla = this.add.image(0, 0, 'parla').setScale(2).setVisible(false);
     this.posiziona();
@@ -65,12 +66,12 @@ export class Hud extends Phaser.Scene {
     this.input.on('pointerup', this.su, this);
     this.input.on('pointerupoutside', this.su, this);
     const kb = this.input.keyboard!;
-    this.tastiera = kb.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,J,SPACE,K,L,ESC,ONE,TWO,THREE') as Record<string, Phaser.Input.Keyboard.Key>;
+    this.tastiera = kb.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,J,SPACE,K,L,ESC,ONE,TWO,THREE,FOUR') as Record<string, Phaser.Input.Keyboard.Key>;
     kb.on('keydown-K', () => (this.stanza.ingresso.abilita = true));
     kb.on('keydown-L', () => (this.sceltaAiuto ? this.chiudiSceltaAiuto() : this.apriSceltaAiuto()));
     kb.on('keydown-ESC', () => this.pausa());
     // con la scelta aperta, 1-2-3 chiamano il cugino corrispondente
-    ['ONE', 'TWO', 'THREE'].forEach((k, i) =>
+    ['ONE', 'TWO', 'THREE', 'FOUR'].forEach((k, i) =>
       kb.on(`keydown-${k}`, () => {
         const b = this.sceltaAiuto?.bolle[i];
         if (b) this.chiamaCugino(b.id);
@@ -141,21 +142,26 @@ export class Hud extends Phaser.Scene {
   /** Tocco su AIUTO: compaiono i tre cugini da chiamare (se l'aiuto è pronto). */
   private apriSceltaAiuto(): void {
     const st = this.stanza;
-    if (st.time.now < st.aiutoPronto || st.compagno || st.fase !== 'gioco') return;
-    // tre bolle grandi in fila, sopra la fascia dei comandi e lontane dai tasti
+    if (st.time.now < st.aiutoPronto || st.aiutoAttivo || st.fase !== 'gioco') return;
+    const altri = st.aiutiDisponibili();
+    if (!altri.length) {
+      this.annuncia('Ancora nessuno da chiamare!', 'font-grigio');
+      return;
+    }
+    // bolle grandi in fila, sopra la fascia dei comandi e lontane dai tasti
     const { width: W, height: H } = this.scale;
     const y = H - BASSA - 30;
-    const altri = EROI.filter((id) => id !== st.controllato);
+    const passo = altri.length > 3 ? 50 : 60;
     this.sceltaAiuto = {
       fino: this.time.now + 4500,
       bolle: altri.map((id, i) => {
-        const x = Math.round(W / 2 + (i - 1) * 60);
+        const x = Math.round(W / 2 + (i - (altri.length - 1) / 2) * passo);
         return {
           id,
           x,
           y,
-          img: this.add.image(x, y - 2, `testa_${id}`).setScale(2).setDepth(10),
-          nome: testo(this, Math.round(x - larghezzaTesto(NOMI[id]) / 2), y + 22, NOMI[id], 'font-oro').setDepth(10),
+          img: this.add.image(x, y - 2, `testa_${id}`).setScale(id === 'sole' || id === 'ciro' ? 1.6 : 2).setDepth(10),
+          nome: testo(this, Math.round(x - larghezzaTesto(NOMI_AIUTI[id]) / 2), y + 22, NOMI_AIUTI[id], 'font-oro').setDepth(10),
         };
       }),
     };
@@ -169,7 +175,7 @@ export class Hud extends Phaser.Scene {
     this.sceltaAiuto = null;
   }
 
-  private chiamaCugino(id: IdEroe): void {
+  private chiamaCugino(id: IdAiuto): void {
     this.stanza.ingresso.aiuto = id;
     this.ultimoAiuto = id;
     this.chiudiSceltaAiuto();
@@ -261,7 +267,7 @@ export class Hud extends Phaser.Scene {
     // barra del centurione
     const b = st.boss;
     if (b && b.spr.active) {
-      this.testi.boss.setVisible(true).setText(b.tipo === 'cariddi' ? 'Cariddi' : 'Centurione').setPosition(10, ALTA + 4);
+      this.testi.boss.setVisible(true).setText(b.tipo === 'cariddi' ? 'Cariddi' : b.tipo === 'turbine' ? 'Turbine di Sabbia' : 'Centurione').setPosition(10, ALTA + 4);
       g.fillStyle(num('contorno'), 0.8).fillRect(6, ALTA + 2, W - 12, 20);
       g.fillStyle(num('basalto_scuro')).fillRect(10, ALTA + 14, W - 20, 5);
       g.fillStyle(num('rosso')).fillRect(10, ALTA + 14, Math.round(((W - 20) * Math.max(0, b.pv)) / b.pvMax), 5);
@@ -320,16 +326,19 @@ export class Hud extends Phaser.Scene {
     const tc = this.tasti.aiuto;
     const attesa = Math.max(0, st.aiutoPronto - ora);
     g.fillStyle(num('basalto_scuro'), 0.95).fillCircle(tc.x, tc.y, tc.r);
-    if (st.compagno) {
+    const attivo = st.aiutoAttivo;
+    const nessuno = !st.aiutiDisponibili().length;
+    if (attivo) {
       const resta = Math.max(0, st.supportoFino - ora);
       g.lineStyle(2, num('verde')).beginPath().arc(tc.x, tc.y, tc.r + 2, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * resta) / DURATA_AIUTO, false).strokePath();
-      this.icone.aiuto.setTexture(`testa_${st.compagno}`).setAlpha(1);
+      this.icone.aiuto.setTexture(`testa_${attivo}`).setAlpha(1);
     } else {
       if (attesa > 0) g.fillStyle(num('contorno'), 0.7).slice(tc.x, tc.y, tc.r, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * attesa) / RICARICA_AIUTO, false).fillPath();
-      this.icone.aiuto.setTexture(`testa_${this.ultimoAiuto}`).setAlpha(attesa ? 0.4 : 1);
+      if (!this.ultimoAiuto || !st.aiutiDisponibili().includes(this.ultimoAiuto)) this.ultimoAiuto = st.aiutiDisponibili()[0] ?? null;
+      this.icone.aiuto.setTexture(`testa_${this.ultimoAiuto ?? st.controllato}`).setAlpha(attesa || nessuno ? 0.4 : 1);
     }
-    g.lineStyle(1, num(attesa && !st.compagno ? 'basalto' : 'oro')).strokeCircle(tc.x, tc.y, tc.r);
-    this.testi.aiuto.setFont(attesa ? 'font-grigio' : 'font-oro');
+    g.lineStyle(1, num((attesa || nessuno) && !attivo ? 'basalto' : 'oro')).strokeCircle(tc.x, tc.y, tc.r);
+    this.testi.aiuto.setFont(attesa || nessuno ? 'font-grigio' : 'font-oro');
     // bolle per scegliere il cugino
     if (this.sceltaAiuto) {
       g.fillStyle(num('contorno'), 0.55).fillRect(0, this.sceltaAiuto.bolle[0].y - 26, W, 60);
@@ -429,7 +438,9 @@ export class Hud extends Phaser.Scene {
     const s = this.stanza.statistiche;
     const sec = Math.round((s.fine - s.inizio) / 1000);
     const tempo = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
-    this.apriPannello(this.stanza.area?.livello === 'stretto' ? 'Fine dello Stretto!' : 'Fine della prova!', [
+    const liv = this.stanza.area?.livello;
+    const titolo = liv === 'stretto' ? 'Fine dello Stretto!' : liv === 'catania' || liv === 'sotterranei' ? 'Fine del capitolo 1!' : 'Fine della prova!';
+    this.apriPannello(titolo, [
       `Tempo: ${tempo}`,
       `Tarì: ${this.stanza.tari}`,
       `Nemici sconfitti: ${s.nemiciSconfitti}`,
@@ -441,6 +452,40 @@ export class Hud extends Phaser.Scene {
       { t: 'Gioca ancora', f: () => this.ricomincia() },
       { t: 'Cambia cugino', f: () => this.esci() },
     ]);
+  }
+
+  /** L'armeria di Mastro Nino: poche cose utili, pagate in tarì. Si chiude con "Esci". */
+  apriNegozio(): Promise<void> {
+    const VOCI: { id: 'arancino' | 'cuore' | 'scudo'; nome: string; prezzo: number }[] = [
+      { id: 'arancino', nome: 'Arancino (+3 vita)', prezzo: 10 },
+      { id: 'scudo', nome: 'Scudo in più', prezzo: 30 },
+      { id: 'cuore', nome: 'Cuore in più', prezzo: 40 },
+    ];
+    this.scene.bringToTop();
+    return new Promise((fatto) => {
+      const chiudi = () => {
+        this.chiudiPannello();
+        this.scene.bringToTop('Dialogo');
+        fatto();
+      };
+      const mostra = (msg = '') => {
+        const tari = stato.dati?.tari ?? 0;
+        this.apriPannello('Armeria di Mastro Nino', [`Hai ${tari} tarì.`, msg], [
+          ...VOCI.map((v) => ({
+            t: `${v.nome}: ${v.prezzo}`,
+            f: () => (this.stanza.compra(v.id, v.prezzo) ? mostra(`Comprato: ${v.nome.split(' (')[0]}!`) : mostra(tari < v.prezzo ? 'Non bastano i tarì.' : 'Hai già la vita piena.')),
+          })),
+          { t: 'Esci', f: chiudi },
+        ]);
+      };
+      mostra('Cosa compri?');
+      // pilota automatico (test): compra quello che può, poi esce
+      if (this.stanza.autopilota)
+        this.time.delayedCall(500, () => {
+          for (const v of [...VOCI].reverse()) this.stanza.compra(v.id, v.prezzo);
+          chiudi();
+        });
+    });
   }
 
   mostraSconfitta(): void {

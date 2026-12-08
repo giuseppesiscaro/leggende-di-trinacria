@@ -8,6 +8,7 @@ import dialoghiAzione from '../../dati/azione/dialoghi.json';
 import { DIALOGHI, NOMI_EXTRA } from '../dati';
 import type { PassoDialogo } from '../tipi';
 import { testo, type NomeFont } from '../grafica/font';
+import { larghezzaTesto } from '../ui/finestra';
 import type { Dialogo } from '../scene/Dialogo';
 import { audio, type Effetto } from '../sistemi/audio';
 import { stato } from '../sistemi/stato';
@@ -27,6 +28,10 @@ export const EROI: IdEroe[] = ['aurora', 'carla', 'antonio', 'isabella'];
 export type Difficolta = 'facile' | 'normale' | 'difficile';
 
 export const NOMI: Record<IdEroe, string> = { aurora: 'Aurora', carla: 'Carla', antonio: 'Antonio', isabella: 'Isabella' };
+/** Chi si può chiamare col tasto Aiuto: i cugini che si sono uniti e i cani trovati (Sole, Ciro). */
+export type IdAiuto = IdEroe | 'sole' | 'ciro';
+export const NOMI_AIUTI: Record<IdAiuto, string> = { ...NOMI, sole: 'Sole', ciro: 'Ciro' };
+const CANI: IdAiuto[] = ['sole', 'ciro'];
 
 interface DefArma {
   tex: string;
@@ -109,6 +114,25 @@ const DEF_NEMICI: Record<TipoNemico, { pv: number; vel: number; raggio: number; 
   gabbiano: { pv: 8, vel: 62, raggio: 6, cadenza: 2600, monete: [1, 2] },
   medusa: { pv: 16, vel: 14, raggio: 7, cadenza: 2900, monete: [1, 3] },
   cariddi: { pv: 170, vel: 0, raggio: 16, cadenza: 2300, monete: [10, 12] },
+  // Capitolo 1: Catania
+  lapillo: { pv: 8, vel: 46, raggio: 6, cadenza: 0, monete: [1, 2] },
+  vampata: { pv: 14, vel: 30, raggio: 6, cadenza: 2500, monete: [1, 3] },
+  scarrafuni: { pv: 14, vel: 66, raggio: 6, cadenza: 0, monete: [1, 2] },
+  pupo_stregato: { pv: 24, vel: 34, raggio: 7, cadenza: 1900, monete: [2, 3] },
+  turbine: { pv: 150, vel: 40, raggio: 14, cadenza: 2100, monete: [8, 10] },
+};
+/** Animazione di ogni nemico (se ne ha una). */
+const ANIM_NEMICO: Partial<Record<TipoNemico, string>> = {
+  anfora: 'anfora_salta',
+  pantegana: 'pantegana_corre',
+  gabbiano: 'gabbiano_vola',
+  medusa: 'medusa_pulsa',
+  cariddi: 'cariddi_bocca',
+  lapillo: 'lapillo_salta',
+  vampata: 'vampata_arde',
+  scarrafuni: 'scarrafuni_corre',
+  pupo_stregato: 'pupo_marcia',
+  turbine: 'turbine_gira',
 };
 
 const DIFFICOLTA: Record<Difficolta, { pv: number; pvNemici: number; velNemici: number; cadenzaNemici: number }> = {
@@ -206,18 +230,18 @@ export interface Ingresso {
   dy: number;
   attacco: boolean;
   abilita: boolean;
-  aiuto: IdEroe | null; // cugino chiamato in aiuto
+  aiuto: IdAiuto | null; // cugino (o cane) chiamato in aiuto
 }
 
 export type Fase = 'esplora' | 'inizio' | 'gioco' | 'ripulita' | 'vittoria' | 'sconfitta';
 
 /** Fermano i proiettili (l'acqua no). */
-const SOLIDI_PROIETTILI = '#fgcrbxvRhBTlnFNkPYL';
+const SOLIDI_PROIETTILI = '#fgcrbxvRhBTlnFNkPYLEQK';
 /** Nascondono i nemici alla vista. */
-const COPRONO = '#fgcrbRhBTFkPL';
+const COPRONO = '#fgcrbRhBTFkPLEQ';
 /** Nemici che volano (passano sopra muri, scogli e acqua). */
 const VOLANTI: TipoNemico[] = ['gabbiano', 'medusa'];
-const NOME_BOSS: Partial<Record<TipoNemico, string>> = { centurione: 'IL CENTURIONE!', cariddi: 'CARIDDI!' };
+const NOME_BOSS: Partial<Record<TipoNemico, string>> = { centurione: 'IL CENTURIONE!', cariddi: 'CARIDDI!', turbine: 'IL TURBINE!' };
 
 /** Cosa si può fare vicino a un personaggio o a un oggetto (il tasto d'attacco diventa "Parla"/"Guarda"...). */
 export interface Punto {
@@ -229,6 +253,10 @@ export interface Punto {
   etichetta: string;
   se?: string;
   npc?: Phaser.GameObjects.Sprite;
+  /** Condizione del personaggio: quando non vale più (es. il cugino si è unito), sparisce. */
+  npcSe?: string;
+  extra?: Phaser.GameObjects.GameObject[];
+  cella?: [number, number];
 }
 
 interface PortaStanza {
@@ -281,6 +309,18 @@ export class ScenaStanza extends Phaser.Scene {
   eroeScelto: IdEroe = 'aurora';
   /** Cugino chiamato in aiuto (null se non c'è). */
   compagno: IdEroe | null = null;
+  /** Il cane chiamato in aiuto (Sole: colpo di coda che stordisce; Ciro: abbaio che respinge). */
+  cane: { id: 'sole' | 'ciro'; spr: Phaser.Physics.Arcade.Sprite; ombra: Phaser.GameObjects.Image; prossimo: number } | null = null;
+  /** Chi sta aiutando adesso (cugino o cane). */
+  get aiutoAttivo(): IdAiuto | null {
+    return this.compagno ?? this.cane?.id ?? null;
+  }
+  /** Chi si può chiamare: i cugini del gruppo (tranne quello che guidi) e i cani trovati. */
+  aiutiDisponibili(): IdAiuto[] {
+    if (!stato.dati) return [];
+    const cugini = EROI.filter((id) => id !== this.controllato && stato.d.gruppo.includes(id));
+    return [...cugini, ...CANI.filter((c) => stato.condizione(`aiutante:${c}`))];
+  }
   supportoFino = 0;
   energia = 100;
   energiaMax = 100;
@@ -318,6 +358,8 @@ export class ScenaStanza extends Phaser.Scene {
   private forziereAperto = false;
   private daComparire = 0;
   private particelle: Record<string, Phaser.GameObjects.Particles.ParticleEmitter> = {};
+  /** Il buio dei sotterranei (un velo nero con un cerchio di luce intorno al cugino). */
+  private buio: Phaser.GameObjects.Image | null = null;
   private mirino!: Phaser.GameObjects.Graphics;
   private ultimoSuono: Record<string, number> = {};
   private cambioPronto = 0;
@@ -336,6 +378,11 @@ export class ScenaStanza extends Phaser.Scene {
     this.riprova = !!dati.riprova;
     if (dati.nuova || !ScenaStanza.partita) {
       stato.nuovaPartita(this.difficolta);
+      // partendo dopo il capitolo 1 i cugini sono già tutti insieme, e c'è anche Sole
+      if (this.idArea !== 'catania') {
+        for (const id of EROI) stato.unisci(id);
+        stato.imposta('aiutante:sole');
+      }
       ScenaStanza.partita = creaPartita(this.eroeScelto, this.difficolta, DIFFICOLTA[this.difficolta].pv + PV_EROE[this.eroeScelto], this.idArea);
     }
   }
@@ -373,6 +420,7 @@ export class ScenaStanza extends Phaser.Scene {
     this.daComparire = 0;
     this.controllato = this.eroeScelto;
     this.compagno = null;
+    this.cane = null;
     this.supportoFino = 0;
     this.ingresso = { dx: 0, dy: 0, attacco: false, abilita: false, aiuto: null };
 
@@ -402,12 +450,15 @@ export class ScenaStanza extends Phaser.Scene {
     this.creaPersonaggi();
     if (!this.combattimento) this.creaForziere(false);
     this.mirino = this.add.graphics().setDepth(5000);
+    this.buio = null;
+    if (a.buio && stato.condizione(a.buio)) this.buio = this.add.image(0, 0, this.texturaBuio()).setScale(2).setDepth(4700);
 
     for (const id of EROI) this.eroi[id] = this.creaEroe(id);
     const capo = this.eroi[this.controllato];
     capo.pvMax = p.pvMax;
     capo.pv = p.pv;
-    capo.scudo = p.scudo;
+    capo.scudoMax = p.scudoMax;
+    capo.scudo = Math.min(p.scudo, p.scudoMax);
     const [x0, y0] = this.puntoDiIngresso();
     this.entraInCampo(this.controllato, x0, y0);
 
@@ -426,6 +477,24 @@ export class ScenaStanza extends Phaser.Scene {
     this.scene.bringToTop('Hud');
     audio.musica(a.musica);
     this.time.delayedCall(350, () => void this.avviaStanza());
+  }
+
+  private texturaBuio(): string {
+    const k = 'buio';
+    if (this.textures.exists(k)) return k;
+    const t = this.textures.createCanvas(k, 512, 512)!;
+    const ctx = t.getContext();
+    // a gradini, come la luce dei bracieri
+    for (let y = 0; y < 512; y++)
+      for (let x = 0; x < 512; x++) {
+        const d = Math.hypot(x - 256, y - 256);
+        const a = d < 22 ? 0 : d < 30 ? 0.45 : d < 38 ? 0.75 : 0.94;
+        if (!a) continue;
+        ctx.fillStyle = `rgba(14,10,20,${a})`;
+        ctx.fillRect(x, y, 1, 1);
+      }
+    t.refresh();
+    return k;
   }
 
   /** Dialoghi d'ingresso, poi (se c'è da combattere) la prima ondata. */
@@ -537,6 +606,20 @@ export class ScenaStanza extends Phaser.Scene {
             frequency: 90,
           });
           goccia.setDepth(cy * T + 2 * T + 1);
+        } else if (ch === 'E' && cella(cx - 1, cy) !== 'E' && cella(cx, cy - 1) !== 'E') {
+          // U Liotru, l'elefante di pietra lavica sulla fontana (2x2 caselle)
+          const bx = cx * T + T;
+          const by = cy * T + 2 * T;
+          this.add.image(bx, by + 1, 'ombra').setScale(3, 1.6).setDepth(by - 3);
+          this.add.image(bx, by, 'vecchio_liotru').setOrigin(0.5, 1).setDepth(by);
+          this.muri.add(this.add.zone(bx, cy * T + T + 6, 30, 18));
+        } else if (ch === 'X') {
+          this.add.image(x, base, 'bancarella').setOrigin(0.5, 1).setDepth(base);
+          if (cella(cx - 1, cy) !== 'X') {
+            let n = 1;
+            while (cella(cx + n, cy) === 'X') n++;
+            this.muri.add(this.add.zone(cx * T + (n * T) / 2, y + 2, n * T, 12));
+          }
         } else if (ch === 'T') {
           this.add.image(x, base + 1, 'ombra').setScale(1.6, 1.2).setDepth(base - 2);
           this.add.image(x, base + 1, 'albero').setOrigin(0.5, 1).setDepth(base);
@@ -552,8 +635,8 @@ export class ScenaStanza extends Phaser.Scene {
       }
     // cose da guardare (es. la colonna crepata che regge la Sicilia, mezza sott'acqua)
     for (const d of this.area.decorazioni ?? []) {
-      const img = this.add.image(d.x, d.y, d.tex).setOrigin(0.5, 1).setScale(d.scala ?? 1).setDepth(-500);
-      this.add.rectangle(d.x, d.y - img.displayHeight * 0.2, img.displayWidth + 4, img.displayHeight * 0.4, 0x4aa3d8, 0.5).setDepth(-499);
+      const img = this.add.image(d.x, d.y, d.tex).setOrigin(0.5, 1).setScale(d.scala ?? 1).setDepth(d.acqua ? -500 : d.y);
+      if (d.acqua) this.add.rectangle(d.x, d.y - img.displayHeight * 0.2, img.displayWidth + 4, img.displayHeight * 0.4, 0x4aa3d8, 0.5).setDepth(-499);
       this.tweens.add({ targets: img, y: d.y + 1, duration: 900, yoyo: true, repeat: -1, ease: 'Stepped', easeParams: [2] });
     }
     // il gorgo di Cariddi: acqua bassa che gira
@@ -625,6 +708,17 @@ export class ScenaStanza extends Phaser.Scene {
       if (porta === 'N') img = this.add.image(x + w / 2, y + h, `cancello${legno}`).setOrigin(0.5, 1).setDepth(y + h);
       else if (porta === 'S') img = this.add.image(x + w / 2, y + h / 2, `grata${legno}`).setDepth(y + h + 20);
       else img = this.add.image(x + w / 2, y + h / 2, `grata${legno}`).setAngle(90).setDepth(y + h);
+      const insegna = this.area.insegne?.[porta];
+      if (insegna) {
+        // cartello sopra la porta (in orizzontale anche per quelle di lato)
+        const tx = porta === 'O' ? x + T + 2 : porta === 'E' ? x - 2 - larghezzaTesto(insegna) : x + w / 2 - larghezzaTesto(insegna) / 2;
+        const ty = porta === 'N' ? 3 * T + 2 : y - 10;
+        // dentro la stanza, anche se la porta è vicina al bordo
+        const larga = this.area.pianta[0].length * T;
+        const txOk = Math.max(T + 2, Math.min(tx, larga - T - 2 - larghezzaTesto(insegna)));
+        this.add.rectangle(Math.round(txOk) - 2, ty - 2, larghezzaTesto(insegna) + 4, 11, 0x1b1622, 0.75).setOrigin(0).setDepth(4600);
+        testo(this, Math.round(txOk), ty, insegna, 'font-oro').setDepth(4601);
+      }
       const d: PortaStanza = { porta, x, y, w, h, celle, aperta: true, img, corpi: [] };
       this.porte.push(d);
       if (this.portaBloccata(d)) this.chiudiPorta(d);
@@ -673,15 +767,18 @@ export class ScenaStanza extends Phaser.Scene {
   /** Personaggi da cui andare a parlare e cose da guardare. */
   private creaPersonaggi(): void {
     for (const n of this.area.npc ?? []) {
+      if (n.se && !stato.condizione(n.se)) continue;
       const x = n.x * T + T / 2;
       const y = n.y * T + T / 2;
-      this.add.image(x, y + 9, 'ombra').setDepth(y + 8);
+      const ombra = this.add.image(x, y + 9, 'ombra').setDepth(y + 8);
       const spr = this.add.sprite(x, y, `eroe_${n.id}`, 0).setDepth(y + 9);
-      this.muri.add(this.add.zone(x, y + 5, 10, 8));
+      if (n.id === 'sole' || n.id === 'ciro') spr.play(`${n.id}_corre`);
+      const zona = this.add.zone(x, y + 5, 10, 8);
+      this.muri.add(zona);
       this.griglia[n.y][n.x] = 'N';
       const fumetto = this.add.image(x + 6, y - 14, 'parla').setDepth(4800);
       this.tweens.add({ targets: fumetto, y: y - 16, duration: 500, yoyo: true, repeat: -1, ease: 'Stepped', easeParams: [2] });
-      this.punti.push({ x: x - 10, y: y - 10, w: 20, h: 28, dialogo: n.dialogo, etichetta: 'Parla', npc: spr });
+      this.punti.push({ x: x - 10, y: y - 10, w: 20, h: 28, dialogo: n.dialogo, etichetta: 'Parla', npc: spr, npcSe: n.se, extra: [ombra, zona, fumetto], cella: [n.x, n.y] });
     }
     for (const i of this.area.interazioni ?? []) this.punti.push({ x: i.x * T, y: i.y * T, w: i.w * T, h: i.h * T, dialogo: i.dialogo, etichetta: i.etichetta, se: i.se });
   }
@@ -804,11 +901,16 @@ export class ScenaStanza extends Phaser.Scene {
 
   update(time: number, delta: number): void {
     const dt = Math.min(delta, 50) / 1000;
+    if (this.buio) {
+      const c = this.eroi[this.controllato].spr;
+      this.buio.setPosition(c.x, c.y - 4);
+    }
     if (this.inDialogo || this.transizione) {
       // durante i dialoghi e i cambi di stanza tutto resta fermo
       for (const id of this.inCampo()) this.eroi[id].spr.setVelocity(0, 0);
       for (const id of this.inCampo()) this.aggiornaAspettoEroe(this.eroi[id], time);
       for (const n of this.nemici) n.spr.setVelocity(0, 0);
+      this.cane?.spr.setVelocity(0, 0);
       this.ingresso.abilita = false;
       this.ingresso.aiuto = null;
       return;
@@ -816,6 +918,10 @@ export class ScenaStanza extends Phaser.Scene {
     this.aggiornaVicino();
     // il cugino chiamato in aiuto se ne va dopo qualche secondo
     if (this.compagno && time > this.supportoFino) this.congedaSupporto();
+    if (this.cane) {
+      if (time > this.supportoFino || this.fase !== 'gioco') this.congedaCane();
+      else this.aggiornaCane(time);
+    }
     for (const id of EROI) {
       const e = this.eroi[id];
       if (!e.inCampo) continue;
@@ -867,12 +973,25 @@ export class ScenaStanza extends Phaser.Scene {
     const dlg = this.scene.get('Dialogo') as Dialogo;
     dlg.automatico = this.autopilota;
     dlg.alias = { eroe: this.controllato };
+    // il pilota automatico sceglie l'ultima opzione, ma non "Non ancora" o "Restiamo qui"
+    dlg.sceltaAuto = (op) => {
+      const no = (t: string) => /non ancora|restiamo|aspett/i.test(t);
+      return no(op[op.length - 1]) ? op.findIndex((t) => !no(t)) : op.length - 1;
+    };
     let avviso = '';
+    const zaino = { ...(stato.dati?.inventario ?? {}) };
     try {
       await dlg.avvia(id, {
         evento: async (nome) => {
           if (nome === 'cura') this.ristora();
+          else if (nome === 'terremoto') {
+            this.cameras.main.shake(450, 0.008);
+            this.suona('ko');
+          } else if (nome === 'abbaio') audio.effetto('abbaio');
+          else if (nome === 'fuoco') this.accendiTorce();
+          else if (nome === 'negozio:armeria') await (this.scene.get('Hud') as unknown as { apriNegozio: () => Promise<void> }).apriNegozio();
           else if (nome.startsWith('negozio:')) avviso = 'Il bar apre nella prossima prova!';
+          else if (nome.startsWith('viaggio:aci_trezza')) avviso = 'Aci Trezza? Nel prossimo capitolo!';
           else if (nome.startsWith('viaggio:')) avviso = 'Catania? Nella prossima prova!';
         },
         unisci: () => {},
@@ -883,6 +1002,23 @@ export class ScenaStanza extends Phaser.Scene {
     if (!this.scene.isActive()) return;
     const e = this.eroi[this.controllato];
     if (avviso) this.scritta(e.spr.x, e.spr.y - 18, avviso, 'font-oro', 1800);
+    this.mangia(zaino);
+    // chi si è unito al gruppo (o Sole, trovato) lascia il suo posto
+    for (const q of [...this.punti]) {
+      if (!q.npc || !q.npcSe || stato.condizione(q.npcSe)) continue;
+      this.particelle.oro.explode(16, q.npc.x, q.npc.y);
+      q.npc.destroy();
+      for (const o of q.extra ?? []) o.destroy();
+      if (q.cella) this.griglia[q.cella[1]][q.cella[0]] = '.';
+      this.punti = this.punti.filter((z) => z !== q);
+      const chi = this.area.npc?.find((n) => n.dialogo === q.dialogo)?.id ?? '';
+      if (chi in NOMI_AIUTI) this.scritta(q.npc.x, q.npc.y - 18, 'Ora si può chiamare con AIUTO!', 'font-verde', 2200);
+    }
+    // capitolo 1 finito (U Liotru dopo il Turbine)
+    if (stato.condizione('capitolo1_fine') && this.area.livello === 'catania' && this.fase !== 'vittoria') {
+      this.time.delayedCall(400, () => this.vittoria());
+      return;
+    }
     this.aggiornaPorte();
     // il mosaico si svela
     if (this.mosaicoImg && stato.condizione('mosaico_svelato') && this.mosaicoImg.texture.key !== 'vecchio_mosaico_tifeo') {
@@ -894,6 +1030,64 @@ export class ScenaStanza extends Phaser.Scene {
     }
     // Colapesce: fine dello Stretto
     if (id === 'st_colapesce' && stato.condizione('stretto_fine') && this.fase !== 'vittoria') this.time.delayedCall(400, () => this.vittoria());
+  }
+
+  /** Il cibo ricevuto nei dialoghi (granite, cannoli, arancini) si mangia subito: cura; se la vita è già piena, diventa tarì. */
+  private mangia(prima: Record<string, number>): void {
+    if (!stato.dati) return;
+    const CIBO: Record<string, number> = { granita: 1, brioche: 1, cannolo: 2, arancino: 2 };
+    const e = this.eroi[this.controllato];
+    let cura = 0;
+    for (const [k, v] of Object.entries(CIBO)) {
+      const n = (stato.d.inventario[k] ?? 0) - (prima[k] ?? 0);
+      if (n <= 0) continue;
+      stato.togli(k, n);
+      cura += v * n;
+    }
+    if (!cura) return;
+    const manca = e.pvMax - e.pv;
+    const vita = Math.min(manca, cura);
+    e.pv += vita;
+    this.partita.pv = e.pv;
+    const monete = (cura - vita) * 2;
+    stato.d.tari += monete;
+    this.scritta(e.spr.x, e.spr.y - 20, vita ? `Gnam! +${vita} vita` : `Gnam! +${monete} tarì`, vita ? 'font-verde' : 'font-oro', 1500);
+    this.particelle.verde.explode(10, e.spr.x, e.spr.y);
+    this.suona('cura');
+  }
+
+  /** Aurora accende le torce dei sotterranei: il buio sparisce. */
+  private accendiTorce(): void {
+    stato.imposta('torce_accese');
+    this.suona('fuoco');
+    const b = this.buio;
+    this.buio = null;
+    if (b) this.tweens.add({ targets: b, alpha: 0, duration: 900, onComplete: () => b.destroy() });
+    const e = this.eroi[this.controllato];
+    this.particelle.arancio.explode(30, e.spr.x, e.spr.y - 6);
+  }
+
+  /** Armeria di Mastro Nino: compra una cosa (se bastano i tarì). */
+  compra(cosa: 'arancino' | 'cuore' | 'scudo', prezzo: number): boolean {
+    if (!stato.dati || stato.d.tari < prezzo) return false;
+    const e = this.eroi[this.controllato];
+    if (cosa === 'arancino' && e.pv >= e.pvMax) return false;
+    stato.d.tari -= prezzo;
+    if (cosa === 'arancino') e.pv = Math.min(e.pvMax, e.pv + 3);
+    if (cosa === 'cuore') {
+      this.partita.pvMax++;
+      e.pvMax++;
+      e.pv++;
+    }
+    if (cosa === 'scudo') {
+      this.partita.scudoMax++;
+      e.scudoMax++;
+      e.scudo = e.scudoMax;
+    }
+    this.partita.pv = e.pv;
+    this.partita.scudo = e.scudo;
+    this.suona('forziere');
+    return true;
   }
 
   /** La fontana: vita, scudo ed energia al massimo. */
@@ -1094,8 +1288,8 @@ export class ScenaStanza extends Phaser.Scene {
       }
     } else if (vx || vy) e.mira.set(vx, vy).normalize();
     if (principale && this.fase === 'gioco' && time >= this.aiutoPronto && this.nemici.length >= 3) {
-      const altri = EROI.filter((id) => id !== this.controllato);
-      this.chiamaAiuto(time, altri[Math.floor(Math.random() * altri.length)]);
+      const altri = this.aiutiDisponibili();
+      if (altri.length) this.chiamaAiuto(time, altri[Math.floor(Math.random() * altri.length)]);
     }
   }
 
@@ -1115,7 +1309,42 @@ export class ScenaStanza extends Phaser.Scene {
       return q ? { x: q.x + q.w / 2, y: q.y + q.h - 6, dialogo } : null;
     };
     const pres = (id: string) => p.forzieri.has(id);
+    const c = (f: string) => stato.condizione(f);
+    const visto = (d: string) => p.dialoghiVisti.has(d);
+    const tornando = c('turbine_sconfitto');
     switch (this.area.id) {
+      // capitolo 1: prima i cugini, poi U Liotru, la bottega e l'armeria, poi giù nei sotterranei e di nuovo da U Liotru
+      case 'catania':
+        if (!c('gruppo:antonio')) return punto('antonio');
+        if (!c('gruppo:carla')) return punto('carla');
+        if (!c('gruppo:isabella')) return porta('N');
+        if (!c('sotterranei_aperti')) return punto('liotru');
+        if (!visto('mastro_turi')) return porta('O');
+        if (!c('nino_conosciuto')) return porta('E');
+        return tornando ? punto('liotru') : porta('S');
+      case 'via_etnea':
+        if (!visto('don_saro')) return punto('don_saro');
+        return c('gruppo:isabella') ? porta('S') : punto('isabella');
+      case 'bottega_pupi':
+        return visto('mastro_turi') ? porta('E') : punto('mastro_turi');
+      case 'armeria':
+        return c('nino_conosciuto') ? porta('O') : punto('mastro_nino');
+      case 'sott_scala':
+      case 'sott_pupi':
+        return tornando ? porta('N') : porta('S');
+      case 'sott_fiume':
+        return tornando ? porta('N') : !c('aiutante:sole') ? porta('O') : porta('E');
+      case 'sott_sole':
+        if (!c('aiutante:sole')) return punto('sole');
+        if (!c('scavato_1')) return punto('scava_1');
+        if (!c('scavato_2')) return punto('scava_2');
+        return porta('E');
+      case 'sott_colonne':
+        return porta('S');
+      case 'sott_sorgente':
+        return visto('sorgente') ? porta('O') : punto('sorgente');
+      case 'sott_turbine':
+        return porta('N');
       case 'torre_faro':
         return stato.condizione('giubbotto') ? porta('S') : punto('st_capitano_ninu');
       case 'stretto_reti':
@@ -1359,8 +1588,10 @@ export class ScenaStanza extends Phaser.Scene {
   }
 
   /** Chiama un cugino in aiuto: arriva, usa subito la sua abilità e combatte per qualche secondo. */
-  private chiamaAiuto(time: number, id: IdEroe): void {
-    if (time < this.aiutoPronto || this.fase !== 'gioco' || this.compagno || id === this.controllato) return;
+  private chiamaAiuto(time: number, chi: IdAiuto): void {
+    if (time < this.aiutoPronto || this.fase !== 'gioco' || this.aiutoAttivo || chi === this.controllato || !this.aiutiDisponibili().includes(chi)) return;
+    if (chi === 'sole' || chi === 'ciro') return this.chiamaCane(time, chi);
+    const id = chi;
     this.aiutoPronto = time + RICARICA_AIUTO;
     this.supportoFino = time + DURATA_AIUTO;
     this.compagno = id;
@@ -1380,6 +1611,75 @@ export class ScenaStanza extends Phaser.Scene {
     this.time.delayedCall(250, () => {
       if (this.compagno === id) this.usaAbilita(e, this.time.now, false);
     });
+  }
+
+  /** Arriva il cane: corre verso i nemici; Sole li stordisce col colpo di coda, Ciro abbaia e li respinge. */
+  private chiamaCane(time: number, id: 'sole' | 'ciro'): void {
+    this.aiutoPronto = time + RICARICA_AIUTO;
+    this.supportoFino = time + DURATA_AIUTO;
+    const capo = this.eroi[this.controllato].spr;
+    const x = Phaser.Math.Clamp(capo.x + (capo.x > this.larghezza / 2 ? -16 : 16), T + 8, this.larghezza - T - 8);
+    const spr = this.physics.add.sprite(x, capo.y + 2, `eroe_${id}`, 0);
+    (spr.body as Phaser.Physics.Arcade.Body).setSize(10, 6).setOffset(3, 9);
+    spr.play(`${id}_corre`);
+    this.physics.add.collider(spr, this.muri);
+    const ombra = this.add.image(x, capo.y + 9, 'ombra');
+    this.cane = { id, spr, ombra, prossimo: time + 300 };
+    this.particelle.oro.explode(14, x, capo.y);
+    this.scritta(x, capo.y - 20, `${NOMI_AIUTI[id]} arriva!`, 'font-verde', 1200);
+    audio.effetto('abbaio');
+  }
+
+  private aggiornaCane(time: number): void {
+    const c = this.cane!;
+    const s = c.spr;
+    s.setDepth(s.y + 8);
+    c.ombra.setPosition(s.x, s.y + 8).setDepth(s.y + 7);
+    const n = this.nemicoVicino(s.x, s.y, 400, false);
+    const capo = this.eroi[this.controllato].spr;
+    const meta = n ? n.spr : capo;
+    const dx = meta.x - s.x;
+    const dy = meta.y - s.y;
+    const d = Math.hypot(dx, dy) || 1;
+    const vicino = n ? d < 16 + n.raggio : d < 24;
+    if (vicino) s.setVelocity(0, 0);
+    else {
+      const passo = this.prossimoPasso(s, meta);
+      const v = new Phaser.Math.Vector2(passo.x - s.x, passo.y - s.y).normalize().scale(95);
+      s.setVelocity(v.x, v.y);
+    }
+    if (Math.abs(dx) > 2) s.setFlipX(dx < 0);
+    if (!n || time < c.prossimo || d > (c.id === 'ciro' ? 44 : 26)) return;
+    c.prossimo = time + (c.id === 'ciro' ? 1600 : 1100);
+    if (c.id === 'sole') {
+      // colpo di coda: danno e stordimento a chi è vicino
+      this.tweens.add({ targets: s, angle: 360, duration: 260, onComplete: () => s.setAngle(0) });
+      this.particelle.oro.explode(10, s.x, s.y);
+      for (const m of [...this.nemici])
+        if (Phaser.Math.Distance.Between(m.spr.x, m.spr.y, s.x, s.y) < 28) {
+          if (!BOSS.includes(m.tipo)) m.storditoFino = Math.max(m.storditoFino, time + 1500);
+          this.colpisciNemico(m, 5, false, s.x, s.y, 120);
+        }
+    } else {
+      // abbaio tonante: respinge tutti quelli intorno, i più piccoli scappano storditi
+      audio.effetto('abbaio');
+      const anello = this.add.circle(s.x, s.y, 8).setStrokeStyle(2, 0xfbf7ef).setDepth(4400);
+      this.tweens.add({ targets: anello, radius: 52, alpha: 0, duration: 320, onComplete: () => anello.destroy() });
+      for (const m of [...this.nemici])
+        if (Phaser.Math.Distance.Between(m.spr.x, m.spr.y, s.x, s.y) < 52) {
+          if (!BOSS.includes(m.tipo)) m.storditoFino = Math.max(m.storditoFino, time + 1000);
+          this.colpisciNemico(m, 3, false, s.x, s.y, 220);
+        }
+    }
+  }
+
+  private congedaCane(): void {
+    const c = this.cane;
+    if (!c) return;
+    this.cane = null;
+    this.particelle.bianco.explode(14, c.spr.x, c.spr.y);
+    c.spr.destroy();
+    c.ombra.destroy();
   }
 
   /** Il cugino d'aiuto torna a casa (tempo finito o troppi colpi presi). */
@@ -1458,7 +1758,7 @@ export class ScenaStanza extends Phaser.Scene {
     lista.forEach((tipo, i) => {
       const g = this.area.gorgo;
       const [px, py] =
-        tipo === 'cariddi' && g ? [g.x * T, g.y * T] : tipo === 'centurione' ? [Math.floor(this.colonne / 2) * T + T / 2, 6 * T + T / 2] : [posti[i % posti.length][0] * T + T / 2, posti[i % posti.length][1] * T + T / 2];
+        tipo === 'cariddi' && g ? [g.x * T, g.y * T] : tipo === 'centurione' || tipo === 'turbine' ? [Math.floor(this.colonne / 2) * T + T / 2, 6 * T + T / 2] : [posti[i % posti.length][0] * T + T / 2, posti[i % posti.length][1] * T + T / 2];
       this.time.delayedCall(400 + i * 220, () => this.comparsa(tipo, px, py));
     });
   }
@@ -1481,7 +1781,7 @@ export class ScenaStanza extends Phaser.Scene {
     const spr = this.physics.add.sprite(x, y, tex, 0);
     this.gruppoNemici.add(spr);
     spr.setCollideWorldBounds(true);
-    const scala = tipo === 'centurione' ? 2 : 1;
+    const scala = tipo === 'centurione' ? 2 : tipo === 'turbine' ? 1.5 : 1;
     spr.setScale(scala);
     const w = spr.width;
     const h = spr.height;
@@ -1489,6 +1789,8 @@ export class ScenaStanza extends Phaser.Scene {
     if (tipo === 'cariddi') {
       corpo.setSize(30, 22).setOffset((w - 30) / 2, (h - 22) / 2);
       corpo.immovable = true;
+    } else if (tipo === 'turbine') {
+      corpo.setSize(18, 10).setOffset((w - 18) / 2, h - 12);
     } else {
       const bw = Math.min(10, w - 2);
       corpo.setSize(bw, 6).setOffset((w - bw) / 2, h - 7);
@@ -1496,11 +1798,8 @@ export class ScenaStanza extends Phaser.Scene {
     corpo.pushable = !BOSS.includes(tipo);
     // gabbiani e meduse volano: passano sopra muri, scogli e acqua
     if (VOLANTI.includes(tipo)) corpo.checkCollision.none = true;
-    if (tipo === 'anfora') spr.play('anfora_salta');
-    if (tipo === 'pantegana') spr.play('pantegana_corre');
-    if (tipo === 'gabbiano') spr.play('gabbiano_vola');
-    if (tipo === 'medusa') spr.play('medusa_pulsa');
-    if (tipo === 'cariddi') spr.play('cariddi_bocca');
+    const anim = ANIM_NEMICO[tipo];
+    if (anim && this.anims.exists(anim)) spr.play(anim);
     const pv = Math.round(def.pv * diff.pvNemici);
     const n: Nemico = {
       tipo,
@@ -1533,7 +1832,7 @@ export class ScenaStanza extends Phaser.Scene {
 
   /** Altezza del "centro" di un nemico rispetto ai piedi (per mirare al corpo e non alle scarpe). */
   private centroY(n: Nemico): number {
-    return n.tipo === 'pantegana' || n.tipo === 'granchio' || n.tipo === 'cariddi' ? 0 : n.tipo === 'centurione' ? 6 : 2;
+    return n.tipo === 'pantegana' || n.tipo === 'granchio' || n.tipo === 'cariddi' || n.tipo === 'turbine' ? 0 : n.tipo === 'centurione' ? 6 : n.tipo === 'pupo_stregato' ? 5 : 2;
   }
 
   private aggiornaNemico(n: Nemico, time: number): void {
@@ -1745,6 +2044,127 @@ export class ScenaStanza extends Phaser.Scene {
         }
         break;
       }
+      case 'lapillo': {
+        // sasso di fuoco: saltella verso il cugino a balzi
+        const balzo = (time + n.lato * 300) % 700 < 380;
+        s.setVelocity(balzo ? (dx / d) * n.vel * 1.5 : 0, balzo ? (dy / d) * n.vel * 1.5 : 0);
+        break;
+      }
+      case 'scarrafuni': {
+        // scarafaggio gigante: corre a zig-zag, ogni tanto si ferma un attimo
+        const fermo = (time + n.lato * 500) % 1600 < 280;
+        const zig = Math.sin(time / 90 + n.lato) * 0.7;
+        s.setVelocity(fermo ? 0 : ((dx / d) - (dy / d) * zig) * n.vel, fermo ? 0 : ((dy / d) + (dx / d) * zig) * n.vel);
+        break;
+      }
+      case 'vampata': {
+        // fiamma che fluttua a distanza e lancia fiammelle a ventaglio
+        let vx = 0;
+        let vy = 0;
+        if (!preparando) {
+          const verso = d > 95 ? 1 : d < 55 ? -1 : 0;
+          vx = (dx / d) * verso + (-dy / d) * n.lato * 0.5 + Math.sin(time / 300) * 0.2;
+          vy = (dy / d) * verso + (dx / d) * n.lato * 0.5;
+          const corpo = s.body as Phaser.Physics.Arcade.Body;
+          if (corpo.blocked.left || corpo.blocked.right || corpo.blocked.up || corpo.blocked.down) n.lato = -n.lato;
+        }
+        s.setVelocity(vx * n.vel, vy * n.vel);
+        if (time >= n.prossimoAttacco && d < 150 && this.inVista(s.x, s.y, e.spr.x, e.spr.y)) {
+          n.preparaFino = time + 500;
+          n.prossimoAttacco = time + (DEF_NEMICI.vampata.cadenza + Math.random() * 500) * diff.cadenzaNemici;
+          this.time.delayedCall(500, () => {
+            if (!s.active || this.time.now < n.storditoFino) return;
+            const b = this.eroeVicino(s.x, s.y);
+            if (!b) return;
+            const base = Math.atan2(b.spr.y + 3 - s.y, b.spr.x - s.x);
+            for (const k of [-1, 0, 1]) this.proiettileNemico(s.x, s.y, Math.cos(base + k * 0.32), Math.sin(base + k * 0.32), 90, 'fiammella');
+            this.suona('fuoco', 150);
+          });
+        }
+        break;
+      }
+      case 'pupo_stregato': {
+        // pupo di Mastro Turi stregato: avanza con la spada e tira un fendente quando è vicino
+        if (preparando) s.setVelocity(0, 0);
+        else if (d > 16) s.setVelocity((dx / d) * n.vel, (dy / d) * n.vel);
+        else s.setVelocity(0, 0);
+        if (time >= n.prossimoAttacco && d < 30) {
+          n.preparaFino = time + 420;
+          n.prossimoAttacco = time + DEF_NEMICI.pupo_stregato.cadenza * diff.cadenzaNemici;
+          this.time.delayedCall(420, () => {
+            if (!s.active || this.time.now < n.storditoFino) return;
+            const g = this.add.graphics().setDepth(4300);
+            const a = Math.atan2(e.spr.y - s.y, e.spr.x - s.x);
+            g.lineStyle(3, 0xfbf7ef, 0.9).beginPath().arc(s.x, s.y + 3, 18, a - 1, a + 1).strokePath();
+            this.tweens.add({ targets: g, alpha: 0, duration: 200, onComplete: () => g.destroy() });
+            this.suona('mancato', 100);
+            for (const id of this.inCampo()) {
+              const h = this.eroi[id];
+              if (!h.ko && h.inCampo && Phaser.Math.Distance.Between(h.spr.x, h.spr.y, s.x, s.y + 3) < 26) this.ferisciEroe(h, 1, s.x, s.y);
+            }
+          });
+        }
+        break;
+      }
+      case 'turbine': {
+        // vortice di sabbia rovente: vaga per la sala rimbalzando, spara anelli di sabbia e si lancia sul cugino
+        if (time < n.caricaFino) {
+          s.setVelocity(n.caricaDir.x * 150, n.caricaDir.y * 150);
+          const corpo = s.body as Phaser.Physics.Arcade.Body;
+          if (corpo.blocked.left || corpo.blocked.right || corpo.blocked.up || corpo.blocked.down) {
+            n.caricaFino = 0;
+            n.storditoFino = time + 800;
+            this.cameras.main.shake(150, 0.006);
+            this.particelle.terracotta.explode(14, s.x, s.y);
+          }
+          break;
+        }
+        if (Math.random() < 0.3) this.particelle.terracotta.emitParticleAt(s.x + (Math.random() - 0.5) * 30, s.y + 8, 1);
+        if (preparando) s.setVelocity(0, 0);
+        else {
+          if (!n.caricaDir.lengthSq() || Math.random() < 0.01) n.caricaDir.set(Math.random() - 0.5, Math.random() - 0.5).normalize();
+          const corpo = s.body as Phaser.Physics.Arcade.Body;
+          if (corpo.blocked.left || corpo.blocked.right) n.caricaDir.x = -n.caricaDir.x;
+          if (corpo.blocked.up || corpo.blocked.down) n.caricaDir.y = -n.caricaDir.y;
+          s.setVelocity(n.caricaDir.x * n.vel + (dx / d) * 10, n.caricaDir.y * n.vel + (dy / d) * 10);
+        }
+        if (time >= n.prossimoAttacco) {
+          n.attacchi++;
+          n.preparaFino = time + 600;
+          n.prossimoAttacco = time + DEF_NEMICI.turbine.cadenza * diff.cadenzaNemici;
+          const k = n.attacchi % 3;
+          this.time.delayedCall(600, () => {
+            if (!s.active || this.time.now < n.storditoFino || this.fase !== 'gioco') return;
+            if (k === 1) {
+              // anello di sabbia
+              const q = this.difficolta === 'difficile' ? 14 : this.difficolta === 'facile' ? 8 : 10;
+              const off = Math.random() * Math.PI;
+              for (let j = 0; j < q; j++) {
+                const a = off + (j / q) * Math.PI * 2;
+                this.proiettileNemico(s.x, s.y, Math.cos(a), Math.sin(a), 80, 'granello');
+              }
+              this.scritta(s.x, s.y - 26, 'SSSSS!', 'font-oro', 700);
+            } else if (k === 2) {
+              // spirale: tre raffiche ruotate
+              for (let r = 0; r < 3; r++)
+                this.time.delayedCall(r * 220, () => {
+                  if (!s.active) return;
+                  for (let j = 0; j < 4; j++) {
+                    const a = (j / 4) * Math.PI * 2 + r * 0.4;
+                    this.proiettileNemico(s.x, s.y, Math.cos(a), Math.sin(a), 95, 'granello');
+                  }
+                });
+            } else {
+              // si lancia sul cugino
+              const b = this.eroeVicino(s.x, s.y);
+              if (!b) return;
+              n.caricaDir.set(b.spr.x - s.x, b.spr.y - s.y).normalize();
+              n.caricaFino = this.time.now + 650;
+            }
+          });
+        }
+        break;
+      }
       case 'centurione': {
         if (time < n.caricaFino) {
           s.setVelocity(n.caricaDir.x * 165, n.caricaDir.y * 165);
@@ -1799,7 +2219,7 @@ export class ScenaStanza extends Phaser.Scene {
       if (h.ko || !h.inCampo) continue;
       const dist = Phaser.Math.Distance.Between(h.spr.x, h.spr.y + 4, s.x, s.y + (n.tipo === 'centurione' ? 8 : 0));
       // Cariddi fa male solo mentre risucchia: nelle pause chi combatte corpo a corpo può colpirla da vicino
-      const tocca = ['pantegana', 'centurione', 'granchio', 'medusa'].includes(n.tipo) || ((n.tipo === 'gabbiano' || n.tipo === 'cariddi') && time < n.caricaFino);
+      const tocca = ['pantegana', 'centurione', 'granchio', 'medusa', 'lapillo', 'scarrafuni', 'turbine'].includes(n.tipo) || ((n.tipo === 'gabbiano' || n.tipo === 'cariddi') && time < n.caricaFino);
       if (dist < n.raggio + 5 && tocca) this.ferisciEroe(h, 1, s.x, s.y);
     }
   }
@@ -1848,7 +2268,7 @@ export class ScenaStanza extends Phaser.Scene {
       this.cameras.main.shake(300, 0.01);
     }
     this.statistiche.nemiciSconfitti++;
-    const COLORE: Partial<Record<TipoNemico, string>> = { anfora: 'terracotta', pantegana: 'grigio_pietra', gabbiano: 'bianco', medusa: 'rosa', cariddi: 'azzurro_chiaro' };
+    const COLORE: Partial<Record<TipoNemico, string>> = { anfora: 'terracotta', pantegana: 'grigio_pietra', gabbiano: 'bianco', medusa: 'rosa', cariddi: 'azzurro_chiaro', lapillo: 'arancio', vampata: 'arancio', scarrafuni: 'grigio_pietra', pupo_stregato: 'oro', turbine: 'terracotta' };
     const colore = COLORE[n.tipo] ?? 'rosso';
     this.particelle[colore].explode(BOSS.includes(n.tipo) ? 40 : 16, s.x, s.y);
     this.particelle.bianco.explode(6, s.x, s.y);

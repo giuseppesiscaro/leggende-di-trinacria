@@ -172,7 +172,91 @@ const TESTA: Record<string, Griglia> = {
     '.OHHHfFFFFFFFFO.',
     '..OOOOOOOOOOOO..',
   ],
-  za_pina: [ // capelli grigi raccolti nel tuppo
+  za_pina: [ // Catania: capelli grigi corti e ricci
+    '...O.O.O.O......',
+    '..OHOYOHOYO.....',
+    '.OHYHHYHHYHOO...',
+    '.OHHHHHHHHHHHO..',
+    'OHHYHHHHYHHHHHO.',
+    'OHHHHHFFFFFFFFFO',
+    'OHHHHFFFFFFFFFFO',
+    'OHHHfFFFFEFFFEFO',
+    'OHHHfFFFFEFFFEFO',
+    'OHHHfFFFFCFFFFFO',
+    '.OHHHfFFFFFFFFO.',
+    '..OOOOOOOOOOOO..',
+  ],
+  don_saro: [ // calvo, barba grigia
+    '....OOOOOOO.....',
+    '..OOFFFFFFFOO...',
+    '.OFFFFFFFFFFFO..',
+    '.OFFFFFFFFFFFFO.',
+    'OHFFFFFFFFFFFFO.',
+    'OHHFFFFFFFFFFFFO',
+    'OHHHfFFFFFFFFFFO',
+    'OHHHfFFFFEFFFEFO',
+    'OHHHfFFFFEFFFEFO',
+    'OHHHMMFMMMMMMMFO',
+    '.OHHMMMMMMMMMMO.',
+    '..OOOOOOOOOOOO..',
+  ],
+  gnazio: [ // capelli neri corti
+    '...O.O.O.O......',
+    '..OHOHOHOHO.....',
+    '.OHHHHHHHHHOO...',
+    '.OHHHHHHHHHHHO..',
+    'OHHHHHHHHHHHHHO.',
+    'OHHHHHFFFFFFFFFO',
+    'OHHHHFFFFFFFFFFO',
+    'OHHHfFFFFEFFFEFO',
+    'OHHHfFFFFEFFFEFO',
+    'OHHHfFFFFCFFFFFO',
+    '.OHHHfFFFFFFFFO.',
+    '..OOOOOOOOOOOO..',
+  ],
+  mastro_turi: [ // calvo, capelli e barba bianchi, occhiali d'oro
+    '....OOOOOOO.....',
+    '..OOFFFFFFFOO...',
+    '.OFFFFFFFFFFFO..',
+    '.OFFFFFFFFFFFFO.',
+    'OHFFFFFFFFFFFFO.',
+    'OHHFFFFFFFFFFFFO',
+    'OHHHfFFFFFFFFFFO',
+    'OHHHfFFGEGGGEGFO',
+    'OHHHfFFGEGFGEGFO',
+    'OHHHfFFHHHHHHFFO',
+    '.OHHHHHHHHHHHHO.',
+    '..OOOOOOOOOOOO..',
+  ],
+  turista: [ // capelli biondi, occhiali da sole
+    '...O.O.O.O......',
+    '..OHOHOHOHO.....',
+    '.OHHHHHHHHHOO...',
+    '.OHHHHHHHHHHHO..',
+    'OHHHHHHHHHHHHHO.',
+    'OHHHHHFFFFFFFFFO',
+    'OHHHHFFFFFFFFFFO',
+    'OHHHfFFGEGGGEGFO',
+    'OHHHfFFGEGFGEGFO',
+    'OHHHfFFFFCFFFFFO',
+    '.OHHHfFFFFFFFFO.',
+    '..OOOOOOOOOOOO..',
+  ],
+  mastro_nino: [ // calvo, barba grigia
+    '....OOOOOOO.....',
+    '..OOFFFFFFFOO...',
+    '.OFFFFFFFFFFFO..',
+    '.OFFFFFFFFFFFFO.',
+    'OHFFFFFFFFFFFFO.',
+    'OHHFFFFFFFFFFFFO',
+    'OHHHfFFFFFFFFFFO',
+    'OHHHfFFFFEFFFEFO',
+    'OHHHfFFFFEFFFEFO',
+    'OHHHMMFMMMMMMMFO',
+    '.OHHMMMMMMMMMMO.',
+    '..OOOOOOOOOOOO..',
+  ],
+  za_nunzia: [ // capelli grigi raccolti nel tuppo
     '.....OOO........',
     '....OHYHO.......',
     '..OOOHHHOOO.....',
@@ -274,7 +358,13 @@ const DEF_EROI: Record<string, DefEroe> = {
   sora_nina: { corpo: 'tunica', colori: { H: 'rosso_scuro', X: '#5a1a1a', Y: 'rosso', B: 'rosa', b: '#c9708f', D: 'bianco', L: 'rosa', S: 'basalto_scuro' } },
   livia: { corpo: 'base', colori: { H: 'castano', X: 'castano_scuro', Y: 'legno', G: 'basalto', B: 'ocra', b: 'ocra_scura', D: 'bianco', L: 'castano', S: 'castano_scuro' } },
   sor_settimio: { corpo: 'base', colori: { H: 'grigio_pietra', X: 'basalto_chiaro', Y: 'calcare_ombra', G: 'basalto', B: 'verde_scuro', b: '#1f4a28', D: 'oro', L: 'verde_scuro', S: 'basalto_scuro' } },
-  za_pina: { corpo: 'tunica', colori: { H: 'grigio_pietra', X: 'basalto_chiaro', Y: 'bianco', B: 'azzurro', b: 'blu', D: 'bianco', L: 'azzurro', S: 'basalto_scuro' } },
+  za_pina: { corpo: 'tunica', colori: { H: 'grigio_pietra', X: 'basalto_chiaro', Y: 'calcare_ombra', B: 'basalto_scuro', b: 'contorno', D: 'bianco', L: 'basalto_scuro', S: 'contorno' } },
+  don_saro: { corpo: 'base', colori: { H: 'grigio_pietra', M: 'grigio_pietra', B: 'bianco', b: 'calcare_ombra', D: 'verde', L: 'blu_scuro', S: 'contorno' } },
+  gnazio: { corpo: 'base', colori: { H: 'nero_capelli', B: 'blu', b: 'blu_scuro', D: 'bianco', L: 'grigio_pietra', S: 'oro' } },
+  mastro_turi: { corpo: 'base', colori: { H: 'calcare', G: 'oro', B: 'rosso_scuro', b: '#5a1a1a', D: 'oro', L: 'castano_scuro', S: 'contorno' } },
+  turista: { corpo: 'righe', colori: { H: 'ocra', G: 'contorno', B: 'arancio', b: 'ocra_scura', D: 'azzurro', L: 'ocra', S: 'bianco' } },
+  mastro_nino: { corpo: 'tunica', colori: { H: 'grigio_pietra', M: 'grigio_pietra', B: 'legno_scuro', b: '#3a2418', D: 'oro', L: 'basalto_scuro', S: 'contorno' } },
+  za_nunzia: { corpo: 'tunica', colori: { H: 'grigio_pietra', X: 'basalto_chiaro', Y: 'bianco', B: 'azzurro', b: 'blu', D: 'bianco', L: 'azzurro', S: 'basalto_scuro' } },
   capitano_ninu: { corpo: 'righe', colori: { H: 'grigio_pietra', X: 'basalto_chiaro', Y: 'bianco', K: 'bianco', e: 'oro', M: 'grigio_pietra', B: 'blu_scuro', b: '#1a2350', D: 'bianco', L: 'blu_scuro', S: 'basalto_scuro', F: 'pelle_ombra' } },
   nonna_tindara: { corpo: 'tunica', colori: { H: 'bianco', X: 'calcare_ombra', Y: 'bianco', G: 'basalto', B: 'basalto_scuro', b: 'contorno', D: 'grigio_pietra', L: 'basalto_scuro', S: 'contorno' } },
   colapesce: { corpo: 'righe', colori: { H: 'nero_capelli', X: '#1b1418', Y: 'verde', B: 'azzurro', b: 'blu', D: 'verde', L: 'azzurro', S: 'verde', F: 'pelle_ombra', f: '#a8643c' } },
@@ -653,6 +743,8 @@ const SPRITE_PICCOLI: Record<string, { g: Griglia; c: Colori }> = {
   },
   fionda: { g: ['....O.O', 'OOOOsOs', 'LLLLsss', 'OOOOsOs', '....O.O'], c: { O: 'contorno', L: 'legno', s: 'legno_scuro' } },
   stordito: { g: ['.O...O.', 'OeO.OeO', '.O...O.'], c: { O: 'contorno', e: 'oro' } },
+  fiammella: { g: ['..O..', '.OyO.', 'OyoaO', 'OoaaO', '.OOO.'], c: { O: 'rosso_scuro', y: 'oro', o: 'arancio', a: 'rosso' } },
+  granello: { g: ['.OO.', 'OyoO', 'OooO', '.OO.'], c: { O: 'ocra_scura', y: 'calcare', o: 'ocra' } },
   goccia: { g: ['..O..', '.OcO.', 'OcaaO', 'OaaaO', '.OOO.'], c: { O: 'blu_scuro', c: 'bianco', a: 'azzurro_chiaro' } },
 };
 
@@ -684,6 +776,36 @@ function creaFoglio(scena: Phaser.Scene, chiave: string, fotogrammi: { g: Grigli
       for (const s of strati) disegna(ctx, s.g, s.col, i * w + (s.dx ?? 0), s.dy ?? 0, bianco);
       t.add(i, 0, i * w, 0, w, h);
     });
+    t.refresh();
+  }
+}
+
+/** Disegno di uno sprite del gioco a turni (anche quelli copiati da un altro con i colori cambiati). */
+function vecchio(nome: string): { righe: string[]; sost?: Record<string, string>; w: number; h: number } {
+  const d = SPRITE[nome];
+  if (d.da) return { righe: SPRITE[d.da].disegno ?? [], sost: d.sostituisci, w: d.larghezza, h: d.altezza };
+  return { righe: d.disegno ?? [], w: d.larghezza, h: d.altezza };
+}
+
+/** Foglio di fotogrammi da sprite del gioco a turni (con "dy" per un saltello, "flip" specchiato) e la versione bianca per il lampo. */
+function foglioVecchio(scena: Phaser.Scene, chiave: string, fotogrammi: { nome: string; dy?: number; flip?: boolean }[]): void {
+  const { w, h } = vecchio(fotogrammi[0].nome);
+  for (const bianco of [false, true]) {
+    const k = bianco ? `${chiave}_lampo` : chiave;
+    if (scena.textures.exists(k)) continue;
+    const t = scena.textures.createCanvas(k, w * fotogrammi.length, h)!;
+    const ctx = t.getContext();
+    fotogrammi.forEach((f, i) => {
+      const v = vecchio(f.nome);
+      const righe = f.flip ? v.righe.map((r) => r.split('').reverse().join('')) : v.righe;
+      disegnaMatrice(ctx, righe, i * w, f.dy ?? 0, v.sost);
+      t.add(i, 0, i * w, 0, w, h);
+    });
+    if (bianco) {
+      const img = ctx.getImageData(0, 0, w * fotogrammi.length, h);
+      for (let j = 0; j < img.data.length; j += 4) if (img.data[j + 3]) img.data[j] = img.data[j + 1] = img.data[j + 2] = 255;
+      ctx.putImageData(img, 0, 0);
+    }
     t.refresh();
   }
 }
@@ -748,14 +870,14 @@ export function creaSprite(scena: Phaser.Scene): void {
   const crepata = COLONNA.map((r, y) => r.split('').map((ch, x) => (ch !== '.' && ch !== 'O' && Math.abs(x - (3 + Math.floor(y / 2))) < 1 && y > 2 && y < COLONNA.length - 2 ? 'O' : ch)).join(''));
   creaFoglio(scena, 'colonna_crepata', [[{ g: crepata, col: COL_COLONNA }]], 12, crepata.length);
   // personaggi di Fiumicino e dello Stretto
-  for (const id of ['zia_sarah', 'sora_nina', 'livia', 'sor_settimio', 'pilota', 'za_pina', 'capitano_ninu', 'nonna_tindara', 'colapesce']) {
+  for (const id of ['za_pina', 'don_saro', 'gnazio', 'mastro_turi', 'turista', 'mastro_nino', 'zia_sarah', 'sora_nina', 'livia', 'sor_settimio', 'pilota', 'za_nunzia', 'capitano_ninu', 'nonna_tindara', 'colapesce']) {
     creaFoglio(scena, `eroe_${id}`, POSE.map((p) => [grigliaEroe(id, p)]), 16, 19);
     const e = grigliaEroe(id, 'fermo');
     creaFoglio(scena, `testa_${id}`, [[{ g: e.g.slice(0, 12), col: e.col }]], 16, 12);
   }
   // ritratti dei dialoghi (32x32, la testa ingrandita x2): sostituiscono quelli del gioco a turni
   const ritratti: Record<string, { g: Griglia; col: Colori }> = {};
-  for (const id of ['aurora', 'carla', 'antonio', 'isabella', 'zio_peppe', 'zia_sarah', 'sora_nina', 'livia', 'sor_settimio', 'pilota', 'za_pina', 'capitano_ninu', 'nonna_tindara', 'colapesce']) {
+  for (const id of ['aurora', 'carla', 'antonio', 'isabella', 'zio_peppe', 'za_pina', 'don_saro', 'gnazio', 'mastro_turi', 'turista', 'mastro_nino', 'zia_sarah', 'sora_nina', 'livia', 'sor_settimio', 'pilota', 'za_nunzia', 'capitano_ninu', 'nonna_tindara', 'colapesce']) {
     const e = grigliaEroe(id, 'fermo');
     ritratti[id] = { g: e.g.slice(0, 15), col: e.col };
   }
@@ -775,6 +897,55 @@ export function creaSprite(scena: Phaser.Scene): void {
         ctx.fillStyle = hx(r.col[ch]);
         ctx.fillRect(x * 2, 2 + y * 2, 2, 2);
       }
+    t.refresh();
+  }
+  // bancarella della pescheria: tenda a strisce e pesce sul ghiaccio (un pezzo da una casella)
+  const BANCARELLA = pennello(16, 18, (x, y) => {
+    if (y < 6) return y === 0 ? 'O' : Math.floor(x / 4) % 2 ? 'w' : 'r';
+    if (y === 6) return 'R';
+    if (y < 14) {
+      const pesce = ((x + (y > 9 ? 4 : 0)) % 8) - 3.5;
+      if (y % 4 !== 0 && Math.abs(pesce) < 2.6 - Math.abs((y % 4) - 2) * 0.4) return x % 8 === 1 ? 'O' : 's';
+      return (x + y) % 5 === 0 ? 'w' : 'g';
+    }
+    if (y === 14) return 'O';
+    return x === 1 || x === 14 ? 'l' : '.';
+  });
+  creaFoglio(scena, 'bancarella', [[{ g: BANCARELLA, col: { O: 'contorno', w: 'bianco', r: 'rosso', R: 'rosso_scuro', s: 'grigio_pietra', g: 'azzurro_chiaro', l: 'legno_scuro' } }]], 16, 18);
+  // Capitolo 1: nemici, Sole, U Liotru e i pupi, presi dai disegni del gioco a turni
+  for (const [k, fot] of [
+    ['lapillo', [{ nome: 'lapillo' }, { nome: 'lapillo', dy: 1 }]],
+    ['vampata', [{ nome: 'vampata' }, { nome: 'vampata', flip: true }]],
+    ['scarrafuni', [{ nome: 'scarrafuni' }, { nome: 'scarrafuni', dy: 1 }]],
+    ['pupo_stregato', [{ nome: 'pupo_stregato' }, { nome: 'pupo_stregato', dy: 1 }]],
+    ['turbine', [{ nome: 'turbine' }, { nome: 'turbine', flip: true }]],
+    ['eroe_sole', [{ nome: 'sole' }, { nome: 'sole_2' }, { nome: 'sole' }]],
+    ['eroe_ciro', [{ nome: 'ciro' }, { nome: 'ciro_2' }, { nome: 'ciro' }]],
+    ['testa_sole', [{ nome: 'sole' }]],
+    ['testa_ciro', [{ nome: 'ciro' }]],
+    ['vecchio_liotru', [{ nome: 'liotru' }]],
+    ['vecchio_pupo', [{ nome: 'pupo' }]],
+    ['vecchio_pupo2', [{ nome: 'pupo2' }]],
+  ] as [string, { nome: string; dy?: number; flip?: boolean }[]][])
+    if (SPRITE[fot[0].nome]) foglioVecchio(scena, k, fot);
+  // ritratti dei personaggi speciali: un ritaglio 16x16 ingrandito x2 (come nel gioco a turni)
+  for (const [id, nome, rx, ry] of [
+    ['sole', 'sole', 0, 0],
+    ['ciro', 'ciro', 0, 0],
+    ['liotru', 'liotru', 0, 19],
+    ['turbine', 'turbine', 8, 0],
+  ] as [string, string, number, number][]) {
+    const k = `rit-${id}`;
+    if (scena.textures.exists(k) || !SPRITE[nome]) continue;
+    const v = vecchio(nome);
+    const tmp = document.createElement('canvas');
+    tmp.width = v.w;
+    tmp.height = v.h;
+    disegnaMatrice(tmp.getContext('2d')!, v.righe, 0, 0, v.sost);
+    const t = scena.textures.createCanvas(k, 32, 32)!;
+    const ctx = t.getContext();
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(tmp, rx, ry, 16, 16, 0, 0, 32, 32);
     t.refresh();
   }
   // il mosaico di Tifeo del gioco a turni (coperto di sabbia e svelato), riusato così com'è
@@ -805,12 +976,22 @@ export function creaSprite(scena: Phaser.Scene): void {
     g.destroy();
   }
   // Animazioni di camminata (fermo -> passo A -> fermo -> passo B)
-  for (const k of ['eroe_aurora', 'eroe_carla', 'eroe_antonio', 'eroe_isabella', 'eroe_zio_peppe', 'legionario', 'centurione', 'eroe_zia_sarah', 'eroe_sora_nina', 'eroe_livia', 'eroe_sor_settimio', 'eroe_pilota', 'eroe_za_pina', 'eroe_capitano_ninu', 'eroe_nonna_tindara', 'eroe_colapesce']) {
+  for (const k of ['eroe_aurora', 'eroe_carla', 'eroe_antonio', 'eroe_isabella', 'eroe_zio_peppe', 'legionario', 'centurione', 'eroe_zia_sarah', 'eroe_sora_nina', 'eroe_livia', 'eroe_sor_settimio', 'eroe_pilota', 'eroe_za_nunzia', 'eroe_capitano_ninu', 'eroe_nonna_tindara', 'eroe_colapesce']) {
     if (scena.anims.exists(`${k}_cammina`)) continue;
     scena.anims.create({ key: `${k}_cammina`, frames: [1, 0, 2, 0].map((f) => ({ key: k, frame: f })), frameRate: 10, repeat: -1 });
   }
   if (!scena.anims.exists('anfora_salta')) scena.anims.create({ key: 'anfora_salta', frames: [0, 1].map((f) => ({ key: 'anfora', frame: f })), frameRate: 4, repeat: -1 });
   if (!scena.anims.exists('pantegana_corre')) scena.anims.create({ key: 'pantegana_corre', frames: [0, 1].map((f) => ({ key: 'pantegana', frame: f })), frameRate: 12, repeat: -1 });
+  for (const [k, a, fps] of [
+    ['lapillo', 'lapillo_salta', 6],
+    ['vampata', 'vampata_arde', 6],
+    ['scarrafuni', 'scarrafuni_corre', 12],
+    ['pupo_stregato', 'pupo_marcia', 5],
+    ['turbine', 'turbine_gira', 10],
+    ['eroe_sole', 'sole_corre', 10],
+    ['eroe_ciro', 'ciro_corre', 10],
+  ] as [string, string, number][])
+    if (scena.textures.exists(k) && !scena.anims.exists(a)) scena.anims.create({ key: a, frames: [0, 1].map((f) => ({ key: k, frame: f })), frameRate: fps, repeat: -1 });
   for (const [k, fps] of [
     ['granchio', 10],
     ['gabbiano', 6],

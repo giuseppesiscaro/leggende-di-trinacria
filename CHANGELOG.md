@@ -4,6 +4,27 @@ Tutte le modifiche rilevanti al gioco, dalla più recente.
 
 
 
+## [Prototipo azione, prova 4: il capitolo 1, Catania] — ramo `nuova-versione`, 2026-12-08
+
+La storia riparte dall'inizio, come nel gioco a turni.
+
+- **Si parte da: Capitolo 1** (nuova scelta di base), oltre a Fiumicino e Stretto. Il capitolo 1 si gioca solo con Aurora.
+- **Testi originali** del capitolo 1 (copiati nel file `dati/azione/dialoghi.json`). Cambiate solo le spiegazioni dei comandi
+  (Parla, attacco, AIUTO), la sorgente, il negozio e la frase finale.
+- **Catania**: Piazza del Duomo (Liotru, Duomo, Amenano, bancarelle), Via Etnea, bottega dei pupi di Mastro Turi,
+  armeria di Mastro Nino. Personaggi nuovi disegnati: Za' Pina, Don Saro, Gnazio, Mastro Turi, il turista, Mastro Nino.
+  Cartelli sopra le porte della piazza.
+- **Armeria = negozio semplice**: arancino (+3 vita) 10 tarì, scudo in più 30, cuore in più 40.
+- **Cugini e cani come aiutanti**: chi si unisce al gruppo (Antonio, Carla, Isabella) e Sole si chiamano col tasto AIUTO.
+  Sole gira la coda e stordisce i nemici vicini; Ciro (per i capitoli dopo) abbaia e li spinge via.
+- **Le Terme sotto il Duomo**, sette stanze: buio finché non si accendono le torce, sabbia dove Sole scava, canali d'acqua,
+  la sorgente che cura. Nemici nuovi: lapillo, vampata, scarrafuni, pupo stregato. Boss: **Turbine di Sabbia**.
+- Il cibo trovato nei dialoghi cura subito (se la vita è piena diventa tarì).
+- La Za Pina dello Stretto si chiama ora **Za Nunzia**, per non confonderla con la Za' Pina di Catania.
+- Nomi delle stanze più corti, perché non coprano il nome del cugino in alto.
+- Pilota automatico: `node strumenti/prova-azione.mjs <difficoltà> aurora cap1` gioca il capitolo 1; la prova dei tocchi
+  controlla anche la scelta del capitolo 1.
+
 ## [Prototipo azione, prova 3: lo Stretto di Messina] — ramo `nuova-versione`, 2026-12-08
 
 Dopo la prova dei ragazzi ("un po' più divertente", difficoltà giusta, dialoghi troppo lunghi): un livello nuovo e dialoghi brevi.
@@ -11,7 +32,7 @@ Dopo la prova dei ragazzi ("un po' più divertente", difficoltà giusta, dialogh
 - **Dialoghi brevi**: i dialoghi del capitolo 4 nel prototipo sono stati riscritti più corti (file `dati/azione/dialoghi.json`;
   il gioco a turni tiene quelli lunghi). Stessi flag della storia.
 - **Torre Faro** (paese da esplorare): il Pilone, la feluca del pesce spada, i laghetti, le casette. Personaggi nuovi:
-  Za Pina, il Capitano Ninu, Nonna Tindara, Colapesce. Il Capitano dà il giubbotto: senza, il cancello verso la costa resta chiuso.
+  Za Nunzia, il Capitano Ninu, Nonna Tindara, Colapesce. Il Capitano dà il giubbotto: senza, il cancello verso la costa resta chiuso.
 - **Sei stanze sulla costa** e una grotta: spiaggia, reti, barca rovesciata (sorgente che cura, Fata Morgana, forziere col
   corallo portafortuna), scogli, faro di Capo Peloro, gorgo di Cariddi, grotta di Colapesce.
 - **Nemici nuovi**: granchio (scatto e pizzico), gabbiano (gira e si tuffa, vola sopra gli ostacoli), medusa (scossa ad anello).

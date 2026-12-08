@@ -35,6 +35,9 @@ export class Dialogo extends Phaser.Scene {
   attivo = false;
   /** Per i test automatici: va avanti da solo e sceglie sempre l'ultima opzione. */
   automatico = false;
+  /** Nei test: quale opzione sceglie il pilota automatico (di solito l'ultima, ma non "Non ancora"). */
+  sceltaAuto: ((opzioni: string[]) => number) | null = null;
+  private opzioni: string[] = [];
   /** Chi parla al posto di un nome generico (nel prototipo azione "eroe" è il cugino che si guida). */
   alias: Record<string, string> = {};
   private prossimoAuto = 0;
@@ -157,7 +160,7 @@ export class Dialogo extends Phaser.Scene {
     if (this.attivo && this.automatico && _t > this.prossimoAuto) {
       this.prossimoAuto = _t + 60;
       if (this.lista) {
-        this.lista.seleziona(-1); // l'ultima (l'indice gira)
+        this.lista.seleziona(this.sceltaAuto ? this.sceltaAuto(this.opzioni) : -1); // di solito l'ultima (l'indice gira)
         this.lista.conferma();
       } else if (this.pagine.length) {
         this.caratteriMostrati = this.totalePagina;
@@ -207,6 +210,7 @@ export class Dialogo extends Phaser.Scene {
     const w = W - 24;
     const boxH = RIGHE_PER_PAGINA * ALTEZZA_RIGA + 10;
     return new Promise((risolvi) => {
+      this.opzioni = opzioni;
       const lista = new Lista(this, 0, 0, w, opzioni.map((t) => ({ testo: t })));
       lista.setPosition(W - w - 2, H - boxH - 4 - lista.altezza - 18);
       this.lista = lista;

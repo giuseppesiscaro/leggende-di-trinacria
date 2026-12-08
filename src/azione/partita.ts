@@ -11,6 +11,8 @@ export interface Partita {
   pv: number;
   pvMax: number;
   scudo: number;
+  /** Scudo massimo (si può alzare comprando all'armeria). */
+  scudoMax: number;
   energia: number;
   /** Quanto manca (ms) prima di poter chiamare di nuovo un cugino. */
   aiutoAttesa: number;
@@ -35,6 +37,7 @@ export function creaPartita(eroe: IdEroe, difficolta: Difficolta, pvMax: number,
     pv: pvMax,
     pvMax,
     scudo: 3,
+    scudoMax: 3,
     energia: 100,
     aiutoAttesa: 0,
     visitate: new Set(),

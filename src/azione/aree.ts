@@ -7,15 +7,19 @@
 //   Porto:      c colonna  r colonna rotta  x cassa  v vaso  b braciere  w acqua del lago  F fontana
 //   Fiumicino:  R tetto  h facciata di casa  B bar con tenda  a acqua del canale  p ponte  e prato  T albero  l lampione  n panchina
 //   Stretto:    m mare  y sabbia  P pilone  Y barca  k scoglio  u reti stese  L faro  (F sorgente, w pozza tra gli scogli)
+//   Catania:    , basolato bianco  E U Liotru (2x2)  X bancarella della pescheria  f facciata del Duomo  w fontana dell'Amenano
+//   Interni:    Q palco dei pupi  K bancone   Sotterranei: s sabbia smossa (dove scava Sole)
 export type Porta = 'N' | 'S' | 'E' | 'O';
-export type TipoNemico = 'pantegana' | 'anfora' | 'legionario' | 'centurione' | 'granchio' | 'gabbiano' | 'medusa' | 'cariddi';
-export const BOSS: TipoNemico[] = ['centurione', 'cariddi'];
+export type TipoNemico = 'pantegana' | 'anfora' | 'legionario' | 'centurione' | 'granchio' | 'gabbiano' | 'medusa' | 'cariddi' | 'lapillo' | 'vampata' | 'scarrafuni' | 'pupo_stregato' | 'turbine';
+export const BOSS: TipoNemico[] = ['centurione', 'cariddi', 'turbine'];
 
 export interface Npc {
   id: string;
   x: number; // casella
   y: number;
   dialogo: string;
+  /** Condizione dei dialoghi: se non vale, il personaggio non c'è (es. un cugino che si è già unito). */
+  se?: string;
 }
 export interface Interazione {
   x: number; // casella in alto a sinistra
@@ -29,14 +33,18 @@ export interface Interazione {
 export interface DefArea {
   id: string;
   nome: string;
-  tema: 'porto' | 'fiumicino' | 'faro' | 'costa';
+  tema: 'porto' | 'fiumicino' | 'faro' | 'costa' | 'catania' | 'interno' | 'terme';
   /** A quale livello appartiene (la minimappa mostra solo le stanze dello stesso livello). */
-  livello: 'porto' | 'stretto';
+  livello: 'porto' | 'stretto' | 'catania' | 'sotterranei';
+  /** Condizione per cui la stanza è al buio (es. finché Aurora non accende le torce). */
+  buio?: string;
   pianta: string[];
   /** Posizione nella minimappa (solo stanze del porto). */
   griglia?: [number, number];
   /** Dove portano le porte. */
   porte: Partial<Record<Porta, string>>;
+  /** Scritte sopra le porte (es. "Armeria"). */
+  insegne?: Partial<Record<Porta, string>>;
   /** Porta chiusa da una condizione (es. il cancello del parco senza il permesso del custode). */
   portaChiusa?: { porta: Porta; se: string; avviso: string };
   /** Dove compare il cugino all'inizio della partita (casella). */
@@ -57,7 +65,7 @@ export interface DefArea {
   dune?: [number, number, number, number][];
   segno?: 'boss' | 'fontana' | 'mosaico';
   /** Personaggi che si vedono ma non parlano (es. la colonna crepata sotto l'acqua). */
-  decorazioni?: { tex: string; x: number; y: number; scala?: number }[];
+  decorazioni?: { tex: string; x: number; y: number; scala?: number; acqua?: boolean }[];
   musica: string;
 }
 
@@ -393,7 +401,7 @@ export const AREE: Record<string, DefArea> = {
       { id: 'capitano_ninu', x: 5, y: 2, dialogo: 'st_capitano_ninu' },
       { id: 'zio_peppe', x: 8, y: 10, dialogo: 'st_zio_peppe' },
       { id: 'zia_sarah', x: 9, y: 10, dialogo: 'st_zia_sarah' },
-      { id: 'za_pina', x: 4, y: 10, dialogo: 'st_za_pina' },
+      { id: 'za_nunzia', x: 4, y: 10, dialogo: 'st_za_nunzia' },
       { id: 'nonna_tindara', x: 11, y: 11, dialogo: 'st_nonna_tindara' },
     ],
     interazioni: [{ x: 9, y: 4, w: 3, h: 3, dialogo: 'st_pilone', etichetta: 'Guarda' }],
@@ -619,9 +627,363 @@ export const AREE: Record<string, DefArea> = {
       ],
     ),
     npc: [{ id: 'colapesce', x: 7, y: 10, dialogo: 'st_colapesce' }],
-    decorazioni: [{ tex: 'colonna_crepata', x: 7 * 16, y: 9 * 16 + 4 }],
+    decorazioni: [{ acqua: true, tex: 'colonna_crepata', x: 7 * 16, y: 9 * 16 + 4 }],
     segno: 'mosaico',
     musica: 'grotta',
+  },
+
+  // ================================================================ Capitolo 1: Catania (testi originali del gioco a turni)
+
+  catania: {
+    id: 'catania',
+    nome: 'Piazza del Duomo',
+    tema: 'catania',
+    livello: 'catania',
+    griglia: [1, 1],
+    pianta: [
+      '##############',
+      '#fffffffff#gg#',
+      '#fffffffff#gg#',
+      '#............#',
+      '#.l..,,,,..l.#',
+      '#....,..,....#',
+      '#....,..,....#',
+      '#,,,,,EE,,,,,#',
+      '#....,EE,....#',
+      'G....,..,....G',
+      'G....,..,....G',
+      '#....,,,,....#',
+      '#.l........l.#',
+      '#............#',
+      '#.ww.........#',
+      '#.ww.......n.#',
+      '#............#',
+      '#.XXX....XXX.#',
+      '#............#',
+      '#.x.......x..#',
+      '#.XXX....XXX.#',
+      '#............#',
+      '######GG######',
+    ],
+    porte: { N: 'via_etnea', O: 'bottega_pupi', E: 'armeria', S: 'sott_scala' },
+    insegne: { N: 'Via Etnea', O: 'Pupi', E: 'Armeria' },
+    partenza: [7, 12],
+    portaChiusa: { porta: 'S', se: '!sotterranei_aperti', avviso: 'Una grata chiusa. Sotto è buio...' },
+    dialogoEntrata: { id: 'intro', se: '!intro_vista' },
+    npc: [
+      { id: 'za_pina', x: 3, y: 5, dialogo: 'za_pina' },
+      { id: 'antonio', x: 9, y: 13, dialogo: 'antonio', se: '!gruppo:antonio' },
+      { id: 'gnazio', x: 6, y: 18, dialogo: 'gnazio' },
+      { id: 'carla', x: 12, y: 21, dialogo: 'carla', se: '!gruppo:carla' },
+    ],
+    interazioni: [
+      { x: 5, y: 6, w: 4, h: 4, dialogo: 'liotru', etichetta: 'Parla' },
+      { x: 4, y: 3, w: 3, h: 1, dialogo: 'duomo_porta', etichetta: 'Guarda' },
+      { x: 1, y: 13, w: 3, h: 3, dialogo: 'amenano', etichetta: 'Guarda' },
+      { x: 2, y: 16, w: 2, h: 1, dialogo: 'bancarella', etichetta: 'Guarda' },
+    ],
+    forziere: { x: 1, y: 21, premio: 'tari' },
+    musica: 'mare',
+  },
+
+  via_etnea: {
+    id: 'via_etnea',
+    nome: 'Via Etnea',
+    tema: 'catania',
+    livello: 'catania',
+    griglia: [1, 0],
+    pianta: [
+      '##############',
+      '#RRRR....RRRR#',
+      '#hhhh....hhhh#',
+      '#.l........l.#',
+      '#............#',
+      '#eT........Te#',
+      '#ee........ee#',
+      '#.....RR.....#',
+      '#.....BB.....#',
+      '#............#',
+      '#............#',
+      '#RRR......RRR#',
+      '#hhh......hhh#',
+      '#.l........l.#',
+      '#............#',
+      '#eT........Te#',
+      '#ee........ee#',
+      '#............#',
+      '#............#',
+      '######GG######',
+    ],
+    porte: { S: 'catania' },
+    npc: [
+      { id: 'don_saro', x: 5, y: 9, dialogo: 'don_saro' },
+      { id: 'isabella', x: 8, y: 10, dialogo: 'isabella', se: '!gruppo:isabella' },
+      { id: 'turista', x: 4, y: 14, dialogo: 'turista' },
+    ],
+    interazioni: [{ x: 6, y: 8, w: 2, h: 1, dialogo: 'chiosco', etichetta: 'Guarda' }],
+    forziere: { x: 12, y: 18, premio: 'tari' },
+    musica: 'mare',
+  },
+
+  bottega_pupi: {
+    id: 'bottega_pupi',
+    nome: 'Bottega dei pupi',
+    tema: 'interno',
+    livello: 'catania',
+    griglia: [0, 1],
+    porte: { E: 'catania' },
+    pianta: stanza(['E'], ['QQQQQQQQQQ', '..........', '..........', '..........', '..........', '..........']),
+    npc: [{ id: 'mastro_turi', x: 3, y: 5, dialogo: 'mastro_turi' }],
+    interazioni: [{ x: 1, y: 2, w: 10, h: 2, dialogo: 'palco_pupi', etichetta: 'Guarda' }],
+    decorazioni: [
+      { tex: 'vecchio_pupo', x: 4 * 16, y: 3 * 16 + 10 },
+      { tex: 'vecchio_pupo2', x: 6 * 16, y: 3 * 16 + 10 },
+      { tex: 'vecchio_pupo', x: 8 * 16, y: 3 * 16 + 10 },
+    ],
+    forziere: { x: 9, y: 8, premio: 'vita', nome: 'Elmo di latta dei pupi' },
+    musica: 'mare',
+  },
+
+  armeria: {
+    id: 'armeria',
+    nome: 'Armeria di Mastro Nino',
+    tema: 'interno',
+    livello: 'catania',
+    griglia: [2, 1],
+    porte: { O: 'catania' },
+    pianta: stanza(['O'], ['..........', 'KKKKKKK...', '..........', '..........', '..........', '..........']),
+    npc: [{ id: 'mastro_nino', x: 9, y: 4, dialogo: 'mastro_nino' }],
+    interazioni: [{ x: 1, y: 2, w: 10, h: 2, dialogo: 'rastrelliera', etichetta: 'Guarda' }],
+    forziere: { x: 10, y: 8, premio: 'tari' },
+    musica: 'mare',
+  },
+
+  // ---------------------------------------------------------------- i sotterranei: le terme romane sotto la piazza
+  sott_scala: {
+    id: 'sott_scala',
+    nome: 'Terme: la scala',
+    tema: 'terme',
+    livello: 'sotterranei',
+    griglia: [1, 0],
+    porte: { N: 'catania', S: 'sott_pupi' },
+    pianta: stanza(
+      ['N', 'S'],
+      [
+        '............',
+        '.b........b.',
+        '............',
+        '............',
+        '............',
+        '............',
+        '............',
+        '............',
+        '.c........c.',
+        '............',
+        '.b........b.',
+        '............',
+      ],
+    ),
+    buio: '!torce_accese',
+    dialogoEntrata: { id: 'sotterranei_buio', se: '!torce_accese' },
+    mosaico: { x: 3, y: 6, w: 8, h: 6 },
+    forziere: { x: 11, y: 4, premio: 'tari' },
+    musica: 'sotterranei',
+  },
+
+  sott_pupi: {
+    id: 'sott_pupi',
+    nome: 'Terme: i pupi stregati',
+    tema: 'terme',
+    livello: 'sotterranei',
+    griglia: [1, 1],
+    porte: { N: 'sott_scala', S: 'sott_fiume' },
+    pianta: stanza(
+      ['N', 'S'],
+      [
+        '............',
+        '.b........b.',
+        '............',
+        '...c....c...',
+        '............',
+        '............',
+        '............',
+        '............',
+        '...c....c...',
+        '............',
+        '..x......v..',
+        '............',
+      ],
+    ),
+    dialogoPrimaOndata: 'pupi_prima',
+    dialogoDopo: 'pupi_dopo',
+    ondate: [
+      ['pupo_stregato', 'pupo_stregato'], // come nel gioco a turni: due pupi sbarrano la strada
+      ['pupo_stregato', 'pupo_stregato', 'lapillo', 'lapillo'],
+    ],
+    musica: 'sotterranei',
+  },
+
+  sott_fiume: {
+    id: 'sott_fiume',
+    nome: "Terme: l'acqua",
+    tema: 'terme',
+    livello: 'sotterranei',
+    griglia: [1, 2],
+    porte: { N: 'sott_pupi', O: 'sott_sole', E: 'sott_colonne', S: 'sott_turbine' },
+    portaChiusa: { porta: 'S', se: '!turbine_sconfitto', avviso: 'Macerie! Di qua non si passa.' },
+    pianta: stanza(
+      ['N', 'S', 'O', 'E'],
+      [
+        '............',
+        '.c........c.',
+        '............',
+        'www.wwwwwwww',
+        'www.wwwwwwww',
+        '............',
+        '............',
+        'wwwwwwww.www',
+        'wwwwwwww.www',
+        '............',
+        '.c........c.',
+        '............',
+      ],
+    ),
+    ondate: [
+      ['lapillo', 'lapillo', 'lapillo'],
+      ['vampata', 'lapillo', 'lapillo', 'lapillo'],
+    ],
+    musica: 'sotterranei',
+  },
+
+  sott_sole: {
+    id: 'sott_sole',
+    nome: 'Terme: la sabbia',
+    tema: 'terme',
+    livello: 'sotterranei',
+    griglia: [0, 2],
+    porte: { E: 'sott_fiume' },
+    pianta: stanza(
+      ['E'],
+      [
+        '............',
+        '.ss.........',
+        '.ss.....x...',
+        '............',
+        '....s.......',
+        '............',
+        '............',
+        '.......ss...',
+        '..x....ss...',
+        '............',
+        '.ss.......x.',
+        '............',
+      ],
+    ),
+    dialogoPrimaOndata: 'scarrafuni_prima',
+    ondate: [
+      ['scarrafuni', 'scarrafuni'], // come nel gioco a turni: due scarrafuni di guardia
+      ['scarrafuni', 'scarrafuni', 'lapillo'],
+    ],
+    npc: [{ id: 'sole', x: 2, y: 9, dialogo: 'sole', se: '!aiutante:sole' }],
+    interazioni: [
+      { x: 1, y: 4, w: 2, h: 2, dialogo: 'scava_1', etichetta: 'Annusa' },
+      { x: 8, y: 10, w: 2, h: 2, dialogo: 'scava_2', etichetta: 'Annusa' },
+    ],
+    musica: 'sotterranei',
+  },
+
+  sott_colonne: {
+    id: 'sott_colonne',
+    nome: 'Terme: le colonne',
+    tema: 'terme',
+    livello: 'sotterranei',
+    griglia: [2, 2],
+    porte: { O: 'sott_fiume', S: 'sott_sorgente' },
+    pianta: stanza(
+      ['O', 'S'],
+      [
+        '............',
+        '..c..c..c...',
+        '............',
+        '............',
+        '..c..c..c...',
+        '............',
+        '............',
+        '..c..c..c...',
+        '............',
+        '............',
+        '.v.......x..',
+        '............',
+      ],
+    ),
+    ondate: [
+      ['vampata', 'vampata', 'lapillo'],
+      ['scarrafuni', 'vampata', 'lapillo', 'scarrafuni'],
+    ],
+    forziere: { x: 10, y: 4, premio: 'vita', nome: 'Cannolo gigante' },
+    musica: 'sotterranei',
+  },
+
+  sott_sorgente: {
+    id: 'sott_sorgente',
+    nome: 'Terme: la sorgente',
+    tema: 'terme',
+    livello: 'sotterranei',
+    griglia: [2, 3],
+    porte: { N: 'sott_colonne', O: 'sott_turbine' },
+    pianta: stanza(
+      ['N', 'O'],
+      [
+        '............',
+        '.b........b.',
+        '............',
+        '.......www..',
+        '.......www..',
+        '............',
+        '............',
+        '............',
+        '..c......c..',
+        '............',
+        '............',
+        '............',
+      ],
+    ),
+    interazioni: [{ x: 7, y: 7, w: 3, h: 1, dialogo: 'sorgente', etichetta: 'Bevi' }],
+    forziere: { x: 3, y: 12, premio: 'tari' },
+    segno: 'fontana',
+    musica: 'grotta',
+  },
+
+  sott_turbine: {
+    id: 'sott_turbine',
+    nome: 'Terme: sala del Turbine',
+    tema: 'terme',
+    livello: 'sotterranei',
+    griglia: [1, 3],
+    porte: { E: 'sott_sorgente', N: 'sott_fiume' },
+    pianta: stanza(
+      ['E', 'N'],
+      [
+        '............',
+        '.b........b.',
+        '............',
+        '............',
+        '............',
+        '............',
+        '............',
+        '............',
+        '............',
+        '............',
+        '.b........b.',
+        '............',
+      ],
+    ),
+    mosaico: { x: 3, y: 6, w: 8, h: 6 },
+    dialogoPrimaOndata: 'turbine_prima',
+    dialogoDopo: 'turbine_dopo',
+    ondate: [['turbine']],
+    segno: 'boss',
+    musica: 'boss',
   },
 };
 

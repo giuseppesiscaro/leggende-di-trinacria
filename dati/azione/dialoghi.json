@@ -1,653 +1,849 @@
 {
- "_nota": "Dialoghi del prototipo azione: versioni brevi del capitolo 4 (sostituiscono quelle lunghe solo nel prototipo) e lo Stretto di Messina. 'eroe' è il cugino che si sta guidando.",
- "nomi": {
-  "eroe": "(il cugino che guidi)",
-  "za_pina": "Za Pina",
-  "capitano_ninu": "Capitano Ninu",
-  "nonna_tindara": "Nonna Tindara",
-  "cariddi": "Cariddi",
-  "colapesce": "Colapesce"
- },
- "dialoghi": {
-  "fiumicino_arrivo": [
-   {
-    "imposta": "arrivati_fiumicino"
-   },
-   {
-    "chi": "narratore",
-    "testo": "Fiumicino! Vicino al canale, zio Peppe e zia Sarah vi salutano come matti."
-   },
-   {
-    "chi": "zia_sarah",
-    "testo": "Ragazzi! Abbracci per tutti, anche per l'unicorno!"
-   },
-   {
-    "chi": "zio_peppe",
-    "testo": "Questo mi ricorda una storia. Allora, nel 1987..."
-   },
-   {
-    "chi": "zia_sarah",
-    "testo": "Peppe. Non adesso. Ragazzi: nel parco del porto romano le statue camminano! Le chiavi le ha Sor Settimio, in fondo alla strada."
-   }
-  ],
-  "zio_peppe": [
-   {
-    "se": "capitolo4_fine",
-    "vai": "zio_peppe_fine"
-   },
-   {
-    "chi": "zio_peppe",
-    "testo": "Allora, nel 1987 ero alla stazione. C'era un signore con un cappello verde. No, blu. No, aspetta..."
-   },
-   {
-    "chi": "narratore",
-    "testo": "Vi state addormentando in piedi. È il Racconto infinito di zio Peppe."
-   }
-  ],
-  "zio_peppe_fine": [
-   {
-    "chi": "zio_peppe",
-    "testo": "Ve l'ho mai raccontata quella del 1987?"
-   },
-   {
-    "chi": "eroe",
-    "testo": "Sì. Tre volte."
-   }
-  ],
-  "zia_sarah": [
-   {
-    "se": "capitolo4_fine",
-    "vai": "zia_sarah_fine"
-   },
-   {
-    "se": "mosaico_svelato",
-    "vai": "zia_sarah_mosaico"
-   },
-   {
-    "se": "permesso_custode",
-    "vai": "zia_sarah_parco"
-   },
-   {
-    "chi": "zia_sarah",
-    "testo": "Sor Settimio è vicino al cancello del parco, in fondo alla strada. Chiedete a lui!"
-   },
-   {
-    "chi": "zia_sarah",
-    "testo": "E al bar Sora Nina fa i supplì: come gli arancini, ma romani."
-   },
-   {
-    "chi": "eroe",
-    "testo": "L'arancino è più buono."
-   }
-  ],
-  "sora_nina": [
-   {
-    "chi": "sora_nina",
-    "testo": "Ciao ragazzi! Supplì caldi e maritozzi con la panna!"
-   },
-   {
-    "evento": "negozio:bar_fiumicino"
-   }
-  ],
-  "livia": [
-   {
-    "se": "mosaico_svelato",
-    "vai": "livia_mosaico"
-   },
-   {
-    "chi": "livia",
-    "testo": "Ciao! Sono Livia, archeologa. Il porto qui dietro lo fece costruire l'imperatore Claudio, per il grano che arrivava a Roma. Anche dalla Sicilia!"
-   },
-   {
-    "chi": "livia",
-    "testo": "Poi Traiano ci aggiunse un bacino a sei lati, il lago esagonale. Ma da tre giorni c'è sabbia rossa dappertutto, e nel parco non entra nessuno."
-   }
-  ],
-  "livia_mosaico": [
-   {
-    "chi": "livia",
-    "testo": "Un mosaico con Tifeo? Domani porto tutti i colleghi!"
-   }
-  ],
-  "sor_settimio": [
-   {
-    "se": "permesso_custode",
-    "vai": "sor_settimio_dopo"
-   },
-   {
-    "se": "!arrivati_fiumicino",
-    "vai": "sor_settimio_dopo"
-   },
-   {
-    "chi": "sor_settimio",
-    "testo": "Entrare nel parco? L'altra notte il centurione di bronzo mi ha detto: «Alt! Nessuno passa!». A me, il custode!"
-   },
-   {
-    "chi": "eroe",
-    "testo": "Noi abbiamo già sistemato un ciclope e un polpo gigante."
-   },
-   {
-    "chi": "sor_settimio",
-    "testo": "...Davvero? E va bene, il cancello è aperto. Io però resto qui."
-   },
-   {
-    "imposta": "permesso_custode"
-   },
-   {
-    "chi": "narratore",
-    "testo": "Il cancello del parco è aperto! È in fondo alla strada, a sud."
-   }
-  ],
-  "pilota": [
-   {
-    "se": "!arrivati_fiumicino",
-    "vai": "pilota_benvenuti"
-   },
-   {
-    "chi": "pilota",
-    "testo": "Il volo per Catania è pronto. L'unicorno viaggia gratis: nessuno sa come fargli il biglietto."
-   },
-   {
-    "scelta": [
-     {
-      "testo": "Torniamo a Catania",
-      "vai": "volo_catania"
-     },
-     {
-      "testo": "Restiamo qui",
-      "vai": "pilota_resta"
-     }
+  "_nota": "Dialoghi del prototipo azione: versioni brevi del capitolo 4 (sostituiscono quelle lunghe solo nel prototipo) e lo Stretto di Messina. 'eroe' è il cugino che si sta guidando. Capitolo 1: testi originali; cambiano solo le righe che spiegavano i comandi del gioco a turni (intro, pupi_prima, sole, turbine_prima, mastro_nino_fine_intro, sorgente) e la fine (liotru_finale).",
+  "nomi": {
+    "eroe": "(il cugino che guidi)",
+    "za_nunzia": "Za Nunzia",
+    "capitano_ninu": "Capitano Ninu",
+    "nonna_tindara": "Nonna Tindara",
+    "cariddi": "Cariddi",
+    "colapesce": "Colapesce"
+  },
+  "dialoghi": {
+    "fiumicino_arrivo": [
+      {
+        "imposta": "arrivati_fiumicino"
+      },
+      {
+        "chi": "narratore",
+        "testo": "Fiumicino! Vicino al canale, zio Peppe e zia Sarah vi salutano come matti."
+      },
+      {
+        "chi": "zia_sarah",
+        "testo": "Ragazzi! Abbracci per tutti, anche per l'unicorno!"
+      },
+      {
+        "chi": "zio_peppe",
+        "testo": "Questo mi ricorda una storia. Allora, nel 1987..."
+      },
+      {
+        "chi": "zia_sarah",
+        "testo": "Peppe. Non adesso. Ragazzi: nel parco del porto romano le statue camminano! Le chiavi le ha Sor Settimio, in fondo alla strada."
+      }
+    ],
+    "zio_peppe": [
+      {
+        "se": "capitolo4_fine",
+        "vai": "zio_peppe_fine"
+      },
+      {
+        "chi": "zio_peppe",
+        "testo": "Allora, nel 1987 ero alla stazione. C'era un signore con un cappello verde. No, blu. No, aspetta..."
+      },
+      {
+        "chi": "narratore",
+        "testo": "Vi state addormentando in piedi. È il Racconto infinito di zio Peppe."
+      }
+    ],
+    "zio_peppe_fine": [
+      {
+        "chi": "zio_peppe",
+        "testo": "Ve l'ho mai raccontata quella del 1987?"
+      },
+      {
+        "chi": "eroe",
+        "testo": "Sì. Tre volte."
+      }
+    ],
+    "zia_sarah": [
+      {
+        "se": "capitolo4_fine",
+        "vai": "zia_sarah_fine"
+      },
+      {
+        "se": "mosaico_svelato",
+        "vai": "zia_sarah_mosaico"
+      },
+      {
+        "se": "permesso_custode",
+        "vai": "zia_sarah_parco"
+      },
+      {
+        "chi": "zia_sarah",
+        "testo": "Sor Settimio è vicino al cancello del parco, in fondo alla strada. Chiedete a lui!"
+      },
+      {
+        "chi": "zia_sarah",
+        "testo": "E al bar Sora Nina fa i supplì: come gli arancini, ma romani."
+      },
+      {
+        "chi": "eroe",
+        "testo": "L'arancino è più buono."
+      }
+    ],
+    "sora_nina": [
+      {
+        "chi": "sora_nina",
+        "testo": "Ciao ragazzi! Supplì caldi e maritozzi con la panna!"
+      },
+      {
+        "evento": "negozio:bar_fiumicino"
+      }
+    ],
+    "livia": [
+      {
+        "se": "mosaico_svelato",
+        "vai": "livia_mosaico"
+      },
+      {
+        "chi": "livia",
+        "testo": "Ciao! Sono Livia, archeologa. Il porto qui dietro lo fece costruire l'imperatore Claudio, per il grano che arrivava a Roma. Anche dalla Sicilia!"
+      },
+      {
+        "chi": "livia",
+        "testo": "Poi Traiano ci aggiunse un bacino a sei lati, il lago esagonale. Ma da tre giorni c'è sabbia rossa dappertutto, e nel parco non entra nessuno."
+      }
+    ],
+    "livia_mosaico": [
+      {
+        "chi": "livia",
+        "testo": "Un mosaico con Tifeo? Domani porto tutti i colleghi!"
+      }
+    ],
+    "sor_settimio": [
+      {
+        "se": "permesso_custode",
+        "vai": "sor_settimio_dopo"
+      },
+      {
+        "se": "!arrivati_fiumicino",
+        "vai": "sor_settimio_dopo"
+      },
+      {
+        "chi": "sor_settimio",
+        "testo": "Entrare nel parco? L'altra notte il centurione di bronzo mi ha detto: «Alt! Nessuno passa!». A me, il custode!"
+      },
+      {
+        "chi": "eroe",
+        "testo": "Noi abbiamo già sistemato un ciclope e un polpo gigante."
+      },
+      {
+        "chi": "sor_settimio",
+        "testo": "...Davvero? E va bene, il cancello è aperto. Io però resto qui."
+      },
+      {
+        "imposta": "permesso_custode"
+      },
+      {
+        "chi": "narratore",
+        "testo": "Il cancello del parco è aperto! È in fondo alla strada, a sud."
+      }
+    ],
+    "pilota": [
+      {
+        "se": "!arrivati_fiumicino",
+        "vai": "pilota_benvenuti"
+      },
+      {
+        "chi": "pilota",
+        "testo": "Il volo per Catania è pronto. L'unicorno viaggia gratis: nessuno sa come fargli il biglietto."
+      },
+      {
+        "scelta": [
+          {
+            "testo": "Torniamo a Catania",
+            "vai": "volo_catania"
+          },
+          {
+            "testo": "Restiamo qui",
+            "vai": "pilota_resta"
+          }
+        ]
+      }
+    ],
+    "porto_arrivo": [
+      {
+        "imposta": "porto_visto"
+      },
+      {
+        "chi": "narratore",
+        "testo": "Il parco dei porti di Claudio e Traiano: mattoni rossi, colonne... e sabbia rossa dappertutto."
+      },
+      {
+        "chi": "eroe",
+        "testo": "È la sabbia di Scirocco. È passato di qua!"
+      }
+    ],
+    "porto_ingresso": [
+      {
+        "chi": "narratore",
+        "testo": "Due anfore e una pantegana bloccano il sentiero. Le anfore saltellano: toc, toc!"
+      }
+    ],
+    "pantegane": [
+      {
+        "chi": "narratore",
+        "testo": "Topi grossi come gatti sbucano dalla banchina. La sabbia rossa li ha fatti arrabbiare!"
+      }
+    ],
+    "lago_esagonale": [
+      {
+        "se": "lago_visto",
+        "vai": "lago_esagonale_2"
+      },
+      {
+        "chi": "narratore",
+        "testo": "Il lago a sei lati: il bacino del porto di Traiano. Le navi si ormeggiavano tutt'intorno, così c'era posto per tante."
+      },
+      {
+        "imposta": "lago_visto"
+      }
+    ],
+    "fontana_porto": [
+      {
+        "chi": "narratore",
+        "testo": "Una fontana romana. L'acqua è ancora freschissima."
+      },
+      {
+        "cura": true
+      },
+      {
+        "chi": "narratore",
+        "testo": "Vita ed energia al massimo! Puoi tornare quando vuoi."
+      }
+    ],
+    "porto_legione": [
+      {
+        "chi": "legionario",
+        "testo": "ALT! Nessuno passa! Ordine del centurione!"
+      },
+      {
+        "chi": "eroe",
+        "testo": "Siete romani, no? Allora... FORZA ROMA!"
+      },
+      {
+        "chi": "legionario",
+        "testo": "...FORZA ROMA! Però non passate lo stesso."
+      }
+    ],
+    "centurione_prima": [
+      {
+        "chi": "narratore",
+        "testo": "Una statua di bronzo grande il doppio di zio Peppe. Gli occhi brillano di rosso."
+      },
+      {
+        "chi": "centurione",
+        "testo": "FERMI! Il Signore dei Venti mi ha dato un ordine: nessuno deve vedere il mosaico!"
+      },
+      {
+        "chi": "eroe",
+        "testo": "Sei tutto pieno di sabbia. Non ti prude?"
+      },
+      {
+        "chi": "centurione",
+        "testo": "...Un po'. MA BASTA PARLARE!"
+      }
+    ],
+    "centurione_dopo": [
+      {
+        "chi": "narratore",
+        "testo": "La sabbia rossa scivola via. Gli occhi del Centurione tornano tranquilli."
+      },
+      {
+        "chi": "centurione",
+        "testo": "Ahh, che sollievo! Scusate, il vento caldo mi aveva preso la testa. Il mosaico è nella sala qui sopra."
+      },
+      {
+        "imposta": "centurione_sconfitto"
+      }
+    ],
+    "mosaico": [
+      {
+        "se": "mosaico_svelato",
+        "vai": "mosaico_dopo"
+      },
+      {
+        "chi": "narratore",
+        "testo": "Un grande mosaico, tutto coperto di sabbia rossa. Come si pulisce?"
+      },
+      {
+        "vai": "mosaico_scelta"
+      }
+    ],
+    "mosaico_soffio": [
+      {
+        "chi": "narratore",
+        "testo": "Antonio arriva di corsa e soffia fortissimo... e la sabbia gli torna tutta in faccia."
+      },
+      {
+        "vai": "mosaico_scelta"
+      }
+    ],
+    "mosaico_mani": [
+      {
+        "chi": "narratore",
+        "testo": "Carla spazza una tessera alla volta. Sono migliaia: finisce a Natale."
+      },
+      {
+        "vai": "mosaico_scelta"
+      }
+    ],
+    "mosaico_cassatella": [
+      {
+        "chi": "narratore",
+        "testo": "Cassatella scuote la criniera e starnutisce una nuvola di brillantini. ETCIÙ! La sabbia vola via."
+      },
+      {
+        "imposta": "mosaico_svelato"
+      },
+      {
+        "vai": "mosaico_lettura"
+      }
+    ],
+    "mosaico_lettura": [
+      {
+        "chi": "narratore",
+        "testo": "Il mosaico mostra un gigante con le gambe di serpente, sotto una montagna che sputa fuoco. Dalla sua bocca escono i venti."
+      },
+      {
+        "chi": "zia_sarah",
+        "testo": "È Tifeo! Nei miti greci Zeus lo imprigionò sotto l'Etna. E da lui nascono i venti delle tempeste."
+      },
+      {
+        "chi": "eroe",
+        "testo": "Allora è Tifeo che manda Scirocco! E la perla di U Purpu punta a nord, verso lo Stretto di Messina."
+      },
+      {
+        "chi": "narratore",
+        "testo": "Avete scoperto il colpevole! Tornate a Fiumicino: Sora Nina vi aspetta."
+      }
+    ],
+    "mosaico_dopo": [
+      {
+        "chi": "narratore",
+        "testo": "Il mosaico di Tifeo, il gigante sotto l'Etna. I venti escono dalla sua bocca come nastri colorati."
+      }
+    ],
+    "fiumicino_festa": [
+      {
+        "se": "capitolo4_fine",
+        "fine": true
+      },
+      {
+        "chi": "narratore",
+        "testo": "Al bar di Sora Nina c'è mezza Fiumicino."
+      },
+      {
+        "chi": "sora_nina",
+        "testo": "Avete rimesso a posto il centurione! Offre la casa!"
+      },
+      {
+        "dai": "tari",
+        "quantita": 250
+      },
+      {
+        "chi": "zio_peppe",
+        "testo": "Questa festa mi ricorda il 1987. Ero alla stazione... e ho perso il treno. FINE."
+      },
+      {
+        "chi": "narratore",
+        "testo": "Un applauso fortissimo: dopo trentanove anni, la storia è finita!"
+      },
+      {
+        "chi": "zia_sarah",
+        "testo": "Prossima fermata: lo Stretto di Messina. E noi veniamo con voi!"
+      },
+      {
+        "imposta": "capitolo4_fine"
+      }
+    ],
+    "st_arrivo": [
+      {
+        "imposta": "arrivati_stretto"
+      },
+      {
+        "chi": "narratore",
+        "testo": "Torre Faro, la punta della Sicilia. Di là dal mare, vicinissima, c'è la Calabria."
+      },
+      {
+        "chi": "zia_sarah",
+        "testo": "Lo Stretto di Messina! Qui si incontrano due mari: il Tirreno e lo Ionio."
+      },
+      {
+        "chi": "eroe",
+        "testo": "La perla di U Purpu è caldissima. Scirocco è qui vicino!"
+      },
+      {
+        "chi": "zia_sarah",
+        "testo": "Niente scogli senza giubbotto, però. Chiedete a Capitano Ninu, sul pontile."
+      }
+    ],
+    "st_zia_sarah": [
+      {
+        "se": "stretto_fine",
+        "vai": "st_zia_sarah_fine"
+      },
+      {
+        "se": "giubbotto",
+        "vai": "st_zia_sarah_dopo"
+      },
+      {
+        "chi": "zia_sarah",
+        "testo": "Capitano Ninu è sul pontile, vicino alla barca con la torre altissima. Senza giubbotto non si va!"
+      }
+    ],
+    "st_zia_sarah_dopo": [
+      {
+        "chi": "zia_sarah",
+        "testo": "Con il giubbotto siete perfetti. Il passaggio per la costa è a sud."
+      }
+    ],
+    "st_zia_sarah_fine": [
+      {
+        "chi": "zia_sarah",
+        "testo": "Colapesce in persona! Lo racconterò a tutta Fiumicino."
+      }
+    ],
+    "st_zio_peppe": [
+      {
+        "chi": "zio_peppe",
+        "testo": "Adesso che quella del 1987 è finita, ve ne racconto un'altra. Allora, nel 1988..."
+      },
+      {
+        "chi": "zia_sarah",
+        "testo": "Peppe."
+      },
+      {
+        "chi": "zio_peppe",
+        "testo": "...ho mangiato una granita. FINE."
+      }
+    ],
+    "st_za_nunzia": [
+      {
+        "chi": "za_nunzia",
+        "testo": "Granita di gelsi o di caffè con la panna, e la brioche col tuppo! Mangiate, picciotti, offro io!",
+        "glossa": [
+          "picciotti"
+        ]
+      },
+      {
+        "cura": true
+      },
+      {
+        "chi": "narratore",
+        "testo": "Che fresco! Vita ed energia al massimo. Za Nunzia dice che potete tornare quando volete."
+      }
+    ],
+    "st_capitano_ninu": [
+      {
+        "se": "giubbotto",
+        "vai": "st_capitano_ninu_dopo"
+      },
+      {
+        "chi": "capitano_ninu",
+        "testo": "Io sono Capitano Ninu. Questa è la mia passerella: dalla torre si avvista il pesce spada, e dalla passerella lunga lo si raggiunge."
+      },
+      {
+        "chi": "capitano_ninu",
+        "testo": "Ma da tre giorni il mare è impazzito. Vicino a Capo Peloro gira un gorgo che si mangia le barche. È tornata Cariddi!"
+      },
+      {
+        "chi": "eroe",
+        "testo": "Allora andiamo noi!"
+      },
+      {
+        "chi": "capitano_ninu",
+        "testo": "Mizzica, che coraggio! Tenete i giubbotti e andate per la costa, a sud.",
+        "glossa": [
+          "mizzica"
+        ]
+      },
+      {
+        "imposta": "giubbotto"
+      },
+      {
+        "chi": "narratore",
+        "testo": "Avete i giubbotti! Il passaggio per la costa è aperto."
+      }
+    ],
+    "st_capitano_ninu_dopo": [
+      {
+        "chi": "capitano_ninu",
+        "testo": "Qui le correnti cambiano verso circa ogni sei ore. Il mare dello Stretto non sta mai fermo!"
+      }
+    ],
+    "st_nonna_tindara": [
+      {
+        "se": "stretto_fine",
+        "vai": "st_nonna_tindara_fine"
+      },
+      {
+        "chi": "nonna_tindara",
+        "testo": "Vi conto un cuntu. Cola era un picciotto di Messina che nuotava come un pesce: per questo lo chiamavano Colapesce.",
+        "glossa": [
+          "cuntu",
+          "picciotti"
+        ]
+      },
+      {
+        "chi": "nonna_tindara",
+        "testo": "Il re gli chiese cosa reggeva la Sicilia. Cola scese giù giù e vide tre colonne: una era tutta crepata."
+      },
+      {
+        "chi": "nonna_tindara",
+        "testo": "Allora restò là sotto, a reggerla. E dicono che ci sia ancora."
+      }
+    ],
+    "st_nonna_tindara_fine": [
+      {
+        "chi": "nonna_tindara",
+        "testo": "L'avete visto davvero? Allora salutatemelo, quando tornate."
+      }
+    ],
+    "st_pilone": [
+      {
+        "chi": "narratore",
+        "testo": "Il Pilone di Torre Faro: una torre di ferro altissima. Una volta portava i fili della corrente fino in Calabria."
+      },
+      {
+        "chi": "eroe",
+        "testo": "Da lassù si vedrà fino a Catania!"
+      }
+    ],
+    "st_spiaggia": [
+      {
+        "chi": "narratore",
+        "testo": "Sulla spiaggia ci sono granchi grossi come pentole, tutti rossi di sabbia."
+      },
+      {
+        "chi": "eroe",
+        "testo": "Camminano di lato... e vengono tutti verso di me!"
+      }
+    ],
+    "st_reti": [
+      {
+        "chi": "narratore",
+        "testo": "Le reti dei pescatori sono tutte strappate. In cielo i gabbiani gridano e si buttano in picchiata!"
+      }
+    ],
+    "st_sorgente": [
+      {
+        "chi": "narratore",
+        "testo": "Acqua dolce che esce dalla roccia, fresca fresca."
+      },
+      {
+        "cura": true
+      },
+      {
+        "chi": "narratore",
+        "testo": "Vita ed energia al massimo! Puoi tornare quando vuoi."
+      }
+    ],
+    "st_fata_morgana": [
+      {
+        "chi": "narratore",
+        "testo": "Sul mare, la costa della Calabria sembra alzarsi e galleggiare nell'aria."
+      },
+      {
+        "chi": "eroe",
+        "testo": "Talìa! La Calabria vola!",
+        "glossa": [
+          "talìa"
+        ]
+      },
+      {
+        "chi": "narratore",
+        "testo": "È la Fata Morgana: un miraggio che a volte si vede sullo Stretto quando l'aria è calda e calma. Una volta si diceva che era opera di una fata."
+      }
+    ],
+    "st_scogli": [
+      {
+        "chi": "narratore",
+        "testo": "Nelle pozze tra gli scogli galleggiano meduse viola. Fanno «bzz», come una lampadina."
+      },
+      {
+        "chi": "eroe",
+        "testo": "Meglio non toccarle: pizzicano!"
+      }
+    ],
+    "st_faro": [
+      {
+        "chi": "narratore",
+        "testo": "Il faro di Capo Peloro. Qui finisce la Sicilia, e il mare comincia a girare. Granchi, gabbiani e meduse: tutti insieme!"
+      }
+    ],
+    "st_cariddi_prima": [
+      {
+        "chi": "narratore",
+        "testo": "In mezzo all'acqua gira un gorgo enorme. Dal centro si apre una bocca piena di onde."
+      },
+      {
+        "chi": "cariddi",
+        "testo": "GLUB! Che sete! Il vento caldo mi ha seccato la gola. Bevo tutto il mare... e anche voi!"
+      },
+      {
+        "chi": "eroe",
+        "testo": "Ulisse è passato di qui, nell'Odissea. Ce la facciamo anche noi!"
+      },
+      {
+        "chi": "narratore",
+        "testo": "Attenti: quando Cariddi beve, vi tira verso il centro!"
+      }
+    ],
+    "st_cariddi_dopo": [
+      {
+        "chi": "narratore",
+        "testo": "Il gorgo rallenta, rallenta... e si ferma."
+      },
+      {
+        "chi": "cariddi",
+        "testo": "Glub. Scusate. Era il vento caldo: mi faceva una sete da matti. Adesso mi basta un bicchiere d'acqua."
+      },
+      {
+        "chi": "cariddi",
+        "testo": "Il ragazzo-pesce vi aspetta nella grotta, qui accanto."
+      },
+      {
+        "imposta": "cariddi_calma"
+      }
+    ],
+    "st_colapesce": [
+      {
+        "se": "stretto_fine",
+        "vai": "st_colapesce_dopo"
+      },
+      {
+        "chi": "colapesce",
+        "testo": "Finalmente! Io sono Cola, ma tutti mi chiamano Colapesce."
+      },
+      {
+        "chi": "colapesce",
+        "testo": "Laggiù c'è la colonna crepata che regge la Sicilia. Scirocco ha svegliato Cariddi perché il mare girasse forte e la colonna si rompesse."
+      },
+      {
+        "chi": "eroe",
+        "testo": "E adesso dov'è Scirocco?"
+      },
+      {
+        "chi": "colapesce",
+        "testo": "È volato alle Isole Eolie. Vuole rubare l'otre di Eolo, il sacco dove il re dei venti tiene chiusi tutti i venti."
+      },
+      {
+        "chi": "colapesce",
+        "testo": "Prendete queste monete: le ho trovate in fondo al mare."
+      },
+      {
+        "dai": "tari",
+        "quantita": 100
+      },
+      {
+        "imposta": "stretto_fine"
+      },
+      {
+        "chi": "narratore",
+        "testo": "FINE DELLO STRETTO! Prossima fermata: le Isole Eolie."
+      }
+    ],
+    "st_colapesce_dopo": [
+      {
+        "chi": "colapesce",
+        "testo": "Io resto qui a reggere la colonna. Ma voi andate: le Eolie vi aspettano!"
+      }
+    ],
+    "intro": [
+      {
+        "chi": "narratore",
+        "testo": "Catania, gennaio. Dovrebbe fare freddo... e invece si suda come ad agosto."
+      },
+      {
+        "chi": "narratore",
+        "testo": "Da stamattina l'Etna brontola, e in piazza del Duomo tutti guardano il cielo."
+      },
+      {
+        "chi": "aurora",
+        "testo": "Che caldo assurdo! Il mio Fuoco dell'Etna è più fresco di quest'aria."
+      },
+      {
+        "chi": "aurora",
+        "testo": "Mamma ha detto di trovare gli altri: Antonio, Carla e Isabella. Dove si saranno cacciati?"
+      },
+      {
+        "chi": "narratore",
+        "testo": "Cerca i tuoi cugini! Per parlare con qualcuno avvicinati e tocca Parla."
+      },
+      {
+        "imposta": "intro_vista"
+      }
+    ],
+    "pupi_prima": [
+      {
+        "chi": "narratore",
+        "testo": "Due pupi sbarrano la strada. Spade di latta, armature lucide... e occhi rossi come brace."
+      },
+      {
+        "chi": "antonio",
+        "testo": "Ma sono i pupi di Mastro Turi! Che ci fanno quaggiù?"
+      },
+      {
+        "chi": "carla",
+        "testo": "Non credo che vogliano fare due chiacchiere."
+      },
+      {
+        "chi": "narratore",
+        "testo": "Si combatte! Tieni premuto il pollice destro per attaccare: la mira è automatica."
+      }
+    ],
+    "sole": [
+      {
+        "evento": "abbaio"
+      },
+      {
+        "chi": "narratore",
+        "testo": "Un golden retriever! Ha il pelo color miele e un collare con una medaglietta: SOLE."
+      },
+      {
+        "chi": "sole",
+        "testo": "Bau!"
+      },
+      {
+        "chi": "isabella",
+        "testo": "Amo! Amo! Possiamo tenerlo? Ti prego ti prego ti prego!"
+      },
+      {
+        "chi": "aurora",
+        "testo": "A chi lo stai chiedendo, a me o a lui?"
+      },
+      {
+        "chi": "isabella",
+        "testo": "A tutti e due, amo."
+      },
+      {
+        "chi": "antonio",
+        "testo": "Ha un collare: qualcuno lo starà cercando. Intanto viene con noi, così non resta solo."
+      },
+      {
+        "chi": "narratore",
+        "testo": "Sole scodinzola così forte che per poco non decolla."
+      },
+      {
+        "imposta": "aiutante:sole"
+      },
+      {
+        "chi": "narratore",
+        "testo": "Sole è il vostro aiutante! Tocca AIUTO e chiamalo: col colpo di coda stordisce i nemici."
+      },
+      {
+        "chi": "narratore",
+        "testo": "E ha un gran naso: dove la sabbia è smossa, Sole può scavare."
+      }
+    ],
+    "turbine_prima": [
+      {
+        "chi": "narratore",
+        "testo": "Al centro della sala gira un vortice di sabbia rossa e aria rovente."
+      },
+      {
+        "chi": "turbine",
+        "testo": "Ssssss... Il padrone mi ha detto di aspettare qualcuno. Non pensavo foste così piccoli."
+      },
+      {
+        "chi": "antonio",
+        "testo": "Piccolo a chi? Io sono alto un metro e... tanto."
+      },
+      {
+        "chi": "aurora",
+        "testo": "Chi è il tuo padrone? Chi ha rubato il Cuore dell'Etna?"
+      },
+      {
+        "chi": "turbine",
+        "testo": "Il vento soffia dove vuole. E adesso soffia su di voi!"
+      },
+      {
+        "chi": "isabella",
+        "testo": "Amo, stai dietro di me. Io ho il corno."
+      },
+      {
+        "chi": "narratore",
+        "testo": "È il Guardiano dei sotterranei! Da qui non si scappa: occhio alla sabbia che vola."
+      }
+    ],
+    "mastro_nino_fine_intro": [
+      {
+        "imposta": "nino_conosciuto"
+      },
+      {
+        "chi": "narratore",
+        "testo": "Qui coi tarì si comprano cose utili: arancini, scudi e cuori in più."
+      },
+      {
+        "vai": "mastro_nino_negozio"
+      }
+    ],
+    "sorgente": [
+      {
+        "chi": "narratore",
+        "testo": "Una sorgente d'acqua limpida e fresca. Bevete un sorso..."
+      },
+      {
+        "cura": true
+      },
+      {
+        "chi": "narratore",
+        "testo": "Vita, scudo ed energia tornano al massimo! Puoi tornare qui quando vuoi."
+      }
+    ],
+    "liotru_finale": [
+      {
+        "chi": "liotru",
+        "testo": "Siete tornati! E tutti interi. Lo sapevo, picciotti.",
+        "glossa": [
+          "picciotti"
+        ]
+      },
+      {
+        "chi": "aurora",
+        "testo": "Laggiù c'era un turbine di sabbia. Ha lasciato questa."
+      },
+      {
+        "chi": "liotru",
+        "testo": "Sabbia rossa e una scaglia calda... È lo Scirocco, il vento caldo che arriva dal mare. Qualcuno l'ha messo al suo servizio.",
+        "glossa": [
+          "scirocco"
+        ]
+      },
+      {
+        "chi": "liotru",
+        "testo": "La traccia va verso nord, lungo la costa: ad Aci Trezza, dove gli scogli escono dal mare."
+      },
+      {
+        "chi": "antonio",
+        "testo": "I faraglioni! Quelli che il ciclope Polifemo tirò contro Ulisse!"
+      },
+      {
+        "chi": "carla",
+        "testo": "Questo te lo ricordi e la tabellina del sette no?"
+      },
+      {
+        "chi": "isabella",
+        "testo": "Amo, non essere cattiva. ...Però è vero."
+      },
+      {
+        "evento": "abbaio"
+      },
+      {
+        "chi": "sole",
+        "testo": "Bau!"
+      },
+      {
+        "chi": "liotru",
+        "testo": "Riposatevi stanotte. Domani si parte."
+      },
+      {
+        "imposta": "capitolo1_fine"
+      },
+      {
+        "chi": "narratore",
+        "testo": "FINE DEL CAPITOLO 1! Il viaggio continua ad Aci Trezza, col carretto di Zu Tano... nella prossima prova."
+      }
     ]
-   }
-  ],
-  "porto_arrivo": [
-   {
-    "imposta": "porto_visto"
-   },
-   {
-    "chi": "narratore",
-    "testo": "Il parco dei porti di Claudio e Traiano: mattoni rossi, colonne... e sabbia rossa dappertutto."
-   },
-   {
-    "chi": "eroe",
-    "testo": "È la sabbia di Scirocco. È passato di qua!"
-   }
-  ],
-  "porto_ingresso": [
-   {
-    "chi": "narratore",
-    "testo": "Due anfore e una pantegana bloccano il sentiero. Le anfore saltellano: toc, toc!"
-   }
-  ],
-  "pantegane": [
-   {
-    "chi": "narratore",
-    "testo": "Topi grossi come gatti sbucano dalla banchina. La sabbia rossa li ha fatti arrabbiare!"
-   }
-  ],
-  "lago_esagonale": [
-   {
-    "se": "lago_visto",
-    "vai": "lago_esagonale_2"
-   },
-   {
-    "chi": "narratore",
-    "testo": "Il lago a sei lati: il bacino del porto di Traiano. Le navi si ormeggiavano tutt'intorno, così c'era posto per tante."
-   },
-   {
-    "imposta": "lago_visto"
-   }
-  ],
-  "fontana_porto": [
-   {
-    "chi": "narratore",
-    "testo": "Una fontana romana. L'acqua è ancora freschissima."
-   },
-   {
-    "cura": true
-   },
-   {
-    "chi": "narratore",
-    "testo": "Vita ed energia al massimo! Puoi tornare quando vuoi."
-   }
-  ],
-  "porto_legione": [
-   {
-    "chi": "legionario",
-    "testo": "ALT! Nessuno passa! Ordine del centurione!"
-   },
-   {
-    "chi": "eroe",
-    "testo": "Siete romani, no? Allora... FORZA ROMA!"
-   },
-   {
-    "chi": "legionario",
-    "testo": "...FORZA ROMA! Però non passate lo stesso."
-   }
-  ],
-  "centurione_prima": [
-   {
-    "chi": "narratore",
-    "testo": "Una statua di bronzo grande il doppio di zio Peppe. Gli occhi brillano di rosso."
-   },
-   {
-    "chi": "centurione",
-    "testo": "FERMI! Il Signore dei Venti mi ha dato un ordine: nessuno deve vedere il mosaico!"
-   },
-   {
-    "chi": "eroe",
-    "testo": "Sei tutto pieno di sabbia. Non ti prude?"
-   },
-   {
-    "chi": "centurione",
-    "testo": "...Un po'. MA BASTA PARLARE!"
-   }
-  ],
-  "centurione_dopo": [
-   {
-    "chi": "narratore",
-    "testo": "La sabbia rossa scivola via. Gli occhi del Centurione tornano tranquilli."
-   },
-   {
-    "chi": "centurione",
-    "testo": "Ahh, che sollievo! Scusate, il vento caldo mi aveva preso la testa. Il mosaico è nella sala qui sopra."
-   },
-   {
-    "imposta": "centurione_sconfitto"
-   }
-  ],
-  "mosaico": [
-   {
-    "se": "mosaico_svelato",
-    "vai": "mosaico_dopo"
-   },
-   {
-    "chi": "narratore",
-    "testo": "Un grande mosaico, tutto coperto di sabbia rossa. Come si pulisce?"
-   },
-   {
-    "vai": "mosaico_scelta"
-   }
-  ],
-  "mosaico_soffio": [
-   {
-    "chi": "narratore",
-    "testo": "Antonio arriva di corsa e soffia fortissimo... e la sabbia gli torna tutta in faccia."
-   },
-   {
-    "vai": "mosaico_scelta"
-   }
-  ],
-  "mosaico_mani": [
-   {
-    "chi": "narratore",
-    "testo": "Carla spazza una tessera alla volta. Sono migliaia: finisce a Natale."
-   },
-   {
-    "vai": "mosaico_scelta"
-   }
-  ],
-  "mosaico_cassatella": [
-   {
-    "chi": "narratore",
-    "testo": "Cassatella scuote la criniera e starnutisce una nuvola di brillantini. ETCIÙ! La sabbia vola via."
-   },
-   {
-    "imposta": "mosaico_svelato"
-   },
-   {
-    "vai": "mosaico_lettura"
-   }
-  ],
-  "mosaico_lettura": [
-   {
-    "chi": "narratore",
-    "testo": "Il mosaico mostra un gigante con le gambe di serpente, sotto una montagna che sputa fuoco. Dalla sua bocca escono i venti."
-   },
-   {
-    "chi": "zia_sarah",
-    "testo": "È Tifeo! Nei miti greci Zeus lo imprigionò sotto l'Etna. E da lui nascono i venti delle tempeste."
-   },
-   {
-    "chi": "eroe",
-    "testo": "Allora è Tifeo che manda Scirocco! E la perla di U Purpu punta a nord, verso lo Stretto di Messina."
-   },
-   {
-    "chi": "narratore",
-    "testo": "Avete scoperto il colpevole! Tornate a Fiumicino: Sora Nina vi aspetta."
-   }
-  ],
-  "mosaico_dopo": [
-   {
-    "chi": "narratore",
-    "testo": "Il mosaico di Tifeo, il gigante sotto l'Etna. I venti escono dalla sua bocca come nastri colorati."
-   }
-  ],
-  "fiumicino_festa": [
-   {
-    "se": "capitolo4_fine",
-    "fine": true
-   },
-   {
-    "chi": "narratore",
-    "testo": "Al bar di Sora Nina c'è mezza Fiumicino."
-   },
-   {
-    "chi": "sora_nina",
-    "testo": "Avete rimesso a posto il centurione! Offre la casa!"
-   },
-   {
-    "dai": "tari",
-    "quantita": 250
-   },
-   {
-    "chi": "zio_peppe",
-    "testo": "Questa festa mi ricorda il 1987. Ero alla stazione... e ho perso il treno. FINE."
-   },
-   {
-    "chi": "narratore",
-    "testo": "Un applauso fortissimo: dopo trentanove anni, la storia è finita!"
-   },
-   {
-    "chi": "zia_sarah",
-    "testo": "Prossima fermata: lo Stretto di Messina. E noi veniamo con voi!"
-   },
-   {
-    "imposta": "capitolo4_fine"
-   }
-  ],
-  "st_arrivo": [
-   {
-    "imposta": "arrivati_stretto"
-   },
-   {
-    "chi": "narratore",
-    "testo": "Torre Faro, la punta della Sicilia. Di là dal mare, vicinissima, c'è la Calabria."
-   },
-   {
-    "chi": "zia_sarah",
-    "testo": "Lo Stretto di Messina! Qui si incontrano due mari: il Tirreno e lo Ionio."
-   },
-   {
-    "chi": "eroe",
-    "testo": "La perla di U Purpu è caldissima. Scirocco è qui vicino!"
-   },
-   {
-    "chi": "zia_sarah",
-    "testo": "Niente scogli senza giubbotto, però. Chiedete a Capitano Ninu, sul pontile."
-   }
-  ],
-  "st_zia_sarah": [
-   {
-    "se": "stretto_fine",
-    "vai": "st_zia_sarah_fine"
-   },
-   {
-    "se": "giubbotto",
-    "vai": "st_zia_sarah_dopo"
-   },
-   {
-    "chi": "zia_sarah",
-    "testo": "Capitano Ninu è sul pontile, vicino alla barca con la torre altissima. Senza giubbotto non si va!"
-   }
-  ],
-  "st_zia_sarah_dopo": [
-   {
-    "chi": "zia_sarah",
-    "testo": "Con il giubbotto siete perfetti. Il passaggio per la costa è a sud."
-   }
-  ],
-  "st_zia_sarah_fine": [
-   {
-    "chi": "zia_sarah",
-    "testo": "Colapesce in persona! Lo racconterò a tutta Fiumicino."
-   }
-  ],
-  "st_zio_peppe": [
-   {
-    "chi": "zio_peppe",
-    "testo": "Adesso che quella del 1987 è finita, ve ne racconto un'altra. Allora, nel 1988..."
-   },
-   {
-    "chi": "zia_sarah",
-    "testo": "Peppe."
-   },
-   {
-    "chi": "zio_peppe",
-    "testo": "...ho mangiato una granita. FINE."
-   }
-  ],
-  "st_za_pina": [
-   {
-    "chi": "za_pina",
-    "testo": "Granita di gelsi o di caffè con la panna, e la brioche col tuppo! Mangiate, picciotti, offro io!",
-    "glossa": [
-     "picciotti"
-    ]
-   },
-   {
-    "cura": true
-   },
-   {
-    "chi": "narratore",
-    "testo": "Che fresco! Vita ed energia al massimo. Za Pina dice che potete tornare quando volete."
-   }
-  ],
-  "st_capitano_ninu": [
-   {
-    "se": "giubbotto",
-    "vai": "st_capitano_ninu_dopo"
-   },
-   {
-    "chi": "capitano_ninu",
-    "testo": "Io sono Capitano Ninu. Questa è la mia passerella: dalla torre si avvista il pesce spada, e dalla passerella lunga lo si raggiunge."
-   },
-   {
-    "chi": "capitano_ninu",
-    "testo": "Ma da tre giorni il mare è impazzito. Vicino a Capo Peloro gira un gorgo che si mangia le barche. È tornata Cariddi!"
-   },
-   {
-    "chi": "eroe",
-    "testo": "Allora andiamo noi!"
-   },
-   {
-    "chi": "capitano_ninu",
-    "testo": "Mizzica, che coraggio! Tenete i giubbotti e andate per la costa, a sud.",
-    "glossa": [
-     "mizzica"
-    ]
-   },
-   {
-    "imposta": "giubbotto"
-   },
-   {
-    "chi": "narratore",
-    "testo": "Avete i giubbotti! Il passaggio per la costa è aperto."
-   }
-  ],
-  "st_capitano_ninu_dopo": [
-   {
-    "chi": "capitano_ninu",
-    "testo": "Qui le correnti cambiano verso circa ogni sei ore. Il mare dello Stretto non sta mai fermo!"
-   }
-  ],
-  "st_nonna_tindara": [
-   {
-    "se": "stretto_fine",
-    "vai": "st_nonna_tindara_fine"
-   },
-   {
-    "chi": "nonna_tindara",
-    "testo": "Vi conto un cuntu. Cola era un picciotto di Messina che nuotava come un pesce: per questo lo chiamavano Colapesce.",
-    "glossa": [
-     "cuntu",
-     "picciotti"
-    ]
-   },
-   {
-    "chi": "nonna_tindara",
-    "testo": "Il re gli chiese cosa reggeva la Sicilia. Cola scese giù giù e vide tre colonne: una era tutta crepata."
-   },
-   {
-    "chi": "nonna_tindara",
-    "testo": "Allora restò là sotto, a reggerla. E dicono che ci sia ancora."
-   }
-  ],
-  "st_nonna_tindara_fine": [
-   {
-    "chi": "nonna_tindara",
-    "testo": "L'avete visto davvero? Allora salutatemelo, quando tornate."
-   }
-  ],
-  "st_pilone": [
-   {
-    "chi": "narratore",
-    "testo": "Il Pilone di Torre Faro: una torre di ferro altissima. Una volta portava i fili della corrente fino in Calabria."
-   },
-   {
-    "chi": "eroe",
-    "testo": "Da lassù si vedrà fino a Catania!"
-   }
-  ],
-  "st_spiaggia": [
-   {
-    "chi": "narratore",
-    "testo": "Sulla spiaggia ci sono granchi grossi come pentole, tutti rossi di sabbia."
-   },
-   {
-    "chi": "eroe",
-    "testo": "Camminano di lato... e vengono tutti verso di me!"
-   }
-  ],
-  "st_reti": [
-   {
-    "chi": "narratore",
-    "testo": "Le reti dei pescatori sono tutte strappate. In cielo i gabbiani gridano e si buttano in picchiata!"
-   }
-  ],
-  "st_sorgente": [
-   {
-    "chi": "narratore",
-    "testo": "Acqua dolce che esce dalla roccia, fresca fresca."
-   },
-   {
-    "cura": true
-   },
-   {
-    "chi": "narratore",
-    "testo": "Vita ed energia al massimo! Puoi tornare quando vuoi."
-   }
-  ],
-  "st_fata_morgana": [
-   {
-    "chi": "narratore",
-    "testo": "Sul mare, la costa della Calabria sembra alzarsi e galleggiare nell'aria."
-   },
-   {
-    "chi": "eroe",
-    "testo": "Talìa! La Calabria vola!",
-    "glossa": [
-     "talìa"
-    ]
-   },
-   {
-    "chi": "narratore",
-    "testo": "È la Fata Morgana: un miraggio che a volte si vede sullo Stretto quando l'aria è calda e calma. Una volta si diceva che era opera di una fata."
-   }
-  ],
-  "st_scogli": [
-   {
-    "chi": "narratore",
-    "testo": "Nelle pozze tra gli scogli galleggiano meduse viola. Fanno «bzz», come una lampadina."
-   },
-   {
-    "chi": "eroe",
-    "testo": "Meglio non toccarle: pizzicano!"
-   }
-  ],
-  "st_faro": [
-   {
-    "chi": "narratore",
-    "testo": "Il faro di Capo Peloro. Qui finisce la Sicilia, e il mare comincia a girare. Granchi, gabbiani e meduse: tutti insieme!"
-   }
-  ],
-  "st_cariddi_prima": [
-   {
-    "chi": "narratore",
-    "testo": "In mezzo all'acqua gira un gorgo enorme. Dal centro si apre una bocca piena di onde."
-   },
-   {
-    "chi": "cariddi",
-    "testo": "GLUB! Che sete! Il vento caldo mi ha seccato la gola. Bevo tutto il mare... e anche voi!"
-   },
-   {
-    "chi": "eroe",
-    "testo": "Ulisse è passato di qui, nell'Odissea. Ce la facciamo anche noi!"
-   },
-   {
-    "chi": "narratore",
-    "testo": "Attenti: quando Cariddi beve, vi tira verso il centro!"
-   }
-  ],
-  "st_cariddi_dopo": [
-   {
-    "chi": "narratore",
-    "testo": "Il gorgo rallenta, rallenta... e si ferma."
-   },
-   {
-    "chi": "cariddi",
-    "testo": "Glub. Scusate. Era il vento caldo: mi faceva una sete da matti. Adesso mi basta un bicchiere d'acqua."
-   },
-   {
-    "chi": "cariddi",
-    "testo": "Il ragazzo-pesce vi aspetta nella grotta, qui accanto."
-   },
-   {
-    "imposta": "cariddi_calma"
-   }
-  ],
-  "st_colapesce": [
-   {
-    "se": "stretto_fine",
-    "vai": "st_colapesce_dopo"
-   },
-   {
-    "chi": "colapesce",
-    "testo": "Finalmente! Io sono Cola, ma tutti mi chiamano Colapesce."
-   },
-   {
-    "chi": "colapesce",
-    "testo": "Laggiù c'è la colonna crepata che regge la Sicilia. Scirocco ha svegliato Cariddi perché il mare girasse forte e la colonna si rompesse."
-   },
-   {
-    "chi": "eroe",
-    "testo": "E adesso dov'è Scirocco?"
-   },
-   {
-    "chi": "colapesce",
-    "testo": "È volato alle Isole Eolie. Vuole rubare l'otre di Eolo, il sacco dove il re dei venti tiene chiusi tutti i venti."
-   },
-   {
-    "chi": "colapesce",
-    "testo": "Prendete queste monete: le ho trovate in fondo al mare."
-   },
-   {
-    "dai": "tari",
-    "quantita": 100
-   },
-   {
-    "imposta": "stretto_fine"
-   },
-   {
-    "chi": "narratore",
-    "testo": "FINE DELLO STRETTO! Prossima fermata: le Isole Eolie."
-   }
-  ],
-  "st_colapesce_dopo": [
-   {
-    "chi": "colapesce",
-    "testo": "Io resto qui a reggere la colonna. Ma voi andate: le Eolie vi aspettano!"
-   }
-  ]
- }
+  }
 }

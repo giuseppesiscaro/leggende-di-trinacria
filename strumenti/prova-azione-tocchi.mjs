@@ -1,6 +1,7 @@
 // Prova dei comandi a tocco del prototipo azione (sviluppo, richiede Playwright):
 // scelta del cugino, dialoghi, due dita insieme (joystick + attacco), abilità, "Parla" vicino a un personaggio,
-// porta del porto, cugino chiamato in aiuto, pausa; partenza dallo Stretto e giubbotto del Capitano.
+// porta del porto, cugino chiamato in aiuto, pausa; partenza dallo Stretto e giubbotto del Capitano;
+// capitolo 1 (solo Aurora, piazza del Duomo).
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -40,7 +41,19 @@ const finisciDialogo = async () => {
 };
 const ok = (cond, msg) => { console.log(cond ? 'OK  ' : 'NO  ', msg); if (!cond) process.exitCode = 1; };
 
-// schermata di scelta: tocco su Carla (seconda testa), poi "Gioca"
+// pulsanti "Si parte da:" (Capitolo 1, Fiumicino, Stretto), larghi come quelli della difficoltà
+const lw = Math.floor((conv.W - 48) / 3);
+const partenzaX = (i) => 20 + i * (lw + 4) + lw / 2;
+const partenzaY = conv.H - 62 - 22 + 9;
+// all'inizio si parte dal capitolo 1, che si gioca solo con Aurora
+ok(await p.evaluate(() => window.__azione.scene.getScene('InizioAzione').partenza === 'catania'), 'di base si parte dal capitolo 1');
+await tap(conv.W / 2 - 0.5 * 44, 46);
+await p.waitForTimeout(300);
+await p.screenshot({ path: OUT + 'scelta-capitolo1.png' });
+ok(await p.evaluate(() => window.__azione.scene.getScene('InizioAzione').eroe === 'aurora'), 'nel capitolo 1 resta Aurora anche toccando Carla');
+// si sceglie Fiumicino, poi Carla (seconda testa), poi "Gioca"
+await tap(partenzaX(1), partenzaY);
+await p.waitForTimeout(300);
 await tap(conv.W / 2 - 0.5 * 44, 46);
 await p.waitForTimeout(300);
 await p.screenshot({ path: OUT + 'scelta-carla.png' });
@@ -122,7 +135,7 @@ ok(await p.evaluate(() => window.__azione.scene.isPaused('Stanza')), 'il tasto p
 // lo Stretto: dalla schermata iniziale si sceglie "Si parte da: Stretto"
 await p.evaluate(() => { window.__azione.scene.getScenes(true).forEach((sc) => sc.scene.stop()); window.__azione.scene.start('InizioAzione'); });
 await p.waitForTimeout(800);
-await tap(92 + 54 + 25, conv.H - 62 - 22 + 9);
+await tap(partenzaX(2), partenzaY);
 await p.waitForTimeout(300);
 await p.screenshot({ path: OUT + 'scelta-stretto.png' });
 ok(await p.evaluate(() => window.__azione.scene.getScene('InizioAzione').partenza === 'torre_faro'), 'toccando "Stretto" si parte dallo Stretto');
@@ -141,5 +154,18 @@ await finisciDialogo();
 await p.waitForTimeout(300);
 ok(await cancello(), 'col giubbotto del Capitano il cancello si apre');
 await p.screenshot({ path: OUT + 'tocchi-torre-faro.png' });
+// capitolo 1: si parte da Piazza del Duomo con Aurora, e all'inizio non c'è nessuno da chiamare
+await p.evaluate(() => { window.__azione.scene.getScenes(true).forEach((sc) => sc.scene.stop()); window.__azione.scene.start('InizioAzione'); });
+await p.waitForTimeout(800);
+await tap(partenzaX(0), partenzaY);
+await p.waitForTimeout(300);
+await tap(conv.W / 2, conv.H - 62 + 24 + 13);
+await p.waitForTimeout(1200);
+ok(await p.evaluate(() => { const st = window.__azione.scene.getScene('Stanza'); return st.area.id === 'catania' && st.controllato === 'aurora'; }), 'il capitolo 1 parte in Piazza del Duomo con Aurora');
+ok(await inDialogo(), 'in piazza parte il dialogo d\'inizio');
+await finisciDialogo();
+await p.waitForTimeout(300);
+ok(await p.evaluate(() => window.__azione.scene.getScene('Stanza').aiutiDisponibili().length === 0), 'all\'inizio non c\'è nessuno da chiamare con AIUTO');
+await p.screenshot({ path: OUT + 'tocchi-catania.png' });
 ok(errori.length === 0, `nessun errore nella pagina ${errori.slice(0, 3).join(' | ')}`);
 await b.close();
