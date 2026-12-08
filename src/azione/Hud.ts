@@ -261,7 +261,7 @@ export class Hud extends Phaser.Scene {
     // barra del centurione
     const b = st.boss;
     if (b && b.spr.active) {
-      this.testi.boss.setVisible(true).setText('Centurione').setPosition(10, ALTA + 4);
+      this.testi.boss.setVisible(true).setText(b.tipo === 'cariddi' ? 'Cariddi' : 'Centurione').setPosition(10, ALTA + 4);
       g.fillStyle(num('contorno'), 0.8).fillRect(6, ALTA + 2, W - 12, 20);
       g.fillStyle(num('basalto_scuro')).fillRect(10, ALTA + 14, W - 20, 5);
       g.fillStyle(num('rosso')).fillRect(10, ALTA + 14, Math.round(((W - 20) * Math.max(0, b.pv)) / b.pvMax), 5);
@@ -358,14 +358,15 @@ export class Hud extends Phaser.Scene {
     // corridoi tra stanze visitate
     for (const id of p.visitate)
       for (const dest of Object.values(AREE[id].porte)) {
-        if (!p.visitate.has(dest!)) continue;
+        if (!p.visitate.has(dest!) || AREE[id].livello !== this.stanza.area?.livello || AREE[dest!].livello !== AREE[id].livello) continue;
         const [ax, ay] = pos(id);
         const [bx, by] = pos(dest!);
         g.fillStyle(num('basalto')).fillRect(Math.min(ax, bx) + CW / 2 - 1, Math.min(ay, by) + CH / 2 - 1, Math.abs(ax - bx) + 2, Math.abs(ay - by) + 2);
       }
+    const livello = this.stanza.area?.livello;
     for (const id of conosciute) {
       const a = AREE[id];
-      if (!a.griglia) continue;
+      if (!a.griglia || a.livello !== livello) continue;
       const [x, y] = pos(id);
       const qui = id === this.stanza.area?.id;
       const vista = p.visitate.has(id);
@@ -428,7 +429,7 @@ export class Hud extends Phaser.Scene {
     const s = this.stanza.statistiche;
     const sec = Math.round((s.fine - s.inizio) / 1000);
     const tempo = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
-    this.apriPannello('Fine della prova 2!', [
+    this.apriPannello(this.stanza.area?.livello === 'stretto' ? 'Fine dello Stretto!' : 'Fine della prova!', [
       `Tempo: ${tempo}`,
       `Tarì: ${this.stanza.tari}`,
       `Nemici sconfitti: ${s.nemiciSconfitti}`,

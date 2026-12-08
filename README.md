@@ -1,10 +1,22 @@
 # Le Leggende di Trinacria
 
-> **Ramo `nuova-versione` — prototipo azione (prova 2).** Su questo ramo la pagina del gioco apre il **prototipo
+> **Ramo `nuova-versione` — prototipo azione (prova 3: lo Stretto di Messina).** Su questo ramo la pagina del gioco apre il **prototipo
 > in tempo reale** (stile action a stanze, ispirato a Soul Knight, tutto disegnato da zero). La versione a turni
 > resta su `main` ed è quella pubblicata. Il codice del gioco a turni è ancora qui (`src/main.ts` e scene), ma non viene avviato.
 >
-> **La prova 2**: il capitolo di Fiumicino rifatto in tempo reale, con i dialoghi veri del capitolo 4.
+> **La prova 3**: dopo la festa a Fiumicino si parte per lo **Stretto di Messina**. Nella schermata iniziale si può
+> scegliere **Si parte da: Fiumicino** (tutta la storia) o **Stretto** (direttamente il livello nuovo).
+> - **Torre Faro**: il paese da esplorare, col Pilone, la passerella del pesce spada, i laghetti e le casette.
+>   Ci sono zio Peppe, zia Sarah, Za Pina (cura), Nonna Tindara (racconta il cuntu di Colapesce) e il Capitano Ninu,
+>   che dà il giubbotto di salvataggio: senza, il cancello verso la costa non si apre.
+> - **La costa**: sei stanze (spiaggia, reti dei pescatori, barca rovesciata con la sorgente e la Fata Morgana, scogli,
+>   faro di Capo Peloro, gorgo di Cariddi) con **nemici nuovi**: granchi che scattano di lato e pizzicano, gabbiani che
+>   girano in tondo e poi si tuffano, meduse lente che danno la scossa tutt'intorno.
+> - **Cariddi** è il boss: un gorgo fermo al centro che risucchia, spara gocce in cerchio e chiama meduse.
+>   Dopo, nella grotta, **Colapesce** dà il premio e indica le Isole Eolie.
+> - **Dialoghi più corti**: anche quelli del capitolo 4 sono stati accorciati (dopo la prova dei ragazzi: "troppo lunghi").
+>
+> **La prova 2**: il capitolo di Fiumicino rifatto in tempo reale, con i dialoghi del capitolo 4 (ora in versione breve).
 > - **Fiumicino**: si arriva in aereo; in piazza ci sono zio Peppe, zia Sarah, Sora Nina (bar), Livia l'archeologa, il pilota e,
 >   vicino al cancello del parco, Sor Settimio. Vicino a una persona il tasto d'attacco diventa **Parla**.
 >   Il cancello del parco si apre solo col permesso di Sor Settimio.

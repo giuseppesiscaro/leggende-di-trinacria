@@ -35,6 +35,8 @@ export class Dialogo extends Phaser.Scene {
   attivo = false;
   /** Per i test automatici: va avanti da solo e sceglie sempre l'ultima opzione. */
   automatico = false;
+  /** Chi parla al posto di un nome generico (nel prototipo azione "eroe" è il cugino che si guida). */
+  alias: Record<string, string> = {};
   private prossimoAuto = 0;
 
   constructor() {
@@ -86,6 +88,7 @@ export class Dialogo extends Phaser.Scene {
 
   /** Mostra una battuta e si risolve quando il giocatore va avanti dall'ultima pagina. */
   private battuta(chi: string, contenuto: string, glossa: string[]): Promise<void> {
+    chi = this.alias[chi] ?? chi;
     this.pulisci();
     const { width: W, height: H } = this.scale;
     const boxW = W - 4;

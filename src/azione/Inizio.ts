@@ -15,6 +15,8 @@ const DIFFICOLTA: [Difficolta, string][] = [
 export class InizioAzione extends Phaser.Scene {
   private eroe: IdEroe = 'aurora';
   private difficolta: Difficolta = 'normale';
+  /** Da dove si parte: Fiumicino (tutta la storia) o direttamente lo Stretto. */
+  private partenza: 'fiumicino' | 'torre_faro' = 'fiumicino';
 
   constructor() {
     super('InizioAzione');
@@ -26,6 +28,7 @@ export class InizioAzione extends Phaser.Scene {
     // si ricorda l'ultima scelta (anche dopo "Cambia cugino")
     this.eroe = (this.registry.get('eroe') as IdEroe) ?? 'aurora';
     this.difficolta = (this.registry.get('difficolta') as Difficolta) ?? 'normale';
+    this.partenza = (this.registry.get('partenza') as 'fiumicino' | 'torre_faro') ?? (new URLSearchParams(location.search).get('partenza') === 'stretto' ? 'torre_faro' : 'fiumicino');
     this.disegna();
     this.scale.on('resize', this.disegna, this);
     this.events.once('shutdown', () => this.scale.off('resize', this.disegna, this));
@@ -95,7 +98,25 @@ export class InizioAzione extends Phaser.Scene {
     }
 
     // difficoltà e "Gioca!" in fondo
-    const yb = Math.max(y + 8, H - 62);
+    const yb = Math.max(y + 30, H - 62);
+    // da dove si parte
+    const ys = yb - 22;
+    testo(this, 20, ys + 5, 'Si parte da:', 'font-grigio');
+    (
+      [
+        ['fiumicino', 'Fiumicino'],
+        ['torre_faro', 'Stretto'],
+      ] as const
+    ).forEach(([d, nome], i) => {
+      const x = 92 + i * 54;
+      const scelta = d === this.partenza;
+      const r = this.add.rectangle(x, ys, 50, 18, num(scelta ? 'blu' : 'blu_scuro')).setOrigin(0).setStrokeStyle(1, num(scelta ? 'oro' : 'basalto'));
+      r.setInteractive().on('pointerup', () => {
+        this.partenza = d;
+        this.disegna();
+      });
+      testo(this, Math.round(x + 25 - larghezzaTesto(nome) / 2), ys + 5, nome, scelta ? 'font-oro' : 'font-chiaro');
+    });
     const lw = Math.floor((W - 40 - 8) / 3);
     DIFFICOLTA.forEach(([d, nome], i) => {
       const x = 20 + i * (lw + 4);
@@ -115,6 +136,7 @@ export class InizioAzione extends Phaser.Scene {
   private parti(): void {
     this.registry.set('eroe', this.eroe);
     this.registry.set('difficolta', this.difficolta);
-    this.scene.start('Stanza', { difficolta: this.difficolta, eroe: this.eroe, autopilota: new URLSearchParams(location.search).has('autopilota'), area: 'fiumicino', porta: null, nuova: true });
+    this.registry.set('partenza', this.partenza);
+    this.scene.start('Stanza', { difficolta: this.difficolta, eroe: this.eroe, autopilota: new URLSearchParams(location.search).has('autopilota'), area: this.partenza, porta: null, nuova: true });
   }
 }

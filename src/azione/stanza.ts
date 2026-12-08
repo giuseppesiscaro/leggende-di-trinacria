@@ -20,9 +20,9 @@ export function casuale(seme: number): () => number {
 }
 
 /** Caselle che bloccano il passo. Gli oggetti (colonne, casse, alberi...) hanno un corpo più piccolo, a parte. */
-export const SOLIDI = '#fgRhBawF';
+export const SOLIDI = '#fgRhBawFm';
 /** Caselle con un oggetto sopra (pavimento sotto). */
-export const OGGETTI = 'crbxvTlnF';
+export const OGGETTI = 'crbxvTlnFkPYL';
 
 export function cellaDi(pianta: string[], cx: number, cy: number): string {
   if (cy < 0 || cy >= pianta.length || cx < 0 || cx >= pianta[0].length) return '#';
@@ -45,16 +45,58 @@ export function dipingiArea(scena: Phaser.Scene, area: DefArea): string {
   const cella = (cx: number, cy: number) => cellaDi(P, cx, cy);
   const rnd = casuale(area.id.length * 7 + 3);
   const porto = area.tema === 'porto';
+  const mare = area.tema === 'faro' || area.tema === 'costa';
 
   // ---------------------------------------------------------------- pavimento
   for (let cy = 0; cy < R; cy++)
     for (let cx = 0; cx < C; cx++) {
       const ch = cella(cx, cy);
       if (porto) travertino(cx, cy);
-      else if ('eT'.includes(ch)) prato(cx, cy);
+      else if (mare) {
+        if (area.tema === 'faro' && 'eT'.includes(ch)) prato(cx, cy);
+        else if (area.tema === 'faro' && '.lnRhB'.includes(ch)) lastre(cx, cy);
+        else sabbia(cx, cy);
+        if (ch === 'u') reti(cx, cy);
+      } else if ('eT'.includes(ch)) prato(cx, cy);
       else if (ch === 'G') sterrato(cx, cy);
       else sampietrini(cx, cy);
     }
+
+  function sabbia(cx: number, cy: number): void {
+    for (let y = 0; y < T; y++)
+      for (let x = 0; x < T; x++) {
+        const gx = cx * T + x;
+        const gy = cy * T + y;
+        const r = rnd();
+        // increspature lasciate dal vento e qualche conchiglia
+        let c = (gy + Math.round(Math.sin(gx / 5) * 1.5)) % 7 === 0 ? mescola('ocra', 'ocra_scura', 0.35) : mescola('ocra', 'calcare', 0.45);
+        if (r < 0.03) c = hx('calcare');
+        else if (r < 0.05) c = hx('ocra_scura');
+        px(gx, gy, c);
+      }
+  }
+
+  function lastre(cx: number, cy: number): void {
+    // lungomare: lastre di pietra chiara
+    const base = (cx * 3 + cy) % 4 === 0 ? mescola('calcare', 'grigio_pietra', 0.35) : mescola('calcare', 'calcare_ombra', 0.25);
+    for (let y = 0; y < T; y++)
+      for (let x = 0; x < T; x++) {
+        const gx = cx * T + x;
+        const gy = cy * T + y;
+        const off = cy % 2 ? 8 : 0;
+        px(gx, gy, y === T - 1 || (x + off) % T === T - 1 ? hx('calcare_ombra') : y === 0 ? hx('bianco') : base);
+      }
+  }
+
+  function reti(cx: number, cy: number): void {
+    // reti da pesca stese ad asciugare
+    for (let y = 1; y < T - 1; y++)
+      for (let x = 1; x < T - 1; x++) {
+        const gx = cx * T + x;
+        const gy = cy * T + y;
+        if ((gx + gy) % 4 === 0 || (gx - gy + 400) % 4 === 0) px(gx, gy, (gx + gy) % 8 === 0 ? hx('rosso_scuro') : hx('legno_scuro'));
+      }
+  }
 
   function travertino(cx: number, cy: number): void {
     const L1 = hx('calcare');
@@ -178,7 +220,7 @@ export function dipingiArea(scena: Phaser.Scene, area: DefArea): string {
   }
 
   // ---------------------------------------------------------------- acqua (lago esagonale, canale)
-  const acqua = (ch: string) => ch === 'w' || ch === 'a' || ch === 'p';
+  const acqua = (ch: string) => 'wapm'.includes(ch) || (ch === 'Y' && area.tema === 'faro');
   for (let cy = 0; cy < R; cy++)
     for (let cx = 0; cx < C; cx++) {
       const ch = cella(cx, cy);
@@ -189,14 +231,20 @@ export function dipingiArea(scena: Phaser.Scene, area: DefArea): string {
           const gy = cy * T + y;
           let c = (gx * 3 + gy * 5) % 23 === 0 || ((gy + Math.floor(gx / 6)) % 9 === 0 && gx % 6 < 3) ? hx('azzurro_chiaro') : hx('azzurro');
           if (ch === 'a') c = mescola(c, 'verde_scuro', 0.25); // il canale è più verde
+          if (ch === 'm' || ch === 'Y' || (ch === 'p' && mare)) c = (gx * 7 + gy * 3) % 29 === 0 || ((gy + Math.floor(gx / 7)) % 11 === 0 && gx % 7 < 4) ? hx('azzurro') : mescola('azzurro', 'blu_scuro', 0.45);
           // bordo di pietra dove l'acqua confina con la terra
           const su = !acqua(cella(cx, cy - 1));
           const giu = !acqua(cella(cx, cy + 1));
           const sx = !acqua(cella(cx - 1, cy));
           const dx = !acqua(cella(cx + 1, cy));
-          if ((su && y < 3) || (sx && x < 2) || (dx && x > T - 3)) c = y === 0 || x === 0 || x === T - 1 ? hx('contorno') : hx('calcare_ombra');
-          else if (su && y < 6) c = mescola(c, 'contorno', 0.35); // ombra della sponda
-          if (giu && y > T - 3) c = y === T - 1 ? hx('contorno') : hx('calcare_ombra');
+          if (ch === 'm') {
+            // il mare arriva sulla sabbia: schiuma bianca
+            if ((giu && y > T - 4) || (sx && x < 3) || (dx && x > T - 4)) c = (gx + gy) % 3 ? hx('bianco') : hx('azzurro_chiaro');
+          } else {
+            if ((su && y < 3) || (sx && x < 2) || (dx && x > T - 3)) c = y === 0 || x === 0 || x === T - 1 ? hx('contorno') : hx(mare ? 'basalto' : 'calcare_ombra');
+            else if (su && y < 6) c = mescola(c, 'contorno', 0.35); // ombra della sponda
+            if (giu && y > T - 3) c = y === T - 1 ? hx('contorno') : hx(mare ? 'basalto' : 'calcare_ombra');
+          }
           px(gx, gy, c);
         }
       if (ch === 'p') {
@@ -234,15 +282,31 @@ export function dipingiArea(scena: Phaser.Scene, area: DefArea): string {
             if (x === 0 && cella(cx - 1, cy) !== 'h' && cella(cx - 1, cy) !== 'B') c = hx('ocra_scura');
             if (ch === 'h' && x >= 5 && x <= 10 && y >= 4 && y <= 11) c = x === 5 || x === 10 || y === 4 || y === 11 ? hx('legno_scuro') : y < 8 ? hx('azzurro_chiaro') : hx('azzurro');
             if (ch === 'B') {
-              if (y < 6) c = (Math.floor(x / 3) % 2 ? hx('bianco') : hx('rosso'));
-              if (y === 6) c = hx('rosso_scuro');
+              // tenda a strisce: rossa al bar di Fiumicino, azzurra al chiosco delle granite
+              const tenda = mare ? 'azzurro' : 'rosso';
+              if (y < 6) c = Math.floor(x / 3) % 2 ? hx('bianco') : hx(tenda);
+              if (y === 6) c = hx(mare ? 'blu' : 'rosso_scuro');
               if (y >= 8 && x >= 3 && x <= 12) c = y === 8 ? hx('legno_scuro') : hx('contorno');
             }
-          } else if (ch === 'f' && !porto) {
+          } else if (ch === 'f' && area.tema === 'fiumicino') {
             // vetrate dell'aeroporto
             const yy = gy - T;
             c = x % 8 === 0 || yy % 10 === 0 ? hx('grigio_pietra') : yy < 4 ? hx('azzurro_chiaro') : mescola('azzurro', 'blu_scuro', 0.3 + ((x % 8) / 20));
             if (yy >= 2 * T - 2) c = hx('basalto_scuro');
+          } else if (ch === '#' && mare) {
+            // costa: roccia vista dall'alto; Torre Faro: muretto bianco
+            const r = (gx * 7 + gy * 13) % 11;
+            if (area.tema === 'costa') c = r < 2 ? hx('basalto_chiaro') : r < 5 ? hx('basalto_scuro') : hx('basalto');
+            else c = r < 3 ? hx('calcare_ombra') : hx('calcare');
+            const sotto = cella(cx, cy + 1);
+            if (y === T - 1 && sotto !== '#' && sotto !== 'f' && sotto !== 'g') c = hx('contorno');
+          } else if ((ch === 'f' || ch === 'g') && area.tema === 'costa') {
+            // parete di scogliera a strati
+            const yy = gy - T;
+            const strato = Math.floor((yy + Math.round(Math.sin(gx / 6) * 2)) / 5);
+            c = [hx('ocra_scura'), mescola('ocra_scura', 'basalto', 0.5), hx('basalto_chiaro'), mescola('ocra', 'ocra_scura', 0.5)][strato % 4];
+            if ((gx * 5 + gy * 3) % 17 === 0) c = hx('basalto_scuro');
+            if (yy >= 2 * T - 3) c = mescola(c, 'contorno', 0.4);
           } else if (ch === '#' && !porto) {
             // siepe intorno al paese
             const r = (gx * 7 + gy * 13) % 11;
@@ -314,6 +378,20 @@ export function dipingiArea(scena: Phaser.Scene, area: DefArea): string {
       }
     }
     // ombre dei muri sul pavimento
+    ctx.fillStyle = 'rgba(27,22,34,0.28)';
+    ctx.fillRect(T, 3 * T, C * T - 2 * T, 5);
+    ctx.fillRect(T, 3 * T, 4, R * T - 4 * T);
+  } else if (area.tema === 'costa') {
+    // grotte nella scogliera (passaggi a nord)
+    for (let cx = 0; cx < C - 1; cx++) {
+      if (cella(cx, 1) !== 'g' || cella(cx - 1, 1) === 'g') continue;
+      const ax = cx * T;
+      for (let y = T + 2; y < 3 * T; y++)
+        for (let x = ax; x < ax + 2 * T; x++) {
+          if (y < T + 14 && (x - ax - 15.5) ** 2 / 256 + (y - T - 14) ** 2 / 144 > 1) continue;
+          px(x, y, y > T + 4 ? hx('contorno') : hx('basalto_scuro'));
+        }
+    }
     ctx.fillStyle = 'rgba(27,22,34,0.28)';
     ctx.fillRect(T, 3 * T, C * T - 2 * T, 5);
     ctx.fillRect(T, 3 * T, 4, R * T - 4 * T);

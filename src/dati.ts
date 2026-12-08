@@ -116,6 +116,8 @@ export function trovaSpeciale(id: string): PersonaggioSpeciale | undefined {
 }
 
 /** Nome da mostrare nei dialoghi. */
+/** Nomi in più (personaggi del prototipo azione che il gioco a turni non ha). */
+export const NOMI_EXTRA: Record<string, string> = {};
 export function nomeDi(id: string): string {
-  return trovaPersonaggio(id)?.nome ?? trovaSpeciale(id)?.nome ?? id;
+  return NOMI_EXTRA[id] ?? trovaPersonaggio(id)?.nome ?? trovaSpeciale(id)?.nome ?? id;
 }

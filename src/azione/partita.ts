@@ -5,6 +5,8 @@ import type { Difficolta, IdEroe } from './ScenaStanza';
 
 export interface Partita {
   eroe: IdEroe;
+  /** Da dove è cominciata la partita (per "Ricomincia da capo"). */
+  partenza: string;
   difficolta: Difficolta;
   pv: number;
   pvMax: number;
@@ -25,9 +27,10 @@ export interface Partita {
   entrata: { area: string; porta: Porta | null; pv: number; scudo: number; energia: number } | null;
 }
 
-export function creaPartita(eroe: IdEroe, difficolta: Difficolta, pvMax: number): Partita {
+export function creaPartita(eroe: IdEroe, difficolta: Difficolta, pvMax: number, partenza = 'fiumicino'): Partita {
   return {
     eroe,
+    partenza,
     difficolta,
     pv: pvMax,
     pvMax,

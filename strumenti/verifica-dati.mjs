@@ -145,6 +145,22 @@ for (const [id, passi] of Object.entries(dialoghi)) {
   });
 }
 
+// Dialoghi del prototipo azione (dati/azione/dialoghi.json): stesse regole; in più "eroe" e i nomi propri del file.
+{
+  const az = leggi('dati/azione/dialoghi.json');
+  const tutti = { ...dialoghi, ...az.dialoghi };
+  for (const [id, passi] of Object.entries(az.dialoghi)) {
+    passi.forEach((p, i) => {
+      const dove = `azione: dialogo "${id}", passo ${i + 1}`;
+      if (p.chi && !idPg.has(p.chi) && !(p.chi in az.nomi)) errori.push(`${dove}: personaggio "${p.chi}" inesistente`);
+      for (const g of p.glossa ?? []) if (!(g in glossario.parole)) errori.push(`${dove}: parola "${g}" non nel glossario`);
+      if (p.vai && !tutti[p.vai]) errori.push(`${dove}: "vai" verso il dialogo inesistente "${p.vai}"`);
+      for (const s of p.scelta ?? []) if (s.vai && !tutti[s.vai]) errori.push(`${dove}: scelta verso il dialogo inesistente "${s.vai}"`);
+      if (p.dai && !esiste(p.dai)) errori.push(`${dove}: oggetto "${p.dai}" inesistente`);
+    });
+  }
+}
+
 // Battaglia: abilità, nemici e aiutanti devono puntare a cose esistenti.
 const ELEMENTI = ['fuoco', 'acqua', 'vento', 'pietra'];
 const STATI = ['stordito', 'accecato', 'scottato', 'difesa_su', 'attacco_su', 'invisibile', 'provoca'];

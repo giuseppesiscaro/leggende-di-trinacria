@@ -172,6 +172,62 @@ const TESTA: Record<string, Griglia> = {
     '.OHHHfFFFFFFFFO.',
     '..OOOOOOOOOOOO..',
   ],
+  za_pina: [ // capelli grigi raccolti nel tuppo
+    '.....OOO........',
+    '....OHYHO.......',
+    '..OOOHHHOOO.....',
+    '.OHHYHHHHHHO....',
+    'OHHHHHHHHHHHO...',
+    'OHHXHHFFFFFFFO..',
+    'OHHHHFFFFFFFFFO.',
+    'OHHHfFFFFEFFFEFO',
+    'OHHHfFFFFEFFFEFO',
+    'OHHHfFFFFCFFFFFO',
+    '.OHHHfFFFFFFFFO.',
+    '..OOOOOOOOOOOO..',
+  ],
+  capitano_ninu: [ // berretto bianco da capitano, barba grigia
+    '....OOOOOOO.....',
+    '..OOKKKKKKKOO...',
+    '.OKKKKKeKKKKKO..',
+    '.OKKKKKKKKKKKKO.',
+    'OOOOOOOOOOOOOOOO',
+    'OHHHHHFFFFFFFFFO',
+    'OHHHHFFFFFFFFFFO',
+    'OHHHfFFFFEFFFEFO',
+    'OHHHfFFFFEFFFEFO',
+    'OHHHMMFMMMMMMMFO',
+    '.OHHMMMMMMMMMMO.',
+    '..OOOOOOOOOOOO..',
+  ],
+  nonna_tindara: [ // capelli bianchi col tuppo, occhiali
+    '.....OOO........',
+    '....OHYHO.......',
+    '..OOOHHHOOO.....',
+    '.OHHYHHHHHHO....',
+    'OHHHHHHHHHHHO...',
+    'OHHXHHFFFFFFFO..',
+    'OHHHHFFFFFFFFFO.',
+    'OHHHfFFGEGGGEGFO',
+    'OHHHfFFGEGFGEGFO',
+    'OHHHfFFFFCFFFFFO',
+    '.OHHHfFFFFFFFFO.',
+    '..OOOOOOOOOOOO..',
+  ],
+  colapesce: [ // ricci neri bagnati, con un filo d'alga
+    '...OO.OOO.OO....',
+    '..OHYOHYHOHYO...',
+    '.OHHHHHXHHHHHO..',
+    'OHHXHHHHHHXHHHO.',
+    'OHHHHHHHHHHHHHHO',
+    'OHXHHHHFFFFFFHHO',
+    'OHHHHXFFFFFFFFFO',
+    'OHHXHfFFFEFFFEFO',
+    'OHHHHfFFFEFFFEFO',
+    'OHXHHfFFFCFFFFFO',
+    '.OHHHfFFFFFFFFO.',
+    '..OOOOOOOOOOOO..',
+  ],
 };
 // Capelli lunghi che scendono dietro le spalle (righe 12-15, a sinistra).
 const CODA: Record<string, Griglia> = {
@@ -218,6 +274,10 @@ const DEF_EROI: Record<string, DefEroe> = {
   sora_nina: { corpo: 'tunica', colori: { H: 'rosso_scuro', X: '#5a1a1a', Y: 'rosso', B: 'rosa', b: '#c9708f', D: 'bianco', L: 'rosa', S: 'basalto_scuro' } },
   livia: { corpo: 'base', colori: { H: 'castano', X: 'castano_scuro', Y: 'legno', G: 'basalto', B: 'ocra', b: 'ocra_scura', D: 'bianco', L: 'castano', S: 'castano_scuro' } },
   sor_settimio: { corpo: 'base', colori: { H: 'grigio_pietra', X: 'basalto_chiaro', Y: 'calcare_ombra', G: 'basalto', B: 'verde_scuro', b: '#1f4a28', D: 'oro', L: 'verde_scuro', S: 'basalto_scuro' } },
+  za_pina: { corpo: 'tunica', colori: { H: 'grigio_pietra', X: 'basalto_chiaro', Y: 'bianco', B: 'azzurro', b: 'blu', D: 'bianco', L: 'azzurro', S: 'basalto_scuro' } },
+  capitano_ninu: { corpo: 'righe', colori: { H: 'grigio_pietra', X: 'basalto_chiaro', Y: 'bianco', K: 'bianco', e: 'oro', M: 'grigio_pietra', B: 'blu_scuro', b: '#1a2350', D: 'bianco', L: 'blu_scuro', S: 'basalto_scuro', F: 'pelle_ombra' } },
+  nonna_tindara: { corpo: 'tunica', colori: { H: 'bianco', X: 'calcare_ombra', Y: 'bianco', G: 'basalto', B: 'basalto_scuro', b: 'contorno', D: 'grigio_pietra', L: 'basalto_scuro', S: 'contorno' } },
+  colapesce: { corpo: 'righe', colori: { H: 'nero_capelli', X: '#1b1418', Y: 'verde', B: 'azzurro', b: 'blu', D: 'verde', L: 'azzurro', S: 'verde', F: 'pelle_ombra', f: '#a8643c' } },
   pilota: { corpo: 'base', colori: { H: 'nero_capelli', X: '#1b1418', Y: 'basalto_chiaro', K: 'blu_scuro', e: 'oro', B: 'blu_scuro', b: '#1a2350', D: 'oro', L: 'blu_scuro', S: 'basalto_scuro' } },
 };
 const BASE: Colori = { O: 'contorno', F: 'pelle', f: 'pelle_ombra', E: 'contorno', C: '#f59a9a', A: 'pelle' };
@@ -448,6 +508,125 @@ const COL_PARLA: Colori = { O: 'contorno', w: 'bianco', k: 'contorno' };
 const CUORE: Griglia = ['.OO.OO.', 'OrrOrrO', 'OrwrrrO', 'OrrrrrO', '.OrrrO.', '..OrO..', '...O...'];
 const COL_CUORE: Colori = { O: 'contorno', r: 'rosso', w: 'bianco' };
 
+// ---------------------------------------------------------------- Stretto di Messina
+/** Griglia disegnata con una formula (per le forme tonde o ripetitive). */
+function pennello(w: number, h: number, f: (x: number, y: number) => string): Griglia {
+  return Array.from({ length: h }, (_, y) => Array.from({ length: w }, (_, x) => f(x, y)).join(''));
+}
+const GRANCHIO: Griglia[] = [
+  ['.OO........OO.', 'OrrO......OrrO', 'OrOO......OOrO', '.OrO.O..O.OrO.', '..OOrOOOOrOO..', '..OrRREERRrO..', '.OrRRRRRRRRrO.', '.OrrRRRRRRrrO.', '..OOOOOOOOOO..', '.O.O.O..O.O.O.'],
+  ['.OO........OO.', 'OrrO......OrrO', 'OrOO......OOrO', '.OrO.O..O.OrO.', '..OOrOOOOrOO..', '..OrRREERRrO..', '.OrRRRRRRRRrO.', '.OrrRRRRRRrrO.', '..OOOOOOOOOO..', '..O.O.OO.O.O..'],
+];
+const COL_GRANCHIO: Colori = { O: 'contorno', r: 'rosso_scuro', R: 'rosso', E: 'bianco' };
+const GABBIANO: Griglia[] = [
+  ['.OO........OO...', 'OwwO......OwwO..', '.OwwO....OwwO...', '..OwwOOOOwwO....', '...OwwwwwwwOOO..', '..OwwwwwwwwwoyO.', '...OwwwwwwwwOO..', '....OggggggO....', '.....OOOOOO.....', '................'],
+  ['................', '................', '....OOOOOOOOOO..', '..OwwwwwwwwwoyO.', '.OwwwwwwwwwwwOO.', 'OwwOwwwwwwwOwwO.', 'OwO.OggggggO.OwO', 'OO...OOOOOO...OO', '................', '................'],
+];
+const COL_GABBIANO: Colori = { O: 'contorno', w: 'bianco', g: 'grigio_pietra', o: 'contorno', y: 'arancio' };
+const MEDUSA: Griglia[] = [
+  ['...OOOOOO...', '..OvvvvvvO..', '.OvVVvvvvvO.', '.OvVvvvvvvO.', 'OvvvvvvvvvvO', 'OvvEvvvvEvvO', 'OOOOOOOOOOOO', '.OpO.OpO.OpO', '.Op..Op..Op.', '..Op..Op..Op', '.Op..Op..Op.', '..O...O...O.'],
+  ['...OOOOOO...', '..OvvvvvvO..', '.OvVVvvvvvO.', '.OvVvvvvvvO.', 'OvvvvvvvvvvO', 'OvvEvvvvEvvO', 'OOOOOOOOOOOO', 'OpO.OpO.OpO.', '.Op..Op..Op.', 'Op..Op..Op..', '.Op..Op..Op.', '.O...O...O..'],
+];
+const COL_MEDUSA: Colori = { O: 'viola_scuro', v: 'viola', V: 'rosa', E: 'bianco', p: 'rosa' };
+/** Cariddi: un gorgo con la bocca piena di denti (48 x 48), due fotogrammi. */
+function grigliaCariddi(f: number): Griglia {
+  return pennello(48, 48, (x, y) => {
+    const dx = x - 23.5;
+    const dy = y - 23.5;
+    const d = Math.hypot(dx, dy);
+    if (d > 23.5) return '.';
+    if (d > 22.5) return 'O';
+    const a = Math.atan2(dy, dx);
+    // occhi in alto
+    for (const ex of [15.5, 31.5]) {
+      const de = Math.hypot(x - ex, y - 12.5);
+      if (de < 1.6) return 'p';
+      if (de < 3.2) return 'E';
+      if (de < 4) return 'O';
+    }
+    if (d < 7.5) return 'k';
+    if (d < 11) return Math.floor(((a + Math.PI) / (Math.PI * 2)) * 14 + f * 0.5) % 2 === 0 && d < 10 ? 'w' : d < 8.5 ? 'k' : 'O';
+    const fase = (a / (Math.PI * 2)) * 3 + d / 7 + f * 0.25;
+    return ['a', 'b', 'c', 'b'][Math.floor((((fase % 1) + 1) % 1) * 4)];
+  });
+}
+const COL_CARIDDI: Colori = { O: 'contorno', a: 'azzurro', b: 'blu', c: 'azzurro_chiaro', w: 'bianco', k: 'rosso_scuro', E: 'bianco', p: 'contorno' };
+const SCOGLIO: Griglia = ['....OOOO......', '..OOlllgOO....', '.OlllgggggO...', '.OlggggggggOO.', 'OggggggGggggGO', 'OgggggggggggGO', 'OGgggggggggGGO', 'OGGgggggggGGGO', '.OGGGGGGGGGGO.', '..OOOOOOOOOO..'];
+const COL_SCOGLIO: Colori = { O: 'contorno', l: 'basalto_chiaro', g: 'basalto', G: 'basalto_scuro' };
+const NASSA: Griglia = ['...OOOOOO...', '..OlOlOlOO..', '.OlsOlsOlsO.', 'OlsOlsOlsOlO', 'OsOlsOlsOlsO', 'OlsOlsOlsOlO', 'OsOlsOlsOlsO', '.OlsOlsOlsO.', '..OOOOOOOO..'];
+const COL_NASSA: Colori = { O: 'contorno', l: 'legno', s: 'legno_scuro' };
+/** Il Pilone di Torre Faro: traliccio di ferro che si stringe in alto (16 x 64). */
+const PILONE: Griglia = pennello(16, 64, (x, y) => {
+  const mezza = 2 + ((y / 63) * 5.5);
+  const c = x - 7.5;
+  if (Math.abs(c) > mezza + 0.6) return '.';
+  if (Math.abs(Math.abs(c) - mezza) < 1) return 'O';
+  if (y < 4) return y === 0 ? 'O' : 'r';
+  return (y + Math.round(c)) % 6 === 0 || (y - Math.round(c) + 60) % 6 === 0 ? 'g' : y % 12 === 0 ? 'O' : '.';
+});
+const COL_PILONE: Colori = { O: 'basalto_scuro', g: 'grigio_pietra', r: 'rosso' };
+/** La passerella per il pesce spada: scafo, torre altissima per avvistare e passerella lunga a prua (40 x 44). */
+const FELUCA: Griglia = pennello(40, 44, (x, y) => {
+  if (y >= 34) {
+    // scafo
+    const yy = y - 34;
+    const sx = 3 + yy;
+    const dx = 33 - yy;
+    if (x < sx || x > dx) return '.';
+    if (yy === 0 || yy === 9 || x === sx || x === dx) return 'O';
+    return yy < 3 ? 'w' : yy < 5 ? 'b' : 'B';
+  }
+  if (y >= 31 && x >= 30 && x <= 39) return y === 31 ? 'O' : y === 32 ? 'l' : 'O'; // passerella
+  if (y < 34 && x >= 15 && x <= 17) {
+    // torre
+    if (y < 6) return x === 16 ? 'l' : 'O';
+    return x === 16 ? 'l' : 'O';
+  }
+  if (y >= 4 && y <= 7 && x >= 12 && x <= 20) return y === 4 || y === 7 || x === 12 || x === 20 ? 'O' : 'w'; // coffa
+  if (y >= 10 && y < 34 && (y - 10) % 6 === 0 && x >= 13 && x <= 19) return 'O'; // pioli
+  return '.';
+});
+const COL_FELUCA: Colori = { O: 'contorno', w: 'bianco', b: 'azzurro', B: 'blu', l: 'legno' };
+const BARCA: Griglia = pennello(30, 12, (x, y) => {
+  const c = (x - 14.5) / 15;
+  const alto = 2 + c * c * 8;
+  if (y < alto || y > 11) return '.';
+  if (y < alto + 1 || y === 11 || x === 0 || x === 29) return 'O';
+  return y < 5 ? 'k' : y % 3 === 0 ? 'w' : 'a';
+});
+const COL_BARCA: Colori = { O: 'contorno', k: 'legno_scuro', w: 'bianco', a: 'azzurro' };
+/** Il faro di Capo Peloro (26 x 52): torre chiara con la lanterna in cima. */
+const FARO: Griglia = pennello(26, 52, (x, y) => {
+  const c = Math.abs(x - 12.5);
+  if (y < 4) return c < 3 ? (y === 0 || c > 2 ? 'O' : 'r') : '.';
+  if (y < 10) return c < 5 ? (y === 4 || y === 9 || c > 4 ? 'O' : y < 7 ? 'y' : 'g') : '.';
+  if (y < 12) return c < 7 ? (c > 6 || y === 11 ? 'O' : 'G') : '.';
+  if (y < 44) {
+    const m = 4 + ((y - 12) / 32) * 3;
+    if (c > m + 0.5) return '.';
+    if (c > m - 0.5) return 'O';
+    if (y % 11 === 0 && c < 1.5) return 'O';
+    return c > m - 2 ? 'G' : 'w';
+  }
+  if (c > 12.5) return '.';
+  return y === 44 || y === 51 || c > 11.5 ? 'O' : y < 47 ? 'w' : 'G';
+});
+const COL_FARO: Colori = { O: 'contorno', w: 'bianco', G: 'calcare_ombra', g: 'grigio_pietra', y: 'oro', r: 'rosso' };
+/** Sorgente d'acqua dolce tra le rocce (32 x 26). */
+const SORGENTE: Griglia = pennello(32, 26, (x, y) => {
+  const dx = (x - 15.5) / 15.5;
+  const dy = (y - 15) / 10.5;
+  const d = Math.hypot(dx, dy);
+  if (y < 6 && Math.abs(x - 15.5) < 5) return y < 1 ? 'O' : (x + y) % 4 === 0 ? 'l' : 'g'; // la roccia da cui esce l'acqua
+  if (y < 6 && Math.abs(x - 15.5) < 6) return 'O';
+  if (y >= 3 && y < 11 && Math.abs(x - 15.5) < 1.2) return 'c'; // il filo d'acqua
+  if (d > 1) return '.';
+  if (d > 0.88) return 'O';
+  if (d > 0.68) return (x * 3 + y) % 5 === 0 ? 'l' : 'g';
+  return (x + y * 2) % 9 === 0 ? 'c' : 'a';
+});
+const COL_SORGENTE: Colori = { O: 'contorno', g: 'basalto', l: 'basalto_chiaro', a: 'azzurro', c: 'azzurro_chiaro' };
+
 // ---------------------------------------------------------------- proiettili, raccoglibili, armi
 const SPRITE_PICCOLI: Record<string, { g: Griglia; c: Colori }> = {
   fuoco: { g: ['..OOO..', '.OaaaO.', 'OaewaaO', 'OaeeeaO', 'OaaeaaO', '.OaaaO.', '..OOO..'], c: { O: 'rosso', a: 'arancio', e: 'oro', w: 'bianco' } },
@@ -474,6 +653,7 @@ const SPRITE_PICCOLI: Record<string, { g: Griglia; c: Colori }> = {
   },
   fionda: { g: ['....O.O', 'OOOOsOs', 'LLLLsss', 'OOOOsOs', '....O.O'], c: { O: 'contorno', L: 'legno', s: 'legno_scuro' } },
   stordito: { g: ['.O...O.', 'OeO.OeO', '.O...O.'], c: { O: 'contorno', e: 'oro' } },
+  goccia: { g: ['..O..', '.OcO.', 'OcaaO', 'OaaaO', '.OOO.'], c: { O: 'blu_scuro', c: 'bianco', a: 'azzurro_chiaro' } },
 };
 
 // ---------------------------------------------------------------- creazione delle texture
@@ -550,20 +730,39 @@ export function creaSprite(scena: Phaser.Scene): void {
   creaFoglio(scena, 'panchina', [[{ g: PANCHINA, col: COL_PANCHINA }]], 14, PANCHINA.length);
   creaFoglio(scena, 'parla', [[{ g: PARLA, col: COL_PARLA }]], 9, PARLA.length);
   creaFoglio(scena, 'cuore', [[{ g: CUORE, col: COL_CUORE }]], 7, CUORE.length);
-  // personaggi di Fiumicino
-  for (const id of ['zia_sarah', 'sora_nina', 'livia', 'sor_settimio', 'pilota']) {
+  // Stretto di Messina
+  creaFoglio(scena, 'cancello_legno', [[{ g: CANCELLO, col: { O: 'contorno', g: 'legno', G: 'legno_scuro' } }]], 32, 32);
+  creaFoglio(scena, 'grata_legno', [[{ g: Array.from({ length: 16 }, (_, y) => (y % 4 === 1 ? 'O'.repeat(32) : y % 4 === 2 ? 'G'.repeat(32) : Array.from({ length: 32 }, (_, x) => (x % 6 === 2 ? 'O' : x % 6 === 3 ? 'g' : '.')).join(''))), col: { O: 'contorno', g: 'legno', G: 'legno_scuro' } }]], 32, 16);
+  creaFoglio(scena, 'granchio', GRANCHIO.map((g) => [{ g, col: COL_GRANCHIO }]), 14, 10);
+  creaFoglio(scena, 'gabbiano', GABBIANO.map((g) => [{ g, col: COL_GABBIANO }]), 16, 10);
+  creaFoglio(scena, 'medusa', MEDUSA.map((g) => [{ g, col: COL_MEDUSA }]), 12, 12);
+  creaFoglio(scena, 'cariddi', [0, 1].map((f) => [{ g: grigliaCariddi(f), col: COL_CARIDDI }]), 48, 48);
+  creaFoglio(scena, 'scoglio', [[{ g: SCOGLIO, col: COL_SCOGLIO }]], 14, SCOGLIO.length);
+  creaFoglio(scena, 'nassa', [[{ g: NASSA, col: COL_NASSA }]], 12, NASSA.length);
+  creaFoglio(scena, 'pilone', [[{ g: PILONE, col: COL_PILONE }]], 16, PILONE.length);
+  creaFoglio(scena, 'feluca', [[{ g: FELUCA, col: COL_FELUCA }]], 40, FELUCA.length);
+  creaFoglio(scena, 'barca', [[{ g: BARCA, col: COL_BARCA }]], 30, BARCA.length);
+  creaFoglio(scena, 'faro', [[{ g: FARO, col: COL_FARO }]], 26, FARO.length);
+  creaFoglio(scena, 'sorgente', [[{ g: SORGENTE, col: COL_SORGENTE }]], 32, SORGENTE.length);
+  // la colonna crepata che regge la Sicilia (una crepa nera in diagonale)
+  const crepata = COLONNA.map((r, y) => r.split('').map((ch, x) => (ch !== '.' && ch !== 'O' && Math.abs(x - (3 + Math.floor(y / 2))) < 1 && y > 2 && y < COLONNA.length - 2 ? 'O' : ch)).join(''));
+  creaFoglio(scena, 'colonna_crepata', [[{ g: crepata, col: COL_COLONNA }]], 12, crepata.length);
+  // personaggi di Fiumicino e dello Stretto
+  for (const id of ['zia_sarah', 'sora_nina', 'livia', 'sor_settimio', 'pilota', 'za_pina', 'capitano_ninu', 'nonna_tindara', 'colapesce']) {
     creaFoglio(scena, `eroe_${id}`, POSE.map((p) => [grigliaEroe(id, p)]), 16, 19);
     const e = grigliaEroe(id, 'fermo');
     creaFoglio(scena, `testa_${id}`, [[{ g: e.g.slice(0, 12), col: e.col }]], 16, 12);
   }
   // ritratti dei dialoghi (32x32, la testa ingrandita x2): sostituiscono quelli del gioco a turni
   const ritratti: Record<string, { g: Griglia; col: Colori }> = {};
-  for (const id of ['aurora', 'carla', 'antonio', 'isabella', 'zio_peppe', 'zia_sarah', 'sora_nina', 'livia', 'sor_settimio', 'pilota']) {
+  for (const id of ['aurora', 'carla', 'antonio', 'isabella', 'zio_peppe', 'zia_sarah', 'sora_nina', 'livia', 'sor_settimio', 'pilota', 'za_pina', 'capitano_ninu', 'nonna_tindara', 'colapesce']) {
     const e = grigliaEroe(id, 'fermo');
     ritratti[id] = { g: e.g.slice(0, 15), col: e.col };
   }
   ritratti.legionario = { g: LEGIONARIO.slice(0, 15), col: COL_LEG };
   ritratti.centurione = { g: LEGIONARIO.slice(0, 15), col: COL_CENT };
+  // Cariddi: la bocca del gorgo, rimpicciolita (un pixel ogni tre)
+  ritratti.cariddi = { g: grigliaCariddi(0).filter((_, y) => y % 3 === 1).map((r) => r.split('').filter((_, x) => x % 3 === 1).join('')), col: COL_CARIDDI };
   for (const [id, r] of Object.entries(ritratti)) {
     const k = `rit-${id}`;
     if (scena.textures.exists(k)) continue;
@@ -606,11 +805,20 @@ export function creaSprite(scena: Phaser.Scene): void {
     g.destroy();
   }
   // Animazioni di camminata (fermo -> passo A -> fermo -> passo B)
-  for (const k of ['eroe_aurora', 'eroe_carla', 'eroe_antonio', 'eroe_isabella', 'eroe_zio_peppe', 'legionario', 'centurione', 'eroe_zia_sarah', 'eroe_sora_nina', 'eroe_livia', 'eroe_sor_settimio', 'eroe_pilota']) {
+  for (const k of ['eroe_aurora', 'eroe_carla', 'eroe_antonio', 'eroe_isabella', 'eroe_zio_peppe', 'legionario', 'centurione', 'eroe_zia_sarah', 'eroe_sora_nina', 'eroe_livia', 'eroe_sor_settimio', 'eroe_pilota', 'eroe_za_pina', 'eroe_capitano_ninu', 'eroe_nonna_tindara', 'eroe_colapesce']) {
     if (scena.anims.exists(`${k}_cammina`)) continue;
     scena.anims.create({ key: `${k}_cammina`, frames: [1, 0, 2, 0].map((f) => ({ key: k, frame: f })), frameRate: 10, repeat: -1 });
   }
   if (!scena.anims.exists('anfora_salta')) scena.anims.create({ key: 'anfora_salta', frames: [0, 1].map((f) => ({ key: 'anfora', frame: f })), frameRate: 4, repeat: -1 });
   if (!scena.anims.exists('pantegana_corre')) scena.anims.create({ key: 'pantegana_corre', frames: [0, 1].map((f) => ({ key: 'pantegana', frame: f })), frameRate: 12, repeat: -1 });
+  for (const [k, fps] of [
+    ['granchio', 10],
+    ['gabbiano', 6],
+    ['medusa', 3],
+    ['cariddi', 4],
+  ] as [string, number][]) {
+    const a = { granchio: 'granchio_corre', gabbiano: 'gabbiano_vola', medusa: 'medusa_pulsa', cariddi: 'cariddi_bocca' }[k]!;
+    if (!scena.anims.exists(a)) scena.anims.create({ key: a, frames: [0, 1].map((f) => ({ key: k, frame: f })), frameRate: fps, repeat: -1 });
+  }
   if (!scena.anims.exists('braciere_fiamma')) scena.anims.create({ key: 'braciere_fiamma', frames: [0, 1].map((f) => ({ key: 'braciere', frame: f })), frameRate: 5, repeat: -1 });
 }

@@ -4,6 +4,23 @@ Tutte le modifiche rilevanti al gioco, dalla più recente.
 
 
 
+## [Prototipo azione, prova 3: lo Stretto di Messina] — ramo `nuova-versione`, 2026-12-08
+
+Dopo la prova dei ragazzi ("un po' più divertente", difficoltà giusta, dialoghi troppo lunghi): un livello nuovo e dialoghi brevi.
+
+- **Dialoghi brevi**: i dialoghi del capitolo 4 nel prototipo sono stati riscritti più corti (file `dati/azione/dialoghi.json`;
+  il gioco a turni tiene quelli lunghi). Stessi flag della storia.
+- **Torre Faro** (paese da esplorare): il Pilone, la feluca del pesce spada, i laghetti, le casette. Personaggi nuovi:
+  Za Pina, il Capitano Ninu, Nonna Tindara, Colapesce. Il Capitano dà il giubbotto: senza, il cancello verso la costa resta chiuso.
+- **Sei stanze sulla costa** e una grotta: spiaggia, reti, barca rovesciata (sorgente che cura, Fata Morgana, forziere col
+  corallo portafortuna), scogli, faro di Capo Peloro, gorgo di Cariddi, grotta di Colapesce.
+- **Nemici nuovi**: granchio (scatto e pizzico), gabbiano (gira e si tuffa, vola sopra gli ostacoli), medusa (scossa ad anello).
+- **Boss Cariddi**: gorgo che risucchia, anello di gocce, gocce mirate, chiama meduse. Fa male al contatto solo mentre risucchia
+  ("GLU GLU GLU!"), così anche Carla, che combatte corpo a corpo, ha i momenti per colpirla.
+- **Si parte da**: nella schermata iniziale si sceglie se cominciare da Fiumicino o direttamente dallo Stretto.
+- La minimappa mostra solo le stanze del livello in cui sei; la barra del boss dice il nome giusto.
+- Pilota automatico: `node strumenti/prova-azione.mjs <difficoltà> <cugino> stretto` gioca solo lo Stretto.
+
 ## [Prototipo azione, prova 2: Fiumicino e il Porto di Traiano] — ramo `nuova-versione`, 2026-12-08
 
 Dopo la prova dei ragazzi ("più stanze e varietà, la storia, progressi e premi"): il capitolo 4 rifatto in tempo reale.

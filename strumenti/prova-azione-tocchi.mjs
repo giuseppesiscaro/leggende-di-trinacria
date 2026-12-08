@@ -1,6 +1,6 @@
 // Prova dei comandi a tocco del prototipo azione (sviluppo, richiede Playwright):
 // scelta del cugino, dialoghi, due dita insieme (joystick + attacco), abilità, "Parla" vicino a un personaggio,
-// porta del porto, cugino chiamato in aiuto, pausa.
+// porta del porto, cugino chiamato in aiuto, pausa; partenza dallo Stretto e giubbotto del Capitano.
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -119,5 +119,27 @@ ok((await stato()).compagno === null, 'dopo 10 secondi Aurora torna a casa');
 await tap(conv.W - 9, 9);
 await p.waitForTimeout(300);
 ok(await p.evaluate(() => window.__azione.scene.isPaused('Stanza')), 'il tasto pausa ferma il gioco');
+// lo Stretto: dalla schermata iniziale si sceglie "Si parte da: Stretto"
+await p.evaluate(() => { window.__azione.scene.getScenes(true).forEach((sc) => sc.scene.stop()); window.__azione.scene.start('InizioAzione'); });
+await p.waitForTimeout(800);
+await tap(92 + 54 + 25, conv.H - 62 - 22 + 9);
+await p.waitForTimeout(300);
+await p.screenshot({ path: OUT + 'scelta-stretto.png' });
+ok(await p.evaluate(() => window.__azione.scene.getScene('InizioAzione').partenza === 'torre_faro'), 'toccando "Stretto" si parte dallo Stretto');
+await tap(conv.W / 2, conv.H - 62 + 24 + 13);
+await p.waitForTimeout(1200);
+ok(await p.evaluate(() => window.__azione.scene.getScene('Stanza').area.id === 'torre_faro'), 'si arriva a Torre Faro');
+await finisciDialogo();
+const cancello = () => p.evaluate(() => window.__azione.scene.getScene('Stanza').porte.find((d) => d.porta === 'S')?.aperta);
+ok(!(await cancello()), 'senza giubbotto il cancello verso la costa è chiuso');
+await p.evaluate(() => { const st = window.__azione.scene.getScene('Stanza'); st.eroi[st.controllato].spr.setPosition(5 * 16 + 8, 3 * 16 + 4); });
+await p.waitForTimeout(300);
+ok(await p.evaluate(() => window.__azione.scene.getScene('Stanza').vicino?.dialogo === 'st_capitano_ninu'), 'vicino al Capitano Ninu compare "Parla"');
+await tap(conv.W - 36, conv.H - 40);
+await p.waitForTimeout(300);
+await finisciDialogo();
+await p.waitForTimeout(300);
+ok(await cancello(), 'col giubbotto del Capitano il cancello si apre');
+await p.screenshot({ path: OUT + 'tocchi-torre-faro.png' });
 ok(errori.length === 0, `nessun errore nella pagina ${errori.slice(0, 3).join(' | ')}`);
 await b.close();
