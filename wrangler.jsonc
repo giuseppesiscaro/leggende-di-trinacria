@@ -5,5 +5,8 @@
   "compatibility_date": "2026-06-01",
   "assets": {
     "directory": "./dist"
-  }
+  },
+  // Necessario per gli indirizzi di prova dei rami diversi da main (comando "wrangler preview").
+  // Può restare vuoto: le altre impostazioni valgono anche per le anteprime.
+  "previews": {}
 }
