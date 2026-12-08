@@ -44,7 +44,7 @@ const ok = (cond, msg) => { console.log(cond ? 'OK  ' : 'NO  ', msg); if (!cond)
 // pulsanti "Si parte da:" (Capitolo 1, Fiumicino, Stretto), larghi come quelli della difficoltà
 const lw = Math.floor((conv.W - 48) / 3);
 const partenzaX = (i) => 20 + i * (lw + 4) + lw / 2;
-const partenzaY = conv.H - 62 - 22 + 9;
+const partenzaY = conv.H - 70 - 22 + 9;
 // all'inizio si parte dal capitolo 1, che si gioca solo con Aurora
 ok(await p.evaluate(() => window.__azione.scene.getScene('InizioAzione').partenza === 'catania'), 'di base si parte dal capitolo 1');
 await tap(conv.W / 2 - 0.5 * 44, 46);
@@ -58,7 +58,7 @@ await tap(conv.W / 2 - 0.5 * 44, 46);
 await p.waitForTimeout(300);
 await p.screenshot({ path: OUT + 'scelta-carla.png' });
 ok(await p.evaluate(() => window.__azione.scene.getScene('InizioAzione').eroe === 'carla'), 'toccando la testa si sceglie Carla');
-await tap(conv.W / 2, conv.H - 62 + 24 + 13);
+await tap(conv.W / 2, conv.H - 70 + 24 + 13);
 await p.waitForTimeout(1200);
 ok(await inDialogo(), 'a Fiumicino parte il dialogo d\'arrivo');
 await p.screenshot({ path: OUT + 'tocchi-dialogo.png' });
@@ -139,7 +139,7 @@ await tap(partenzaX(2), partenzaY);
 await p.waitForTimeout(300);
 await p.screenshot({ path: OUT + 'scelta-stretto.png' });
 ok(await p.evaluate(() => window.__azione.scene.getScene('InizioAzione').partenza === 'torre_faro'), 'toccando "Stretto" si parte dallo Stretto');
-await tap(conv.W / 2, conv.H - 62 + 24 + 13);
+await tap(conv.W / 2, conv.H - 70 + 24 + 13);
 await p.waitForTimeout(1200);
 ok(await p.evaluate(() => window.__azione.scene.getScene('Stanza').area.id === 'torre_faro'), 'si arriva a Torre Faro');
 await finisciDialogo();
@@ -159,7 +159,7 @@ await p.evaluate(() => { window.__azione.scene.getScenes(true).forEach((sc) => s
 await p.waitForTimeout(800);
 await tap(partenzaX(0), partenzaY);
 await p.waitForTimeout(300);
-await tap(conv.W / 2, conv.H - 62 + 24 + 13);
+await tap(conv.W / 2, conv.H - 70 + 24 + 13);
 await p.waitForTimeout(1200);
 ok(await p.evaluate(() => { const st = window.__azione.scene.getScene('Stanza'); return st.area.id === 'catania' && st.controllato === 'aurora'; }), 'il capitolo 1 parte in Piazza del Duomo con Aurora');
 ok(await inDialogo(), 'in piazza parte il dialogo d\'inizio');

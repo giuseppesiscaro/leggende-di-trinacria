@@ -22,6 +22,8 @@ La storia riparte dall'inizio, come nel gioco a turni.
 - Il cibo trovato nei dialoghi cura subito (se la vita è piena diventa tarì).
 - La Za Pina dello Stretto si chiama ora **Za Nunzia**, per non confonderla con la Za' Pina di Catania.
 - Nomi delle stanze più corti, perché non coprano il nome del cugino in alto.
+- **Versione nella schermata iniziale**, in fondo: "Prova 4 - aggiornata il …" (giorno della build), così si vede se sul telefono
+  c'è l'ultimo aggiornamento. Il numero della prova è in `src/azione/Inizio.ts` (`VERSIONE_AZIONE`).
 - Pilota automatico: `node strumenti/prova-azione.mjs <difficoltà> aurora cap1` gioca il capitolo 1; la prova dei tocchi
   controlla anche la scelta del capitolo 1.
 

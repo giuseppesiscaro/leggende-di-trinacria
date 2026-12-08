@@ -46,7 +46,11 @@ function serviceWorkerOffline(): Plugin {
 export default defineConfig({
   // Percorsi relativi: il gioco funziona in qualunque sottocartella del sito.
   base: './',
-  define: { __VERSIONE__: JSON.stringify(pacchetto.version) },
+  define: {
+    __VERSIONE__: JSON.stringify(pacchetto.version),
+    // giorno della build (ora italiana), per capire se sul telefono c'è l'ultimo aggiornamento
+    __DATA_BUILD__: JSON.stringify(new Date().toLocaleDateString('it-IT', { timeZone: 'Europe/Rome', day: 'numeric', month: 'numeric', year: 'numeric' })),
+  },
   build: {
     target: 'es2020',
     assetsInlineLimit: 0,

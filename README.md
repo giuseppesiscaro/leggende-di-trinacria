@@ -17,6 +17,8 @@
 > - Tornati in piazza, il Liotru chiude il capitolo. I capitoli 2 (Aci Trezza) e 3 (Arcile) non sono ancora fatti in tempo reale:
 >   per ora dopo il capitolo 1 compare il riquadro di fine.
 > - Sopra le porte della piazza c'è il cartello (Via Etnea, Pupi, Armeria).
+> - In fondo alla schermata iniziale c'è la versione ("Prova 4 - aggiornata il …"): se la data è vecchia, il telefono ha ancora
+>   la copia precedente: l'aggiornamento si scarica in sottofondo, basta chiudere e riaprire il gioco.
 >
 > **La prova 3**: dopo la festa a Fiumicino si parte per lo **Stretto di Messina**. Nella schermata iniziale si può
 > scegliere **Si parte da: Fiumicino** (tutta la storia) o **Stretto** (direttamente il livello nuovo).

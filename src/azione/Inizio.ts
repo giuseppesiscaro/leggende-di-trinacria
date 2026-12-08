@@ -6,6 +6,9 @@ import { avvolgiTesto, larghezzaTesto } from '../ui/finestra';
 import { EROI, NOMI, SCHEDE, type Difficolta, type IdEroe } from './ScenaStanza';
 import { creaSprite, num } from './sprite';
 
+/** Versione del prototipo azione: da aggiornare a ogni prova nuova (la versione del gioco a turni è in package.json). */
+export const VERSIONE_AZIONE = 'Prova 4';
+
 type Partenza = 'catania' | 'fiumicino' | 'torre_faro';
 const PARTENZE: [Partenza, string][] = [
   ['catania', 'Capitolo 1'],
@@ -109,7 +112,7 @@ export class InizioAzione extends Phaser.Scene {
     }
 
     // difficoltà e "Gioca!" in fondo
-    const yb = Math.max(y + 44, H - 62);
+    const yb = Math.max(y + 44, H - 70);
     const lw = Math.floor((W - 40 - 8) / 3);
     // da dove si parte
     const ys = yb - 22;
@@ -139,6 +142,8 @@ export class InizioAzione extends Phaser.Scene {
     const gioca = this.add.rectangle(20, yb + 24, W - 40, 26, num('rosso')).setOrigin(0).setStrokeStyle(2, num('bianco'));
     gioca.setInteractive().on('pointerup', () => this.parti());
     centro(yb + 33, `Gioca con ${NOMI[this.eroe]}!`);
+    // versione in fondo, piccola
+    centro(yb + 55, `${VERSIONE_AZIONE} - aggiornata il ${__DATA_BUILD__}`, 'font-grigio');
   }
 
   private parti(): void {
