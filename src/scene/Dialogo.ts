@@ -33,6 +33,9 @@ export class Dialogo extends Phaser.Scene {
   private lista: Lista | null = null;
   /** true mentre un dialogo è in corso */
   attivo = false;
+  /** Per i test automatici: va avanti da solo e sceglie sempre l'ultima opzione. */
+  automatico = false;
+  private prossimoAuto = 0;
 
   constructor() {
     super('Dialogo');
@@ -148,6 +151,17 @@ export class Dialogo extends Phaser.Scene {
   }
 
   update(_t: number, delta: number): void {
+    if (this.attivo && this.automatico && _t > this.prossimoAuto) {
+      this.prossimoAuto = _t + 60;
+      if (this.lista) {
+        this.lista.seleziona(-1); // l'ultima (l'indice gira)
+        this.lista.conferma();
+      } else if (this.pagine.length) {
+        this.caratteriMostrati = this.totalePagina;
+        this.avanza();
+      }
+      return;
+    }
     if (!this.attivo || this.lista || this.caratteriMostrati >= this.totalePagina) return;
     this.caratteriMostrati = Math.min(
       this.totalePagina,

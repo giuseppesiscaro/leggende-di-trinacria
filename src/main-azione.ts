@@ -1,9 +1,10 @@
-// Punto di partenza del PROTOTIPO AZIONE (ramo "nuova-versione", fase 0).
+// Punto di partenza del PROTOTIPO AZIONE (ramo "nuova-versione", prova 2).
 // Schermo verticale 216 pixel di larghezza, altezza adattata al telefono, scala a numero intero.
 import Phaser from 'phaser';
 import { Hud } from './azione/Hud';
 import { InizioAzione } from './azione/Inizio';
 import { ScenaStanza } from './azione/ScenaStanza';
+import { Dialogo } from './scene/Dialogo';
 import { registraServiceWorker } from './sistemi/pwa';
 
 const LARGHEZZA = 216;
@@ -35,7 +36,7 @@ const gioco = new Phaser.Game({
   input: { activePointers: 4 },
   disableContextMenu: true,
   banner: false,
-  scene: [InizioAzione, ScenaStanza, Hud],
+  scene: [InizioAzione, ScenaStanza, Hud, Dialogo],
 });
 
 let ultimo = `${iniziali.altezza}x${iniziali.zoom}`;

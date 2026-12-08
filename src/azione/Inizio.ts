@@ -115,6 +115,6 @@ export class InizioAzione extends Phaser.Scene {
   private parti(): void {
     this.registry.set('eroe', this.eroe);
     this.registry.set('difficolta', this.difficolta);
-    this.scene.start('Stanza', { difficolta: this.difficolta, eroe: this.eroe, autopilota: new URLSearchParams(location.search).has('autopilota') });
+    this.scene.start('Stanza', { difficolta: this.difficolta, eroe: this.eroe, autopilota: new URLSearchParams(location.search).has('autopilota'), area: 'fiumicino', porta: null, nuova: true });
   }
 }

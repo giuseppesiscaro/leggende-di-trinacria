@@ -15,27 +15,36 @@ p.on('console', (m) => { if (m.type() === 'error') errori.push(m.text()); });
 await p.goto('http://localhost:4173/?autopilota');
 await p.waitForTimeout(1200);
 await p.screenshot({ path: OUT + 'titolo.png' });
-await p.evaluate(([d, e]) => window.__azione.scene.getScene('InizioAzione').scene.start('Stanza', { difficolta: d, eroe: e, autopilota: true }), [diff, eroe]);
+await p.evaluate(([d, e]) => window.__azione.scene.getScene('InizioAzione').scene.start('Stanza', { difficolta: d, eroe: e, autopilota: true, area: 'fiumicino', porta: null, nuova: true }), [diff, eroe]);
 const t0 = Date.now();
 let ultimo = '';
-let foto1 = false, foto2 = false;
-for (let i = 0; i < 480; i++) {
-  await p.waitForTimeout(500);
+const viste = new Set();
+let fotoBoss = false;
+let riprove = 0;
+for (let i = 0; i < 1500; i++) {
+  await p.waitForTimeout(400);
   const s = await p.evaluate(() => {
     const st = window.__azione.scene.getScene('Stanza');
     const e = st.eroi?.[st.controllato];
-    if (!e) return { fase: 'non pronta' };
-    return { fase: st.fase, ondata: st.ondata, nemici: st.nemici.length, tari: st.tari, pv: `${st.controllato}:${e.pv}`, comp: st.compagno, x: Math.round(e.spr.x), y: Math.round(e.spr.y) };
+    if (!e || !st.area) return { fase: 'non pronta' };
+    return { area: st.area.id, fase: st.fase, dialogo: st.inDialogo, ondata: st.ondata, nemici: st.nemici.length, tari: st.tari, pv: `${st.controllato}:${e.pv}/${e.pvMax}`, comp: st.compagno, x: Math.round(e.spr.x), y: Math.round(e.spr.y) };
   });
   const r = JSON.stringify(s);
   if (errori.length) { console.log('ERRORI', errori.slice(0, 3)); break; }
-  if (i % 20 === 0 || s.fase !== ultimo) console.log(i, r);
-  ultimo = s.fase;
-  if (s.nemici >= 3 && !foto1) { foto1 = true; await p.screenshot({ path: OUT + `${diff}-${eroe}-combattimento.png` }); }
-  if (s.ondata === 3 && s.nemici >= 2 && !foto2) { foto2 = true; await p.screenshot({ path: OUT + `${diff}-${eroe}-centurione.png` }); }
-  if (s.fase === 'vittoria' || s.fase === 'sconfitta') { await p.waitForTimeout(1500); await p.screenshot({ path: OUT + `${diff}-${eroe}-fine.png` }); break; }
+  const chiave = `${s.area}/${s.fase}`;
+  if (i % 25 === 0 || chiave !== ultimo) console.log(i, r);
+  ultimo = chiave;
+  if (s.area && !viste.has(s.area) && !s.dialogo) { viste.add(s.area); await p.waitForTimeout(500); await p.screenshot({ path: OUT + `${diff}-${eroe}-${s.area}.png` }); }
+  if (s.dialogo && !viste.has('dialogo')) { viste.add('dialogo'); await p.waitForTimeout(200); await p.screenshot({ path: OUT + `${diff}-${eroe}-dialogo.png` }); }
+  if (s.area === 'porto_centurione' && s.nemici >= 2 && !fotoBoss) { fotoBoss = true; await p.screenshot({ path: OUT + `${diff}-${eroe}-centurione.png` }); }
+  if (s.fase === 'sconfitta') {
+    if (riprove++ >= 3) { await p.screenshot({ path: OUT + `${diff}-${eroe}-fine.png` }); break; }
+    await p.waitForTimeout(1500);
+    await p.evaluate(() => { const h = window.__azione.scene.getScene('Hud'); h['chiudiPannello'](); window.__azione.scene.getScene('Stanza').riprovaStanza(); });
+  }
+  if (s.fase === 'vittoria') { await p.waitForTimeout(1500); await p.screenshot({ path: OUT + `${diff}-${eroe}-fine.png` }); break; }
 }
-const fine = await p.evaluate(() => { const st = window.__azione.scene.getScene('Stanza'); const s = st.statistiche; return { fase: st.fase, tempo: Math.round((s.fine - s.inizio) / 1000), colpi: s.colpiSubiti, cadute: s.cadute, nemici: s.nemiciSconfitti, tari: st.tari }; });
+const fine = await p.evaluate(() => { const st = window.__azione.scene.getScene('Stanza'); const s = st.statistiche; return { area: st.area.id, fase: st.fase, tempo: Math.round(((s.fine || Date.now()) - s.inizio) / 1000), colpi: s.colpiSubiti, cadute: s.cadute, nemici: s.nemiciSconfitti, tari: st.tari, pvMax: s.pvMax }; });
 console.log('RISULTATO', diff, eroe, JSON.stringify(fine));
 console.log('secondi', Math.round((Date.now() - t0) / 1000), 'errori', errori.slice(0, 5));
 await b.close();

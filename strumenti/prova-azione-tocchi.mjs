@@ -1,5 +1,6 @@
 // Prova dei comandi a tocco del prototipo azione (sviluppo, richiede Playwright):
-// scelta del cugino, due dita insieme (joystick + attacco), abilità, cugino chiamato in aiuto, pausa.
+// scelta del cugino, dialoghi, due dita insieme (joystick + attacco), abilità, "Parla" vicino a un personaggio,
+// porta del porto, cugino chiamato in aiuto, pausa.
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -27,6 +28,16 @@ const stato = () => p.evaluate(() => {
   const e = st.eroi[st.controllato];
   return { controllato: st.controllato, compagno: st.compagno, x: Math.round(e.spr.x), y: Math.round(e.spr.y), proiettili: st.proiettili.length, energia: st.energia, fase: st.fase, colpo: e.fendenteInizio };
 });
+const inDialogo = () => p.evaluate(() => window.__azione.scene.getScene('Stanza').inDialogo);
+/** Tocca lo schermo finché il dialogo non finisce (restituisce quante battute). */
+const finisciDialogo = async () => {
+  let n = 0;
+  while ((await inDialogo()) && n < 200) {
+    await tap(conv.W / 2, 150);
+    n++;
+  }
+  return n;
+};
 const ok = (cond, msg) => { console.log(cond ? 'OK  ' : 'NO  ', msg); if (!cond) process.exitCode = 1; };
 
 // schermata di scelta: tocco su Carla (seconda testa), poi "Gioca"
@@ -35,7 +46,12 @@ await p.waitForTimeout(300);
 await p.screenshot({ path: OUT + 'scelta-carla.png' });
 ok(await p.evaluate(() => window.__azione.scene.getScene('InizioAzione').eroe === 'carla'), 'toccando la testa si sceglie Carla');
 await tap(conv.W / 2, conv.H - 62 + 24 + 13);
-await p.waitForTimeout(1500);
+await p.waitForTimeout(1200);
+ok(await inDialogo(), 'a Fiumicino parte il dialogo d\'arrivo');
+await p.screenshot({ path: OUT + 'tocchi-dialogo.png' });
+const battute = await finisciDialogo();
+ok(battute > 3 && !(await inDialogo()), `toccando lo schermo il dialogo va avanti e finisce (${battute} tocchi)`);
+await p.waitForTimeout(300);
 let s0 = await stato();
 ok(s0.controllato === 'carla' && s0.compagno === null, `si gioca con Carla, da sola (${s0.controllato}, aiuto: ${s0.compagno})`);
 // dito sinistro: joystick verso l'alto; dito destro: attacco, insieme
@@ -54,8 +70,41 @@ const e0 = (await stato()).energia;
 await tap(conv.W - 86, conv.H - 22);
 await p.waitForTimeout(200);
 ok((await stato()).energia < e0, 'il tasto abilità consuma energia');
+// vicino a zio Peppe il tasto d'attacco diventa "Parla"
+await p.evaluate(() => { const st = window.__azione.scene.getScene('Stanza'); st.eroi[st.controllato].spr.setPosition(9 * 16 + 6, 9 * 16 + 4); });
+await p.waitForTimeout(300);
+ok(await p.evaluate(() => window.__azione.scene.getScene('Stanza').vicino?.dialogo === 'zio_peppe'), 'vicino a zio Peppe compare "Parla"');
+await p.screenshot({ path: OUT + 'tocchi-parla.png' });
+await tap(conv.W - 36, conv.H - 40);
+await p.waitForTimeout(300);
+ok(await inDialogo(), 'toccando "Parla" zio Peppe racconta la sua storia');
+await finisciDialogo();
+// il cancello del parco è chiuso senza il permesso di Sor Settimio
+await p.evaluate(() => { const st = window.__azione.scene.getScene('Stanza'); st.eroi[st.controllato].spr.setPosition(7 * 16, 19 * 16 + 4); });
+await p.waitForTimeout(500);
+ok(await p.evaluate(() => window.__azione.scene.getScene('Stanza').area.id === 'fiumicino'), 'senza permesso non si entra nel parco');
+// Sor Settimio dà il permesso e il cancello si apre: poi giù col joystick fino al porto
+await p.evaluate(() => { const st = window.__azione.scene.getScene('Stanza'); st.eroi[st.controllato].spr.setPosition(9 * 16 + 8, 17 * 16 + 6); });
+await p.waitForTimeout(300);
+await tap(conv.W - 36, conv.H - 40);
+await p.waitForTimeout(300);
+await finisciDialogo();
+await p.waitForTimeout(1000);
+ok(await p.evaluate(() => window.__azione.scene.getScene('Stanza').porte.every((d) => d.aperta)), 'dopo Sor Settimio il cancello del parco è aperto');
+await p.evaluate(() => { const st = window.__azione.scene.getScene('Stanza'); st.eroi[st.controllato].spr.setPosition(7 * 16, 18 * 16 + 8); });
+await tocco('touchStart', [P(jx, jy, 1)]);
+await tocco('touchMove', [P(jx, jy + 25, 1)]);
+await p.waitForTimeout(1500);
+await tocco('touchEnd', []);
+await p.waitForTimeout(600);
+ok(await p.evaluate(() => window.__azione.scene.getScene('Stanza').area.id === 'porto_ingresso'), 'dalla porta aperta si passa al porto');
+await finisciDialogo();
+await p.waitForTimeout(500);
+await finisciDialogo();
+ok(await p.evaluate(() => window.__azione.scene.getScene('Stanza').porte.every((d) => !d.aperta)), 'nella stanza con i nemici le porte si chiudono');
 // aiuto: si aspetta l'inizio dell'ondata, tocco su AIUTO, poi sulla prima bolla (Aurora)
 await p.waitForFunction(() => window.__azione.scene.getScene('Stanza').fase === 'gioco');
+await p.screenshot({ path: OUT + 'tocchi-porto.png' });
 await tap(conv.W - 82, conv.H - 60);
 await p.waitForTimeout(200);
 await p.screenshot({ path: OUT + 'tocchi-scelta-aiuto.png' });

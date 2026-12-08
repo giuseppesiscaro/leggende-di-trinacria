@@ -1,27 +1,36 @@
 # Le Leggende di Trinacria
 
-> **Ramo `nuova-versione` — prototipo azione (fase 0).** Su questo ramo la pagina del gioco apre il **prototipo
+> **Ramo `nuova-versione` — prototipo azione (prova 2).** Su questo ramo la pagina del gioco apre il **prototipo
 > in tempo reale** (stile action a stanze, ispirato a Soul Knight, tutto disegnato da zero). La versione a turni
 > resta su `main` ed è quella pubblicata. Il codice del gioco a turni è ancora qui (`src/main.ts` e scene), ma non viene avviato.
 >
-> **Il prototipo**: una sala del Porto di Traiano da ripulire da tre ondate di nemici (pantegane, anfore che sparano cocci,
-> legionari col pilum e, alla fine, il Centurione). Poi si apre il forziere e si esce dal cancello.
-> - **All'inizio si sceglie il cugino**, con la sua scheda: vita, attacco, velocità, distanza, arma e abilità. Poi la difficoltà e *Gioca!*
-> - **Un cugino alla volta.** Il tasto **AIUTO** fa comparire tre bolle grandi con gli altri cugini: quello che tocchi arriva, usa subito
->   la sua abilità e combatte al tuo fianco per 10 secondi (guidato dal computer). Si può richiamare ogni 20 secondi.
+> **La prova 2**: il capitolo di Fiumicino rifatto in tempo reale, con i dialoghi veri del capitolo 4.
+> - **Fiumicino**: si arriva in aereo; in piazza ci sono zio Peppe, zia Sarah, Sora Nina (bar), Livia l'archeologa, il pilota e,
+>   vicino al cancello del parco, Sor Settimio. Vicino a una persona il tasto d'attacco diventa **Parla**.
+>   Il cancello del parco si apre solo col permesso di Sor Settimio.
+> - **Porto di Traiano**: sette stanze collegate da porte (ingresso, magazzini, lago esagonale, fontana, sala della legione,
+>   sala del Centurione, sala del mosaico). Nelle stanze con i nemici **le porte si chiudono** finché non si ripulisce.
+>   La **minimappa** in alto a destra mostra le stanze viste, quella dove sei e quelle accanto ancora da scoprire.
+> - Forzieri (tarì, e un **elmo di bronzo** che dà un cuore in più), la **fontana** che cura (si può tornare a bere),
+>   il **Centurione** alla fine, poi il mosaico di Tifeo da svelare e la festa al bar di Sora Nina a Fiumicino.
+> - Vita, scudo ed energia passano da una stanza all'altra. Se il tuo cugino cade si riprova la stanza dalla porta da cui eri entrato
+>   (con almeno metà della vita).
+>
+> **Comandi**: all'inizio si sceglie il cugino (scheda con vita, attacco, velocità, distanza, arma e abilità), poi la difficoltà.
 > - **Pollice sinistro**: joystick (compare dove appoggi il dito). **Pollice destro**: tieni premuto per attaccare, la mira è automatica.
 > - **Tasto arancio**: abilità (costa energia; le gocce blu la ricaricano).
-> - Aurora: palla di fuoco che esplode, *Pioggia di lapilli*. Carla: **pugnale, solo corpo a corpo** (para i pilum), *Scatto furtivo*
->   (balza sul nemico, poi 4 colpi critici). Antonio: pallone che rimbalza, *Windmill* (gira e respinge i proiettili).
->   Isabella su Cassatella: scintille che attraversano, *Corno curativo*.
-> - Vita, scudo (si ricarica se non vieni colpito per 3 secondi) ed energia in alto a sinistra. Se il tuo cugino cade si riprova la stanza.
-> - Sul computer: WASD/frecce, J o spazio per attaccare, K abilità, L aiuto (poi 1-2-3 per il cugino), ESC pausa.
->   Nella scelta: frecce sinistra/destra e Invio.
+> - **AIUTO**: tre bolle con gli altri cugini; quello che tocchi arriva, usa subito la sua abilità e combatte con te per 10 secondi.
+>   Si può richiamare ogni 20 secondi.
+> - Aurora: palla di fuoco che esplode, *Pioggia di lapilli*. Carla: **pugnale, solo corpo a corpo** (para i pilum), *Scatto furtivo*.
+>   Antonio: pallone che rimbalza, *Windmill*. Isabella su Cassatella: scintille che attraversano, *Corno curativo*.
+> - Nei dialoghi si tocca lo schermo per andare avanti.
+> - Sul computer: WASD/frecce, J o spazio per attaccare e parlare, K abilità, L aiuto (poi 1-2-3), ESC pausa. Nella scelta: frecce e Invio.
 >
-> Le regole (danni, vita, ondate, difficoltà) sono tutte in cima a `src/azione/ScenaStanza.ts`; sprite in `src/azione/sprite.ts`,
-> pianta della stanza in `src/azione/stanza.ts`, interfaccia in `src/azione/Hud.ts`.
-> Prove automatiche (con l'anteprima avviata): `node strumenti/prova-azione.mjs normale carla` (il pilota automatico gioca la stanza con quel cugino)
-> e `node strumenti/prova-azione-tocchi.mjs` (scelta del cugino, joystick e attacco insieme, abilità, cugino in aiuto, pausa).
+> Dove sono le cose: regole (danni, vita, difficoltà) in cima a `src/azione/ScenaStanza.ts`; stanze, porte, nemici e personaggi
+> in `src/azione/aree.ts`; pittura delle stanze in `src/azione/stanza.ts`; sprite in `src/azione/sprite.ts`; interfaccia e minimappa
+> in `src/azione/Hud.ts`. I dialoghi sono quelli di `dati/dialoghi/capitolo4.json`, mostrati con la scena `Dialogo` del gioco a turni.
+> Prove automatiche (con l'anteprima avviata): `node strumenti/prova-azione.mjs normale carla` (il pilota automatico gioca tutta la prova,
+> dialoghi compresi) e `node strumenti/prova-azione-tocchi.mjs` (scelta, dialoghi, joystick e attacco insieme, Parla, cancello, porte, aiuto, pausa).
 > Le prove del gioco a turni (`prova-capitolo*.mjs`) funzionano solo su `main`.
 
 RPG a turni in pixel art, ambientato in una Sicilia fantasy, da giocare sul telefono.

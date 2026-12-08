@@ -4,6 +4,24 @@ Tutte le modifiche rilevanti al gioco, dalla più recente.
 
 
 
+## [Prototipo azione, prova 2: Fiumicino e il Porto di Traiano] — ramo `nuova-versione`, 2026-12-08
+
+Dopo la prova dei ragazzi ("più stanze e varietà, la storia, progressi e premi"): il capitolo 4 rifatto in tempo reale.
+
+- **Fiumicino da esplorare**: aeroporto, piazza di sampietrini, bar di Sora Nina, canale col ponte, prati, alberi e lampioni.
+  Personaggi nuovi disegnati per l'azione: zia Sarah, Sora Nina, Livia, Sor Settimio, il pilota; zio Peppe ora ha la maglia verde e la barba.
+- **I dialoghi veri del capitolo 4** (stessi testi del gioco a turni, con ritratti e dizionario siciliano). Vicino a una persona
+  il tasto d'attacco diventa **Parla** ("Guarda", "Bevi" per le cose). Il cancello del parco si apre col permesso di Sor Settimio.
+- **Porto di Traiano a stanze**: ingresso, magazzini, lago esagonale, fontana, sala della legione, sala del Centurione, sala del mosaico.
+  Porte che si chiudono finché ci sono nemici, **minimappa** in alto a destra, ondate diverse in ogni stanza.
+- **Premi**: forzieri con i tarì, l'**elmo di bronzo** (un cuore in più per tutta la partita), la fontana che cura.
+  Vita, scudo ed energia passano da una stanza all'altra.
+- Il **Centurione** alla fine, poi il **mosaico di Tifeo** da svelare (coperto di sabbia rossa finché non lo si guarda) e la festa al bar di Sora Nina.
+- Se il cugino cade si riprova la stanza dalla porta da cui si era entrati, con almeno metà della vita.
+- Il bar di Sora Nina e il volo per Catania per ora non si possono usare: lo dice una scritta.
+- Prove automatiche aggiornate: il pilota automatico gioca tutta la prova (dialoghi compresi); la prova dei tocchi controlla anche dialoghi,
+  "Parla", cancello e porte.
+
 ## [Prototipo azione, fase 0 — seconda versione] — ramo `nuova-versione`, 2026-12-08
 
 Cambiamenti dopo la prima prova dei ragazzi.

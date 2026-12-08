@@ -3,6 +3,7 @@
 import Phaser from 'phaser';
 import { testo, type NomeFont } from '../grafica/font';
 import { larghezzaTesto } from '../ui/finestra';
+import { AREE } from './aree';
 import { ABILITA, DURATA_AIUTO, EROI, NOMI, RICARICA_AIUTO, SCHEDE, ScenaStanza, type IdEroe } from './ScenaStanza';
 import { num } from './sprite';
 
@@ -44,7 +45,7 @@ export class Hud extends Phaser.Scene {
     this.g = this.add.graphics();
     this.sceltaAiuto = null;
     this.ritratto = this.add.image(0, 0, `testa_${this.stanza.controllato}`).setOrigin(0);
-    for (const k of ['pv', 'scudo', 'energia', 'tari', 'luogo', 'ondata', 'aiuto', 'boss', 'costo', 'nome', 'ruolo'])
+    for (const k of ['pv', 'scudo', 'energia', 'tari', 'luogo', 'ondata', 'aiuto', 'boss', 'costo', 'nome', 'ruolo', 'azione'])
       this.testi[k] = testo(this, 0, 0, '', k === 'tari' || k === 'aiuto' || k === 'nome' ? 'font-oro' : k === 'ondata' || k === 'ruolo' ? 'font-grigio' : 'font-chiaro');
     this.testi.nome.setText(NOMI[this.stanza.controllato]);
     this.testi.ruolo.setText(SCHEDE[this.stanza.controllato].ruolo);
@@ -53,6 +54,7 @@ export class Hud extends Phaser.Scene {
     this.ultimoAiuto = EROI.find((id) => id !== this.stanza.controllato)!;
     this.icone.aiuto = this.add.image(0, 0, `testa_${this.ultimoAiuto}`);
     this.icone.tari = this.add.image(0, 0, 'moneta').setScale(1);
+    this.icone.parla = this.add.image(0, 0, 'parla').setScale(2).setVisible(false);
     this.posiziona();
     this.scale.on('resize', this.posiziona, this);
     this.events.once('shutdown', () => this.scale.off('resize', this.posiziona, this));
@@ -83,7 +85,8 @@ export class Hud extends Phaser.Scene {
       abilita: { x: W - 86, y: H - 22, r: 14 },
       aiuto: { x: W - 82, y: H - 60, r: 12 },
     };
-    this.testi.luogo.setText('Porto di Traiano').setPosition(W - 4 - larghezzaTesto('Porto di Traiano'), 46);
+    const luogo = this.stanza.area?.nome ?? '';
+    this.testi.luogo.setText(luogo).setPosition(W - 4 - larghezzaTesto(luogo), 46);
     this.testi.tari.setPosition(119, 6);
     this.icone.tari.setPosition(113, 9);
 
@@ -91,6 +94,7 @@ export class Hud extends Phaser.Scene {
     this.testi.nome.setPosition(30, 46);
     this.testi.ruolo.setPosition(30, 55);
     this.icone.attacco.setPosition(this.tasti.attacco.x, this.tasti.attacco.y);
+    this.icone.parla.setPosition(this.tasti.attacco.x, this.tasti.attacco.y - 1);
     this.icone.abilita.setPosition(this.tasti.abilita.x, this.tasti.abilita.y);
     this.icone.aiuto.setPosition(this.tasti.aiuto.x, this.tasti.aiuto.y - 1);
     this.testi.aiuto.setText('AIUTO').setPosition(Math.round(this.tasti.aiuto.x - larghezzaTesto('AIUTO') / 2), this.tasti.aiuto.y + this.tasti.aiuto.r + 2);
@@ -103,8 +107,13 @@ export class Hud extends Phaser.Scene {
     return Phaser.Math.Distance.Between(p.x, p.y, t.x, t.y) <= t.r + margine;
   }
 
+  /** Durante i dialoghi e i cambi di stanza i comandi non rispondono. */
+  private get fermo(): boolean {
+    return this.stanza.inDialogo || this.stanza.transizione;
+  }
+
   private giu(p: Phaser.Input.Pointer): void {
-    if (this.pannello) return;
+    if (this.pannello || this.fermo) return;
     const W = this.scale.width;
     if (this.sceltaAiuto) {
       const b = this.sceltaAiuto.bolle.find((b) => Phaser.Math.Distance.Between(p.x, p.y, b.x, b.y) <= 24);
@@ -203,10 +212,15 @@ export class Hud extends Phaser.Scene {
       dx = kx / l;
       dy = ky / l;
     }
-    if (this.pannello) dx = dy = 0;
+    if (this.fermo) {
+      this.joy = null;
+      this.attaccoId = null;
+      this.chiudiSceltaAiuto();
+    }
+    if (this.pannello || this.fermo) dx = dy = 0;
     st.ingresso.dx = dx;
     st.ingresso.dy = dy;
-    st.ingresso.attacco = !this.pannello && (this.attaccoId !== null || k.J.isDown || k.SPACE.isDown);
+    st.ingresso.attacco = !this.pannello && !this.fermo && (this.attaccoId !== null || k.J.isDown || k.SPACE.isDown);
     this.disegna(time);
   }
 
@@ -237,11 +251,12 @@ export class Hud extends Phaser.Scene {
 
     // tarì, luogo, ondata, pausa
     this.testi.tari.setText(`${st.tari}`);
-    const ond = st.fase === 'ripulita' || st.fase === 'vittoria' ? 'Ripulita!' : `Ondata ${Math.max(1, st.ondata)}/${st.ondateTotali}`;
+    const ond = !st.ondateTotali ? '' : st.fase === 'ripulita' || st.fase === 'vittoria' ? 'Ripulita!' : `Ondata ${Math.max(1, st.ondata)}/${st.ondateTotali}`;
     this.testi.ondata.setText(ond).setPosition(W - 4 - larghezzaTesto(ond), 55);
     g.fillStyle(num('basalto_scuro')).fillRect(W - 16, 3, 13, 13);
     g.lineStyle(1, num('basalto')).strokeRect(W - 15.5, 3.5, 12, 12);
     g.fillStyle(num('bianco')).fillRect(W - 12, 6, 2, 7).fillRect(W - 8, 6, 2, 7);
+    this.minimappa(g, W - 52, 3);
 
     // barra del centurione
     const b = st.boss;
@@ -251,6 +266,12 @@ export class Hud extends Phaser.Scene {
       g.fillStyle(num('basalto_scuro')).fillRect(10, ALTA + 14, W - 20, 5);
       g.fillStyle(num('rosso')).fillRect(10, ALTA + 14, Math.round(((W - 20) * Math.max(0, b.pv)) / b.pvMax), 5);
     } else this.testi.boss.setVisible(false);
+
+    // durante i dialoghi i comandi spariscono (la finestra del dialogo sta in basso)
+    const nascosti = st.inDialogo;
+    for (const k of ['attacco', 'abilita', 'aiuto', 'parla']) this.icone[k].setVisible(!nascosti && (k !== 'parla' || !!st.vicino) && (k !== 'attacco' || !st.vicino));
+    for (const k of ['aiuto', 'costo', 'azione']) this.testi[k].setVisible(!nascosti && (k !== 'azione' || !!st.vicino));
+    if (nascosti) return;
 
     // joystick
     const jx = this.joy ? this.joy.ox : 46;
@@ -275,6 +296,14 @@ export class Hud extends Phaser.Scene {
     g.lineStyle(2, num('contorno')).strokeCircle(ta.x, ta.y, ta.r);
     g.lineStyle(1, num('bianco'), 0.5).beginPath().arc(ta.x, ta.y, ta.r - 4, Phaser.Math.DegToRad(200), Phaser.Math.DegToRad(290)).strokePath();
     this.icone.attacco.setTexture(ICONA_ATTACCO[st.controllato]);
+    // vicino a un personaggio il tasto diventa "Parla" (o "Guarda", "Bevi"...)
+    const v = st.vicino;
+    this.icone.attacco.setVisible(!v);
+    this.icone.parla.setVisible(!!v);
+    if (v) {
+      g.lineStyle(2, num('oro'), 0.6 + 0.4 * Math.abs(Math.sin(time / 250))).strokeCircle(ta.x, ta.y, ta.r + 3);
+      this.testi.azione.setVisible(true).setText(v.etichetta).setPosition(Math.round(ta.x - larghezzaTesto(v.etichetta) / 2), ta.y + ta.r + 4);
+    } else this.testi.azione.setVisible(false);
 
     // tasto abilità con ricarica ed energia
     const tb = this.tasti.abilita;
@@ -309,7 +338,45 @@ export class Hud extends Phaser.Scene {
         g.lineStyle(2, num('oro')).strokeCircle(b.x, b.y, 20);
       }
     }
-    void time;
+  }
+
+  /** Minimappa delle stanze del porto: visitate, quella dove sei, e quelle accanto ancora da scoprire. */
+  private minimappa(g: Phaser.GameObjects.Graphics, x0: number, y0: number): void {
+    const p = ScenaStanza.partita;
+    if (!p) return;
+    const CW = 9;
+    const CH = 5;
+    const pos = (id: string) => {
+      const [c, r] = AREE[id].griglia!;
+      return [x0 + c * (CW + 2), y0 + r * (CH + 2)] as const;
+    };
+    const conosciute = new Set<string>();
+    for (const id of p.visitate) {
+      conosciute.add(id);
+      for (const dest of Object.values(AREE[id].porte)) conosciute.add(dest!);
+    }
+    // corridoi tra stanze visitate
+    for (const id of p.visitate)
+      for (const dest of Object.values(AREE[id].porte)) {
+        if (!p.visitate.has(dest!)) continue;
+        const [ax, ay] = pos(id);
+        const [bx, by] = pos(dest!);
+        g.fillStyle(num('basalto')).fillRect(Math.min(ax, bx) + CW / 2 - 1, Math.min(ay, by) + CH / 2 - 1, Math.abs(ax - bx) + 2, Math.abs(ay - by) + 2);
+      }
+    for (const id of conosciute) {
+      const a = AREE[id];
+      if (!a.griglia) continue;
+      const [x, y] = pos(id);
+      const qui = id === this.stanza.area?.id;
+      const vista = p.visitate.has(id);
+      const colore = qui ? 'oro' : !vista ? 'basalto_scuro' : id === 'fiumicino' ? 'verde' : p.ripulite.has(id) || !a.ondate ? 'grigio_pietra' : 'basalto';
+      g.fillStyle(num(colore)).fillRect(x, y, CW, CH);
+      if (!vista) g.lineStyle(1, num('basalto')).strokeRect(x + 0.5, y + 0.5, CW - 1, CH - 1);
+      // segni: il centurione, la fontana, il mosaico
+      const segno = a.segno === 'boss' ? 'rosso' : a.segno === 'fontana' ? 'azzurro' : a.segno === 'mosaico' ? 'rosa' : null;
+      if (segno && (vista || a.segno === 'boss')) g.fillStyle(num(segno)).fillRect(x + 3, y + 1, 3, 3);
+      if (a.forziere && vista && !p.forzieri.has(id) && !qui) g.fillStyle(num('arancio')).fillRect(x + CW - 3, y + 1, 2, 2);
+    }
   }
 
   private cornice(g: Phaser.GameObjects.Graphics, x: number, y: number, w: number, h: number): void {
@@ -348,11 +415,11 @@ export class Hud extends Phaser.Scene {
   }
 
   private pausa(): void {
-    if (this.pannello || this.stanza.fase === 'vittoria' || this.stanza.fase === 'sconfitta') return;
+    if (this.pannello || this.fermo || this.stanza.fase === 'vittoria' || this.stanza.fase === 'sconfitta') return;
     this.scene.pause('Stanza');
-    this.apriPannello('Pausa', ['Pollice sinistro: muoviti.', 'Pollice destro: attacca.', 'AIUTO: chiama un cugino', 'per 10 secondi.'], [
+    this.apriPannello('Pausa', ['Pollice sinistro: muoviti.', 'Pollice destro: attacca', 'e parla con le persone.', 'AIUTO: chiama un cugino', 'per 10 secondi.'], [
       { t: 'Riprendi', f: () => (this.chiudiPannello(), this.scene.resume('Stanza')) },
-      { t: 'Ricomincia', f: () => this.ricomincia() },
+      { t: 'Ricomincia da capo', f: () => this.ricomincia() },
       { t: 'Cambia cugino', f: () => this.esci() },
     ]);
   }
@@ -361,30 +428,30 @@ export class Hud extends Phaser.Scene {
     const s = this.stanza.statistiche;
     const sec = Math.round((s.fine - s.inizio) / 1000);
     const tempo = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
-    this.apriPannello('Ce l\'avete fatta!', [
+    this.apriPannello('Fine della prova 2!', [
       `Tempo: ${tempo}`,
-      `Tarì raccolti: ${this.stanza.tari}`,
+      `Tarì: ${this.stanza.tari}`,
       `Nemici sconfitti: ${s.nemiciSconfitti}`,
       `Colpi presi: ${s.colpiSubiti}`,
       `Cugino: ${NOMI[this.stanza.controllato]} (${this.stanza.difficolta})`,
       '',
       'Vi è piaciuto? Ditelo!',
     ], [
-      { t: 'Rigioca', f: () => this.ricomincia() },
+      { t: 'Gioca ancora', f: () => this.ricomincia() },
       { t: 'Cambia cugino', f: () => this.esci() },
     ]);
   }
 
   mostraSconfitta(): void {
-    this.apriPannello('Che fatica...', [`${NOMI[this.stanza.controllato]} è a terra.`, 'Riprova: si riparte', 'dall\'inizio della stanza.'], [
-      { t: 'Riprova', f: () => this.ricomincia() },
+    this.apriPannello('Che fatica...', [`${NOMI[this.stanza.controllato]} è a terra.`, 'Riprova: si riparte', 'dall\'ingresso della stanza.'], [
+      { t: 'Riprova', f: () => (this.chiudiPannello(), this.stanza.riprovaStanza()) },
       { t: 'Cambia cugino', f: () => this.esci() },
     ]);
   }
 
   private ricomincia(): void {
     this.chiudiPannello();
-    this.scene.get('Stanza').scene.restart({ difficolta: this.stanza.difficolta, eroe: this.stanza.eroeScelto, autopilota: this.stanza.autopilota });
+    this.stanza.ricominciaPartita();
   }
 
   private esci(): void {

@@ -2,7 +2,8 @@
 // Tutto è disegnato a mano a matrici di caratteri e trasformato in texture all'avvio.
 // Personaggi chibi: testa grande (12 righe su 19), contorno scuro, 2-3 toni, colori della palette del gioco.
 import Phaser from 'phaser';
-import { PALETTE } from '../dati';
+import { PALETTE, SPRITE } from '../dati';
+import { disegnaMatrice } from '../grafica/palette';
 
 const PER_NOME = new Map(PALETTE.map((c) => [c.nome, c.hex]));
 
@@ -87,17 +88,87 @@ const TESTA: Record<string, Griglia> = {
     'OHXHHfFFFFFFFFO.',
     'OHHXHOOOOOOOOO..',
   ],
-  zio_peppe: [ // capelli corti, baffi
+  zio_peppe: [ // spazzola castano scuro, barba
+    '...O.O.O.O......',
+    '..OHOYOHOYO.....',
+    '.OHHYHHHYHHOO...',
+    '.OHHHHHHHHHHHO..',
+    'OHXHHHXHHHHHHHO.',
+    'OHHHXHfFFFFFFFFO',
+    'OHHXHfFFFFFFFFFO',
+    'OHHHXfFFFEFFFEFO',
+    'OHXHHfFFFEFFFEFO',
+    'OHHHHMFMMMMMMMFO',
+    '.OHHHMMMMMMMMMO.',
+    '..OOOOOOOOOOOO..',
+  ],
+  zia_sarah: [ // ricci castani, occhiali rossi
+    '...OO.OOO.OO....',
+    '..OHYOHYHOHYO...',
+    '.OHHHHHXHHHHHO..',
+    'OHHXHHHHHHXHHHO.',
+    'OHHHHHHHHHHHHHHO',
+    'OHXHHHHFFFFFFHHO',
+    'OHHHHXFFFFFFFFFO',
+    'OHHXHfFFGEGGGEGO',
+    'OHHHHfFFGEGFGEGO',
+    'OHXHHfFFFCFFFFFO',
+    '.OHHHfFFFFFFFFO.',
+    '..OOOOOOOOOOOO..',
+  ],
+  sora_nina: [ // ricci rossi
+    '...OO.OOO.OO....',
+    '..OHYOHYHOHYO...',
+    '.OHHHHHXHHHHHO..',
+    'OHHXHHHHHHXHHHO.',
+    'OHHHHHHHHHHHHHHO',
+    'OHXHHHHFFFFFFHHO',
+    'OHHHHXFFFFFFFFFO',
+    'OHHXHfFFFEFFFEFO',
+    'OHHHHfFFFEFFFEFO',
+    'OHXHHfFFFCFFFFCO',
+    '.OHHHfFFFFFFFFO.',
+    '..OOOOOOOOOOOO..',
+  ],
+  livia: [ // lisci castani lunghi, occhiali
     '....OOOOOOO.....',
     '..OOHHHHHHHOO...',
-    '.OHHYHHHHHHHHO..',
+    '.OHHYYHHHHHHHO..',
+    '.OHYHHHHHHHHHHO.',
+    'OHHYHHHHHHHHHHO.',
+    'OHHHHHHHHHHHHHHO',
+    'OHHHHHHFFFFFFFFO',
+    'OHHHHXfFGEGGGEGO',
+    'OHHHHXfFGEGFGEGO',
+    'OHHHHXfFFFCFFFFO',
+    'OHHHHXOFFFFFFFO.',
+    'OHHHHXOOOOOOOO..',
+  ],
+  sor_settimio: [ // calvo, capelli e barba grigi, occhiali
+    '....OOOOOOO.....',
+    '..OOFFFFFFFOO...',
+    '.OFFFFFFFFFFFO..',
+    '.OFFFFFFFFFFFFO.',
+    'OHFFFFFFFFFFFFO.',
+    'OHHFFFFFFFFFFFFO',
+    'OHHHfFFFFFFFFFFO',
+    'OHHHfFFGEGGGEGFO',
+    'OHHHfFFGEGFGEGFO',
+    'OHHHfFFHHHHHHFFO',
     '.OHHHHHHHHHHHHO.',
-    'OHHHHHHHHHHHHHO.',
+    '..OOOOOOOOOOOO..',
+  ],
+  pilota: [ // capelli neri corti, cappello da pilota
+    '....OOOOOOO.....',
+    '..OOKKKKKKKOO...',
+    '.OKKKKKeKKKKKO..',
+    '.OKKKKKKKKKKKKO.',
+    'OOOOOOOOOOOOOOOO',
     'OHHHHHFFFFFFFFFO',
     'OHHHHFFFFFFFFFFO',
     'OHHHfFFFFEFFFEFO',
     'OHHHfFFFFEFFFEFO',
-    'OHHHfFFMMMMMMFFO',
+    'OHHHfFFFFCFFFFFO',
     '.OHHHfFFFFFFFFO.',
     '..OOOOOOOOOOOO..',
   ],
@@ -106,6 +177,7 @@ const TESTA: Record<string, Griglia> = {
 const CODA: Record<string, Griglia> = {
   carla: ['OHHHHXO', 'OHHHHXO', '.OHHXO.', '..OOO..'],
   isabella: ['OHXHHXO', 'OHHXHO.', '.OXHHO.', '..OOO..'],
+  livia: ['OHHHHXO', 'OHHHHXO', '.OHHXO.', '..OOO..'],
 };
 
 // ---------------------------------------------------------------- corpi (righe 12-18), 3 pose: fermo, passo A, passo B
@@ -141,7 +213,12 @@ const DEF_EROI: Record<string, DefEroe> = {
   antonio: { corpo: 'righe', colori: { H: 'castano_scuro', X: '#2f1a12', Y: 'castano', G: 'blu', B: 'rosso', b: 'rosso_scuro', D: 'blu', L: 'blu_scuro', S: 'bianco' } },
   isabella: { corpo: 'base', colori: { H: 'nero_capelli', X: '#1b1418', Y: 'basalto_chiaro', G: 'azzurro', B: 'grigio_pietra', b: 'basalto_chiaro', D: 'azzurro', L: 'blu', S: 'legno_scuro' } },
   // zio Peppe con la maglia giallorossa
-  zio_peppe: { corpo: 'base', colori: { H: 'basalto', X: 'basalto_scuro', Y: 'grigio_pietra', M: 'basalto_scuro', B: 'rosso_scuro', b: 'viola_scuro', D: 'oro', L: 'blu_scuro', S: 'bianco' } },
+  zio_peppe: { corpo: 'base', colori: { H: 'castano_scuro', X: '#2f1a12', Y: 'castano', M: 'castano_scuro', B: 'verde', b: 'verde_scuro', D: 'verde_scuro', L: 'blu_scuro', S: 'legno_scuro' } },
+  zia_sarah: { corpo: 'tunica', colori: { H: 'castano', X: 'castano_scuro', Y: 'legno', G: 'rosso_scuro', B: 'rosso', b: 'rosso_scuro', D: 'oro', L: 'rosso_scuro', S: 'basalto_scuro' } },
+  sora_nina: { corpo: 'tunica', colori: { H: 'rosso_scuro', X: '#5a1a1a', Y: 'rosso', B: 'rosa', b: '#c9708f', D: 'bianco', L: 'rosa', S: 'basalto_scuro' } },
+  livia: { corpo: 'base', colori: { H: 'castano', X: 'castano_scuro', Y: 'legno', G: 'basalto', B: 'ocra', b: 'ocra_scura', D: 'bianco', L: 'castano', S: 'castano_scuro' } },
+  sor_settimio: { corpo: 'base', colori: { H: 'grigio_pietra', X: 'basalto_chiaro', Y: 'calcare_ombra', G: 'basalto', B: 'verde_scuro', b: '#1f4a28', D: 'oro', L: 'verde_scuro', S: 'basalto_scuro' } },
+  pilota: { corpo: 'base', colori: { H: 'nero_capelli', X: '#1b1418', Y: 'basalto_chiaro', K: 'blu_scuro', e: 'oro', B: 'blu_scuro', b: '#1a2350', D: 'oro', L: 'blu_scuro', S: 'basalto_scuro' } },
 };
 const BASE: Colori = { O: 'contorno', F: 'pelle', f: 'pelle_ombra', E: 'contorno', C: '#f59a9a', A: 'pelle' };
 
@@ -323,6 +400,54 @@ const CANCELLO: Griglia = Array.from({ length: 32 }, (_, y) =>
 );
 const COL_CANC: Colori = { O: 'contorno', g: 'basalto_chiaro', G: 'grigio_pietra' };
 
+const FONTANA: Griglia = [
+  '..........OO..........',
+  '.........OccO.........',
+  '........OcllcO........',
+  '.......OOOccOOO.......',
+  '......OlllllllllO.....',
+  '.....OwwwwwwwwwwO.....',
+  '....OOOOOOOOOOOOOO....',
+  '...OlllllllllllllllO..',
+  '..OlwwwwwwwwwwwwwwwlO.',
+  '.OlwwcwwwwwwwwcwwwwwlO',
+  '.OlwwwwwwwcwwwwwwwwwlO',
+  '.OlwwwwwwwwwwwwwwcwwlO',
+  '..OlwwwwwwwwwwwwwwwlO.',
+  '...OlllllllllllllllO..',
+  '...OsssssssssssssssO..',
+  '....OOOOOOOOOOOOOOO...',
+].map((r) => r.padEnd(22, '.'));
+const COL_FONTANA: Colori = { O: 'contorno', l: 'bianco', s: 'calcare_ombra', w: 'azzurro', c: 'azzurro_chiaro' };
+const ALBERO: Griglia = [
+  '.....OOOOOO.....',
+  '...OOvVVVvvOO...',
+  '..OvVVVVvvvvvO..',
+  '.OvVVVVVvvvvvvO.',
+  '.OVVVVvvvvvvvdO.',
+  'OvVVVvvvvvvvvddO',
+  'OvvvvvvvvvvvdddO',
+  'OvvvvvvvvvvddddO',
+  '.OvvvvvvvdddddO.',
+  '.OddvvvvddddddO.',
+  '..OOddddddddOO..',
+  '....OOOkkOOO....',
+  '......OkkO......',
+  '......OkkO......',
+  '......OkkO......',
+  '.....OkkkkO.....',
+  '.....OOOOOO.....',
+];
+const COL_ALBERO: Colori = { O: 'contorno', V: '#7fc35a', v: 'verde', d: 'verde_scuro', k: 'legno_scuro' };
+const LAMPIONE: Griglia = ['.OOOOO.', 'OeeeeeO', 'OeyyyeO', '.OOOOO.', '..OgO..', '..OgO..', '..OgO..', '..OgO..', '..OgO..', '..OgO..', '..OgO..', '..OgO..', '..OgO..', '.OgggO.', 'OgggggO', 'OOOOOOO'];
+const COL_LAMPIONE: Colori = { O: 'contorno', e: 'oro', y: 'bianco', g: 'basalto' };
+const PANCHINA: Griglia = ['OOOOOOOOOOOOOO', 'OssssssssssssO', 'OSSSSSSSSSSSSO', 'OOOOOOOOOOOOOO', 'OssssssssssssO', 'OOOOOOOOOOOOOO', '.Og........gO.', '.Og........gO.', '.OO........OO.'];
+const COL_PANCHINA: Colori = { O: 'contorno', s: 'legno', S: 'legno_scuro', g: 'basalto' };
+const PARLA: Griglia = ['.OOOOOOO.', 'OwwwwwwwO', 'OwkwkwkwO', 'OwwwwwwwO', '.OOwOOOO.', '..OO.....'];
+const COL_PARLA: Colori = { O: 'contorno', w: 'bianco', k: 'contorno' };
+const CUORE: Griglia = ['.OO.OO.', 'OrrOrrO', 'OrwrrrO', 'OrrrrrO', '.OrrrO.', '..OrO..', '...O...'];
+const COL_CUORE: Colori = { O: 'contorno', r: 'rosso', w: 'bianco' };
+
 // ---------------------------------------------------------------- proiettili, raccoglibili, armi
 const SPRITE_PICCOLI: Record<string, { g: Griglia; c: Colori }> = {
   fuoco: { g: ['..OOO..', '.OaaaO.', 'OaewaaO', 'OaeeeaO', 'OaaeaaO', '.OaaaO.', '..OOO..'], c: { O: 'rosso', a: 'arancio', e: 'oro', w: 'bianco' } },
@@ -417,6 +542,51 @@ export function creaSprite(scena: Phaser.Scene): void {
   creaFoglio(scena, 'braciere', BRACIERE.map((g) => [{ g, col: COL_BRAC }]), 8, 11);
   creaFoglio(scena, 'forziere', FORZIERE.map((g) => [{ g, col: COL_FORZ }]), 14, 11);
   creaFoglio(scena, 'cancello', [[{ g: CANCELLO, col: COL_CANC }]], 32, 32);
+  // cancello nei varchi dei muri (porte Sud, Est, Ovest): sbarre viste dall'alto
+  creaFoglio(scena, 'grata', [[{ g: Array.from({ length: 16 }, (_, y) => (y % 4 === 1 ? 'O'.repeat(32) : y % 4 === 2 ? 'G'.repeat(32) : Array.from({ length: 32 }, (_, x) => (x % 6 === 2 ? 'O' : x % 6 === 3 ? 'g' : '.')).join(''))), col: COL_CANC }]], 32, 16);
+  creaFoglio(scena, 'fontana', [[{ g: FONTANA, col: COL_FONTANA }]], 22, FONTANA.length);
+  creaFoglio(scena, 'albero', [[{ g: ALBERO, col: COL_ALBERO }]], 16, ALBERO.length);
+  creaFoglio(scena, 'lampione', [[{ g: LAMPIONE, col: COL_LAMPIONE }]], 7, LAMPIONE.length);
+  creaFoglio(scena, 'panchina', [[{ g: PANCHINA, col: COL_PANCHINA }]], 14, PANCHINA.length);
+  creaFoglio(scena, 'parla', [[{ g: PARLA, col: COL_PARLA }]], 9, PARLA.length);
+  creaFoglio(scena, 'cuore', [[{ g: CUORE, col: COL_CUORE }]], 7, CUORE.length);
+  // personaggi di Fiumicino
+  for (const id of ['zia_sarah', 'sora_nina', 'livia', 'sor_settimio', 'pilota']) {
+    creaFoglio(scena, `eroe_${id}`, POSE.map((p) => [grigliaEroe(id, p)]), 16, 19);
+    const e = grigliaEroe(id, 'fermo');
+    creaFoglio(scena, `testa_${id}`, [[{ g: e.g.slice(0, 12), col: e.col }]], 16, 12);
+  }
+  // ritratti dei dialoghi (32x32, la testa ingrandita x2): sostituiscono quelli del gioco a turni
+  const ritratti: Record<string, { g: Griglia; col: Colori }> = {};
+  for (const id of ['aurora', 'carla', 'antonio', 'isabella', 'zio_peppe', 'zia_sarah', 'sora_nina', 'livia', 'sor_settimio', 'pilota']) {
+    const e = grigliaEroe(id, 'fermo');
+    ritratti[id] = { g: e.g.slice(0, 15), col: e.col };
+  }
+  ritratti.legionario = { g: LEGIONARIO.slice(0, 15), col: COL_LEG };
+  ritratti.centurione = { g: LEGIONARIO.slice(0, 15), col: COL_CENT };
+  for (const [id, r] of Object.entries(ritratti)) {
+    const k = `rit-${id}`;
+    if (scena.textures.exists(k)) continue;
+    const t = scena.textures.createCanvas(k, 32, 32)!;
+    const ctx = t.getContext();
+    for (let y = 0; y < r.g.length && y < 16; y++)
+      for (let x = 0; x < r.g[y].length; x++) {
+        const ch = r.g[y][x];
+        if (ch === '.') continue;
+        ctx.fillStyle = hx(r.col[ch]);
+        ctx.fillRect(x * 2, 2 + y * 2, 2, 2);
+      }
+    t.refresh();
+  }
+  // il mosaico di Tifeo del gioco a turni (coperto di sabbia e svelato), riusato così com'è
+  for (const nome of ['mosaico_tifeo', 'mosaico_coperto']) {
+    const k = `vecchio_${nome}`;
+    const def = SPRITE[nome];
+    if (!def || scena.textures.exists(k)) continue;
+    const t = scena.textures.createCanvas(k, def.larghezza, def.altezza)!;
+    disegnaMatrice(t.getContext(), def.disegno ?? [], 0, 0);
+    t.refresh();
+  }
   for (const [k, s] of Object.entries(SPRITE_PICCOLI)) creaFoglio(scena, k, [[{ g: s.g, col: s.c }]], s.g[0].length, s.g.length);
 
   // Pixel colorati per le particelle (niente "tint": non funziona su tutti i telefoni)
@@ -436,7 +606,7 @@ export function creaSprite(scena: Phaser.Scene): void {
     g.destroy();
   }
   // Animazioni di camminata (fermo -> passo A -> fermo -> passo B)
-  for (const k of ['eroe_aurora', 'eroe_carla', 'eroe_antonio', 'eroe_isabella', 'eroe_zio_peppe', 'legionario', 'centurione']) {
+  for (const k of ['eroe_aurora', 'eroe_carla', 'eroe_antonio', 'eroe_isabella', 'eroe_zio_peppe', 'legionario', 'centurione', 'eroe_zia_sarah', 'eroe_sora_nina', 'eroe_livia', 'eroe_sor_settimio', 'eroe_pilota']) {
     if (scena.anims.exists(`${k}_cammina`)) continue;
     scena.anims.create({ key: `${k}_cammina`, frames: [1, 0, 2, 0].map((f) => ({ key: k, frame: f })), frameRate: 10, repeat: -1 });
   }

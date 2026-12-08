@@ -1,10 +1,17 @@
-// Prototipo "azione" (fase 0): una stanza del Porto di Traiano da ripulire in tempo reale.
+// Prototipo "azione" (prova 2): Fiumicino e il Porto di Traiano, in tempo reale.
+// Ogni area (aree.ts) è una stanza: nelle stanze del porto le porte si chiudono finché ci sono nemici.
 // Si sceglie un cugino all'inizio; col tasto Aiuto si chiama per qualche secondo un altro cugino,
-// guidato dal computer. Tre ondate di nemici, poi il forziere e il cancello che si apre. L'interfaccia (HUD e comandi) è nella scena "Hud".
+// guidato dal computer. I dialoghi sono quelli del capitolo 4 del gioco a turni (scena "Dialogo").
+// L'interfaccia (HUD e comandi) è nella scena "Hud".
 import Phaser from 'phaser';
+import { DIALOGHI } from '../dati';
 import { testo, type NomeFont } from '../grafica/font';
+import type { Dialogo } from '../scene/Dialogo';
 import { audio, type Effetto } from '../sistemi/audio';
-import { ALTEZZA_STANZA, cella, COLONNE, LARGHEZZA_STANZA, PIANTA, RIGHE, T, dipingiStanza } from './stanza';
+import { stato } from '../sistemi/stato';
+import { AREE, ondatePer, OPPOSTA, type DefArea, type Porta, type TipoNemico } from './aree';
+import { creaPartita, type Partita } from './partita';
+import { cellaDi, dipingiArea, OGGETTI, SOLIDI, T } from './stanza';
 import { creaSprite } from './sprite';
 
 // ---------------------------------------------------------------- regole (tutte qui, per bilanciare facilmente)
@@ -86,7 +93,6 @@ export const SCHEDE: Record<IdEroe, { ruolo: string; arma: string; abilita: stri
   },
 };
 
-type TipoNemico = 'pantegana' | 'anfora' | 'legionario' | 'centurione';
 const DEF_NEMICI: Record<TipoNemico, { pv: number; vel: number; raggio: number; cadenza: number; monete: [number, number] }> = {
   pantegana: { pv: 10, vel: 58, raggio: 6, cadenza: 0, monete: [1, 2] },
   anfora: { pv: 18, vel: 24, raggio: 7, cadenza: 2600, monete: [1, 3] },
@@ -94,45 +100,11 @@ const DEF_NEMICI: Record<TipoNemico, { pv: number; vel: number; raggio: number; 
   centurione: { pv: 140, vel: 30, raggio: 13, cadenza: 2000, monete: [8, 10] },
 };
 
-const DIFFICOLTA: Record<Difficolta, { pv: number; pvNemici: number; velNemici: number; cadenzaNemici: number; ondate: TipoNemico[][] }> = {
-  facile: {
-    pv: 10,
-    pvNemici: 0.8,
-    velNemici: 0.8,
-    cadenzaNemici: 1.3,
-    ondate: [
-      ['pantegana', 'pantegana', 'anfora'],
-      ['legionario', 'legionario', 'pantegana'],
-      ['centurione', 'legionario'],
-    ],
-  },
-  normale: {
-    pv: 7,
-    pvNemici: 1,
-    velNemici: 1,
-    cadenzaNemici: 1,
-    ondate: [
-      ['pantegana', 'pantegana', 'pantegana', 'anfora', 'anfora'],
-      ['legionario', 'legionario', 'legionario', 'pantegana', 'pantegana'],
-      ['centurione', 'legionario', 'legionario', 'anfora'],
-    ],
-  },
-  difficile: {
-    pv: 5,
-    pvNemici: 1.5,
-    velNemici: 1.2,
-    cadenzaNemici: 0.75,
-    ondate: [
-      ['pantegana', 'pantegana', 'pantegana', 'pantegana', 'anfora', 'anfora'],
-      ['legionario', 'legionario', 'legionario', 'legionario', 'pantegana', 'pantegana'],
-      ['centurione', 'legionario', 'legionario', 'anfora', 'anfora'],
-    ],
-  },
+const DIFFICOLTA: Record<Difficolta, { pv: number; pvNemici: number; velNemici: number; cadenzaNemici: number }> = {
+  facile: { pv: 10, pvNemici: 0.8, velNemici: 0.8, cadenzaNemici: 1.3 },
+  normale: { pv: 7, pvNemici: 1, velNemici: 1, cadenzaNemici: 1 },
+  difficile: { pv: 5, pvNemici: 1.5, velNemici: 1.2, cadenzaNemici: 0.75 },
 };
-/** Caselle dove possono comparire i nemici. */
-const COMPARSA: [number, number][] = [
-  [3, 4], [10, 4], [6, 7], [2, 8], [11, 11], [4, 12], [9, 13], [6, 15], [2, 17], [11, 18], [7, 9], [3, 22], [10, 22],
-];
 
 // ---------------------------------------------------------------- tipi interni
 
@@ -226,14 +198,67 @@ export interface Ingresso {
   aiuto: IdEroe | null; // cugino chiamato in aiuto
 }
 
-export type Fase = 'inizio' | 'gioco' | 'ripulita' | 'vittoria' | 'sconfitta';
+export type Fase = 'esplora' | 'inizio' | 'gioco' | 'ripulita' | 'vittoria' | 'sconfitta';
 
-const SOLIDI_PROIETTILI = '#fgcrbxv';
+/** Fermano i proiettili (l'acqua no). */
+const SOLIDI_PROIETTILI = '#fgcrbxvRhBTlnFN';
+/** Nascondono i nemici alla vista. */
+const COPRONO = '#fgcrbRhBTF';
+
+/** Cosa si può fare vicino a un personaggio o a un oggetto (il tasto d'attacco diventa "Parla"/"Guarda"...). */
+export interface Punto {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  dialogo: string;
+  etichetta: string;
+  se?: string;
+  npc?: Phaser.GameObjects.Sprite;
+}
+
+interface PortaStanza {
+  porta: Porta;
+  /** Rettangolo del varco in pixel. */
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  celle: [number, number][];
+  aperta: boolean;
+  img: Phaser.GameObjects.Image;
+  corpi: Phaser.GameObjects.Zone[];
+}
 
 // ---------------------------------------------------------------- la scena
 
 export class ScenaStanza extends Phaser.Scene {
   difficolta: Difficolta = 'normale';
+  /** La partita in corso (passa da una stanza all'altra). */
+  static partita: Partita | null = null;
+  area!: DefArea;
+  idArea = 'fiumicino';
+  portaIngresso: Porta | null = null;
+  private riprova = false;
+  colonne = 0;
+  righe = 0;
+  larghezza = 0;
+  altezza = 0;
+  /** C'è da combattere in questa stanza. */
+  combattimento = false;
+  private ondateLista: TipoNemico[][] = [];
+  /** Personaggio o oggetto vicino con cui si può parlare. */
+  vicino: Punto | null = null;
+  private punti: Punto[] = [];
+  private porte: PortaStanza[] = [];
+  inDialogo = false;
+  transizione = false;
+  private attaccoPrima = false;
+  private avvisoPorta = 0;
+  /** Pilota automatico: ultimo colpo andato a segno e meta provvisoria quando resta bloccato. */
+  private autoColpo = 0;
+  private autoVaga: { x: number; y: number; fino: number } | null = null;
+  private mosaicoImg: Phaser.GameObjects.Image | null = null;
   eroi = {} as Record<IdEroe, Eroe>;
   controllato: IdEroe = 'aurora';
   eroeScelto: IdEroe = 'aurora';
@@ -242,9 +267,8 @@ export class ScenaStanza extends Phaser.Scene {
   supportoFino = 0;
   energia = 100;
   energiaMax = 100;
-  tari = 0;
   ondata = 0;
-  ondateTotali = 3;
+  ondateTotali = 0;
   fase: Fase = 'inizio';
   aiutoPronto = 0;
   nemici: Nemico[] = [];
@@ -252,8 +276,19 @@ export class ScenaStanza extends Phaser.Scene {
   ingresso: Ingresso = { dx: 0, dy: 0, attacco: false, abilita: false, aiuto: null };
   /** Per i test: il cugino guidato da te si muove e combatte da solo. */
   autopilota = false;
-  statistiche = { inizio: 0, fine: 0, colpiSubiti: 0, nemiciSconfitti: 0, cadute: 0 };
   bersaglio: Nemico | null = null;
+
+  get partita(): Partita {
+    return ScenaStanza.partita!;
+  }
+  /** Statistiche della partita (per il pannello finale e i test). */
+  get statistiche(): Partita {
+    return this.partita;
+  }
+  /** I tarì stanno nello stato condiviso con i dialoghi (es. il regalo di Sora Nina). */
+  get tari(): number {
+    return stato.dati?.tari ?? 0;
+  }
 
   private griglia: string[][] = [];
   private muri!: Phaser.Physics.Arcade.StaticGroup;
@@ -262,8 +297,6 @@ export class ScenaStanza extends Phaser.Scene {
   private proiettili: Proiettile[] = [];
   private raccoglibili: Raccoglibile[] = [];
   private ostacoli = new Map<string, Ostacolo>();
-  private cancello!: Phaser.GameObjects.Image;
-  private corpiCancello: Phaser.GameObjects.Zone[] = [];
   private forziere: Phaser.GameObjects.Sprite | null = null;
   private forziereAperto = false;
   private daComparire = 0;
@@ -277,49 +310,88 @@ export class ScenaStanza extends Phaser.Scene {
     super('Stanza');
   }
 
-  init(dati: { difficolta?: Difficolta; eroe?: IdEroe; autopilota?: boolean }): void {
+  init(dati: { difficolta?: Difficolta; eroe?: IdEroe; autopilota?: boolean; area?: string; porta?: Porta | null; nuova?: boolean; riprova?: boolean }): void {
     this.difficolta = dati.difficolta ?? this.difficolta;
     this.eroeScelto = dati.eroe ?? this.eroeScelto;
-    this.autopilota = dati.autopilota ?? false;
+    if (dati.autopilota !== undefined) this.autopilota = dati.autopilota;
+    this.idArea = dati.area ?? 'fiumicino';
+    this.portaIngresso = dati.porta ?? null;
+    this.riprova = !!dati.riprova;
+    if (dati.nuova || !ScenaStanza.partita) {
+      stato.nuovaPartita(this.difficolta);
+      ScenaStanza.partita = creaPartita(this.eroeScelto, this.difficolta, DIFFICOLTA[this.difficolta].pv + PV_EROE[this.eroeScelto]);
+    }
   }
 
   create(): void {
     creaSprite(this);
-    dipingiStanza(this);
-    this.griglia = PIANTA.map((r) => r.split(''));
+    const p = this.partita;
+    this.area = AREE[this.idArea];
+    const a = this.area;
+    this.colonne = a.pianta[0].length;
+    this.righe = a.pianta.length;
+    this.larghezza = this.colonne * T;
+    this.altezza = this.righe * T;
+    const fondo = dipingiArea(this, a);
+    this.griglia = a.pianta.map((r) => r.split(''));
     this.nemici = [];
     this.proiettili = [];
     this.raccoglibili = [];
     this.ostacoli.clear();
-    this.corpiCancello = [];
+    this.porte = [];
+    this.punti = [];
+    this.vicino = null;
+    this.inDialogo = false;
+    this.transizione = false;
+    this.attaccoPrima = true;
+    this.mosaicoImg = null;
+    this.autoColpo = this.time.now;
+    this.autoVaga = null;
     this.forziere = null;
     this.forziereAperto = false;
     this.boss = null;
     this.bersaglio = null;
     this.ondata = 0;
     this.daComparire = 0;
-    this.tari = 0;
-    this.energia = this.energiaMax;
-    this.aiutoPronto = 0;
-    this.fase = 'inizio';
     this.controllato = this.eroeScelto;
     this.compagno = null;
     this.supportoFino = 0;
     this.ingresso = { dx: 0, dy: 0, attacco: false, abilita: false, aiuto: null };
-    this.statistiche = { inizio: this.time.now, fine: 0, colpiSubiti: 0, nemiciSconfitti: 0, cadute: 0 };
-    this.ondateTotali = DIFFICOLTA[this.difficolta].ondate.length;
 
-    this.physics.world.setBounds(0, 0, LARGHEZZA_STANZA, ALTEZZA_STANZA);
-    this.add.image(0, 0, 'stanza').setOrigin(0).setDepth(-1000);
+    // se il cugino era caduto, riprova la stanza con almeno metà della vita
+    if (this.riprova && p.entrata) {
+      p.pv = Math.max(p.entrata.pv, Math.ceil(p.pvMax / 2));
+      p.scudo = p.entrata.scudo;
+      p.energia = p.entrata.energia;
+    }
+    p.entrata = { area: a.id, porta: this.portaIngresso, pv: p.pv, scudo: p.scudo, energia: p.energia };
+    p.visitate.add(a.id);
+    this.combattimento = !!a.ondate?.length && !p.ripulite.has(a.id);
+    this.ondateLista = this.combattimento ? ondatePer(a, this.difficolta) : [];
+    this.ondateTotali = this.ondateLista.length;
+    this.fase = this.combattimento ? 'inizio' : 'esplora';
+    this.energia = p.energia;
+    this.aiutoPronto = this.time.now + p.aiutoAttesa;
+
+    this.physics.world.setBounds(0, 0, this.larghezza, this.altezza);
+    this.add.image(0, 0, fondo).setOrigin(0).setDepth(-1000);
     this.muri = this.physics.add.staticGroup();
     this.gruppoEroi = this.physics.add.group();
     this.gruppoNemici = this.physics.add.group();
     this.creaParticelle();
     this.creaArredi();
+    this.creaPorte();
+    this.creaPersonaggi();
+    if (!this.combattimento) this.creaForziere(false);
     this.mirino = this.add.graphics().setDepth(5000);
 
     for (const id of EROI) this.eroi[id] = this.creaEroe(id);
-    this.entraInCampo(this.controllato, 7 * T + 8, 24 * T + 8);
+    const capo = this.eroi[this.controllato];
+    capo.pvMax = p.pvMax;
+    capo.pv = p.pv;
+    capo.scudo = p.scudo;
+    const [x0, y0] = this.puntoDiIngresso();
+    this.entraInCampo(this.controllato, x0, y0);
 
     this.physics.add.collider(this.gruppoEroi, this.muri);
     this.physics.add.collider(this.gruppoNemici, this.muri);
@@ -328,13 +400,37 @@ export class ScenaStanza extends Phaser.Scene {
     this.adattaCamera();
     this.scale.on('resize', this.adattaCamera, this);
     this.events.once('shutdown', () => this.scale.off('resize', this.adattaCamera, this));
-    this.cameras.main.startFollow(this.eroi[this.controllato].spr, true, 0.15, 0.15);
-    this.cameras.main.setBounds(0, 0, LARGHEZZA_STANZA, ALTEZZA_STANZA);
+    this.cameras.main.startFollow(capo.spr, true, 0.15, 0.15);
+    this.cameras.main.fadeIn(250, 27, 22, 34);
 
     this.scene.launch('Hud');
+    if (!this.scene.isActive('Dialogo')) this.scene.launch('Dialogo');
     this.scene.bringToTop('Hud');
-    audio.musica('sotterranei');
-    this.time.delayedCall(900, () => this.prossimaOndata());
+    audio.musica(a.musica);
+    this.time.delayedCall(350, () => void this.avviaStanza());
+  }
+
+  /** Dialoghi d'ingresso, poi (se c'è da combattere) la prima ondata. */
+  private async avviaStanza(): Promise<void> {
+    const a = this.area;
+    const p = this.partita;
+    if (a.dialogoEntrata && (!a.dialogoEntrata.se || stato.condizione(a.dialogoEntrata.se))) await this.parla(a.dialogoEntrata.id);
+    // tornati a Fiumicino col mosaico svelato: la festa al bar e la fine della prova
+    if (a.id === 'fiumicino' && stato.condizione('mosaico_svelato') && !stato.condizione('capitolo4_fine')) {
+      await this.parla('fiumicino_festa');
+      this.vittoria();
+      return;
+    }
+    if (!this.combattimento) {
+      if (a.id === 'porto_mosaico' && !stato.condizione('mosaico_svelato')) this.annuncia('Guardate il mosaico!', 'font-oro');
+      return;
+    }
+    if (a.dialogoPrimaOndata && !p.dialoghiVisti.has(a.dialogoPrimaOndata)) await this.parla(a.dialogoPrimaOndata);
+    this.time.delayedCall(400, () => this.prossimaOndata());
+  }
+
+  private annuncia(t: string, f?: NomeFont): void {
+    (this.scene.get('Hud') as { annuncia?: (t: string, f?: NomeFont) => void }).annuncia?.(t, f);
   }
 
   /** La stanza si vede tra la fascia alta (informazioni) e quella bassa (comandi). */
@@ -342,47 +438,194 @@ export class ScenaStanza extends Phaser.Scene {
   static readonly FASCIA_BASSA = 78;
   private adattaCamera(): void {
     const { width: W, height: H } = this.scale;
-    this.cameras.main.setViewport(0, ScenaStanza.FASCIA_ALTA, W, H - ScenaStanza.FASCIA_ALTA - ScenaStanza.FASCIA_BASSA);
+    const vh = H - ScenaStanza.FASCIA_ALTA - ScenaStanza.FASCIA_BASSA;
+    this.cameras.main.setViewport(0, ScenaStanza.FASCIA_ALTA, W, vh);
+    // se la stanza è più piccola dello schermo resta al centro
+    const bx = Math.min(0, (this.larghezza - W) / 2);
+    const by = Math.min(0, (this.altezza - vh) / 2);
+    this.cameras.main.setBounds(bx, by, Math.max(this.larghezza, W), Math.max(this.altezza, vh));
   }
 
   // ---------------------------------------------------------------- costruzione
 
   private creaArredi(): void {
-    for (let cy = 0; cy < RIGHE; cy++)
-      for (let cx = 0; cx < COLONNE; cx++) {
+    const cella = (cx: number, cy: number) => cellaDi(this.area.pianta, cx, cy);
+    for (let cy = 0; cy < this.righe; cy++)
+      for (let cx = 0; cx < this.colonne; cx++) {
         const ch = cella(cx, cy);
         const x = cx * T + T / 2;
         const y = cy * T + T / 2;
-        if ('#f'.includes(ch)) {
+        const base = cy * T + T;
+        if (SOLIDI.includes(ch) && ch !== 'g' && ch !== 'F') {
           // un solo corpo per ogni tratto orizzontale di muro (meno oggetti da controllare)
           if (cx > 0 && cella(cx - 1, cy) === ch) continue;
           let n = 1;
-          while (cx + n < COLONNE && cella(cx + n, cy) === ch) n++;
-          const z = this.add.zone(cx * T + (n * T) / 2, y, n * T, T);
-          this.muri.add(z);
-        } else if (ch === 'g') {
-          const z = this.add.zone(x, y, T, T);
-          this.muri.add(z);
-          this.corpiCancello.push(z);
+          while (cx + n < this.colonne && cella(cx + n, cy) === ch) n++;
+          this.muri.add(this.add.zone(cx * T + (n * T) / 2, y, n * T, T));
         } else if (ch === 'c' || ch === 'r') {
-          const tex = ch === 'c' ? 'colonna' : 'colonna_rotta';
-          this.add.image(x, cy * T + T + 1, 'ombra').setScale(1, 1.2).setDepth(cy * T + T - 2);
-          this.add.image(x, cy * T + T, tex).setOrigin(0.5, 1).setDepth(cy * T + T);
+          this.add.image(x, base + 1, 'ombra').setScale(1, 1.2).setDepth(base - 2);
+          this.add.image(x, base, ch === 'c' ? 'colonna' : 'colonna_rotta').setOrigin(0.5, 1).setDepth(base);
           this.muri.add(this.add.zone(x, y + 3, 12, 10));
         } else if (ch === 'b') {
-          this.add.image(x, cy * T + T, 'ombra').setScale(0.7, 1).setDepth(cy * T + T - 2);
-          this.add.sprite(x, cy * T + T - 1, 'braciere').setOrigin(0.5, 1).setDepth(cy * T + T).play('braciere_fiamma');
+          this.add.image(x, base, 'ombra').setScale(0.7, 1).setDepth(base - 2);
+          this.add.sprite(x, base - 1, 'braciere').setOrigin(0.5, 1).setDepth(base).play('braciere_fiamma');
           const luce = this.add.image(x, cy * T + 4, 'alone_fuoco').setBlendMode(Phaser.BlendModes.ADD).setDepth(4000).setAlpha(0.6);
           this.tweens.add({ targets: luce, alpha: 0.4, duration: 300, yoyo: true, repeat: -1, ease: 'Stepped', easeParams: [3] });
           this.muri.add(this.add.zone(x, y + 3, 10, 10));
         } else if (ch === 'x' || ch === 'v') {
-          const img = this.add.image(x, cy * T + T - 1, ch === 'x' ? 'cassa' : 'vaso').setOrigin(0.5, 1).setDepth(cy * T + T);
+          const img = this.add.image(x, base - 1, ch === 'x' ? 'cassa' : 'vaso').setOrigin(0.5, 1).setDepth(base);
           const corpo = this.add.zone(x, y + 2, 12, 12);
           this.muri.add(corpo);
           this.ostacoli.set(`${cx},${cy}`, { img, corpo, pv: ch === 'x' ? 8 : 4 });
+        } else if (ch === 'F' && cella(cx - 1, cy) !== 'F' && cella(cx, cy - 1) !== 'F') {
+          // fontana romana (occupa 2x2 caselle)
+          this.add.image(cx * T + T, cy * T + 2 * T, 'ombra').setScale(4, 2).setDepth(cy * T + 2 * T - 3);
+          this.add.image(cx * T + T, cy * T + 2 * T + 2, 'fontana').setOrigin(0.5, 1).setScale(2).setDepth(cy * T + 2 * T);
+          this.muri.add(this.add.zone(cx * T + T, cy * T + T + 6, 38, 20));
+          const goccia = this.add.particles(cx * T + T, cy * T + 6, 'px_azzurro_chiaro', {
+            speedY: { min: -40, max: -25 },
+            speedX: { min: -14, max: 14 },
+            gravityY: 90,
+            lifespan: 500,
+            frequency: 90,
+          });
+          goccia.setDepth(cy * T + 2 * T + 1);
+        } else if (ch === 'T') {
+          this.add.image(x, base + 1, 'ombra').setScale(1.6, 1.2).setDepth(base - 2);
+          this.add.image(x, base + 1, 'albero').setOrigin(0.5, 1).setDepth(base);
+          this.muri.add(this.add.zone(x, y + 4, 8, 8));
+        } else if (ch === 'l') {
+          this.add.image(x, base, 'ombra').setScale(0.5, 0.8).setDepth(base - 2);
+          this.add.image(x, base, 'lampione').setOrigin(0.5, 1).setDepth(base);
+          this.muri.add(this.add.zone(x, y + 4, 6, 6));
+        } else if (ch === 'n') {
+          this.add.image(x, base - 2, 'panchina').setOrigin(0.5, 1).setDepth(base - 2);
+          this.muri.add(this.add.zone(x, y + 2, 14, 8));
         }
       }
-    this.cancello = this.add.image(7 * T, 3 * T, 'cancello').setOrigin(0.5, 1).setDepth(3 * T);
+    // mosaico di Tifeo (coperto di sabbia finché non lo si guarda)
+    const m = this.area.mosaicoTifeo;
+    if (m) {
+      const svelato = stato.condizione('mosaico_svelato');
+      this.mosaicoImg = this.add.image(m.x * T, m.y * T, svelato ? 'vecchio_mosaico_tifeo' : 'vecchio_mosaico_coperto').setOrigin(0).setScale(2).setDepth(-900);
+    }
+  }
+
+  /** Porte della stanza: chiuse finché ci sono nemici (o finché manca un permesso). */
+  private creaPorte(): void {
+    const P = this.area.pianta;
+    const C = this.colonne;
+    const R = this.righe;
+    for (const porta of Object.keys(this.area.porte) as Porta[]) {
+      const celle: [number, number][] = [];
+      for (let cy = 0; cy < R; cy++)
+        for (let cx = 0; cx < C; cx++) {
+          const ch = P[cy][cx];
+          if (porta === 'N' && ch === 'g') celle.push([cx, cy]);
+          if (porta === 'S' && ch === 'G' && cy === R - 1) celle.push([cx, cy]);
+          if (porta === 'O' && ch === 'G' && cx === 0) celle.push([cx, cy]);
+          if (porta === 'E' && ch === 'G' && cx === C - 1) celle.push([cx, cy]);
+        }
+      if (!celle.length) continue;
+      const xs = celle.map(([cx]) => cx);
+      const ys = celle.map(([, cy]) => cy);
+      const x = Math.min(...xs) * T;
+      const y = Math.min(...ys) * T;
+      const w = (Math.max(...xs) + 1) * T - x;
+      const h = (Math.max(...ys) + 1) * T - y;
+      let img: Phaser.GameObjects.Image;
+      if (porta === 'N') img = this.add.image(x + w / 2, y + h, 'cancello').setOrigin(0.5, 1).setDepth(y + h);
+      else if (porta === 'S') img = this.add.image(x + w / 2, y + h / 2, 'grata').setDepth(y + h + 20);
+      else img = this.add.image(x + w / 2, y + h / 2, 'grata').setAngle(90).setDepth(y + h);
+      const d: PortaStanza = { porta, x, y, w, h, celle, aperta: true, img, corpi: [] };
+      this.porte.push(d);
+      if (this.portaBloccata(d)) this.chiudiPorta(d);
+      else this.apriPorta(d, false);
+    }
+  }
+
+  private portaBloccata(d: PortaStanza): boolean {
+    if (this.combattimento && this.fase !== 'ripulita') return true;
+    const c = this.area.portaChiusa;
+    return !!c && c.porta === d.porta && stato.condizione(c.se);
+  }
+
+  private chiudiPorta(d: PortaStanza): void {
+    d.aperta = false;
+    d.img.setVisible(true).setAlpha(1);
+    for (const [cx, cy] of d.celle) {
+      this.griglia[cy][cx] = 'g';
+      const z = this.add.zone(cx * T + T / 2, cy * T + T / 2, T, T);
+      this.muri.add(z);
+      d.corpi.push(z);
+    }
+  }
+
+  private apriPorta(d: PortaStanza, animata: boolean): void {
+    d.aperta = true;
+    for (const z of d.corpi) z.destroy();
+    d.corpi = [];
+    for (const [cx, cy] of d.celle) this.griglia[cy][cx] = '.';
+    if (!animata) {
+      d.img.setVisible(false);
+      return;
+    }
+    this.tweens.add({ targets: d.img, y: d.porta === 'N' ? d.img.y - 30 : d.img.y, alpha: 0, duration: 900, onComplete: () => d.img.setVisible(false) });
+  }
+
+  /** Dopo un dialogo (es. il permesso di Sor Settimio) o a stanza ripulita: si aprono le porte. */
+  private aggiornaPorte(): void {
+    for (const d of this.porte)
+      if (!d.aperta && !this.portaBloccata(d)) {
+        this.apriPorta(d, true);
+        this.cameras.main.shake(300, 0.003);
+      }
+  }
+
+  /** Personaggi da cui andare a parlare e cose da guardare. */
+  private creaPersonaggi(): void {
+    for (const n of this.area.npc ?? []) {
+      const x = n.x * T + T / 2;
+      const y = n.y * T + T / 2;
+      this.add.image(x, y + 9, 'ombra').setDepth(y + 8);
+      const spr = this.add.sprite(x, y, `eroe_${n.id}`, 0).setDepth(y + 9);
+      this.muri.add(this.add.zone(x, y + 5, 10, 8));
+      this.griglia[n.y][n.x] = 'N';
+      const fumetto = this.add.image(x + 6, y - 14, 'parla').setDepth(4800);
+      this.tweens.add({ targets: fumetto, y: y - 16, duration: 500, yoyo: true, repeat: -1, ease: 'Stepped', easeParams: [2] });
+      this.punti.push({ x: x - 10, y: y - 10, w: 20, h: 28, dialogo: n.dialogo, etichetta: 'Parla', npc: spr });
+    }
+    for (const i of this.area.interazioni ?? []) this.punti.push({ x: i.x * T, y: i.y * T, w: i.w * T, h: i.h * T, dialogo: i.dialogo, etichetta: i.etichetta, se: i.se });
+  }
+
+  /** Il forziere della stanza (se non è già stato aperto). */
+  private creaForziere(animato: boolean): void {
+    const f = this.area.forziere;
+    if (!f || this.partita.forzieri.has(this.area.id)) return;
+    const x = f.x * T + T / 2;
+    const y = f.y * T + T / 2;
+    if (animato) this.particelle.oro.explode(24, x, y);
+    this.forziere = this.add.sprite(x, y, 'forziere', 0).setDepth(y + 5);
+    this.add.image(x, y + 5, 'ombra').setDepth(y + 4);
+    if (animato) {
+      this.forziere.setScale(0);
+      this.tweens.add({ targets: this.forziere, scale: 1, duration: 300, ease: 'Back.easeOut' });
+    }
+  }
+
+  /** Dove compare il cugino: davanti alla porta da cui entra (o alla partenza). */
+  private puntoDiIngresso(): [number, number] {
+    const d = this.porte.find((q) => q.porta === this.portaIngresso);
+    if (d) {
+      const cx = d.x + d.w / 2;
+      const cy = d.y + d.h / 2;
+      if (d.porta === 'N') return [cx, 3 * T + 10];
+      if (d.porta === 'S') return [cx, d.y - 12];
+      if (d.porta === 'O') return [d.x + T + 12, cy];
+      return [d.x - 12, cy];
+    }
+    const [px, py] = this.area.partenza ?? [Math.floor(this.colonne / 2), this.righe - 3];
+    return [px * T + T / 2, py * T + T / 2];
   }
 
   private creaParticelle(): void {
@@ -473,6 +716,16 @@ export class ScenaStanza extends Phaser.Scene {
 
   update(time: number, delta: number): void {
     const dt = Math.min(delta, 50) / 1000;
+    if (this.inDialogo || this.transizione) {
+      // durante i dialoghi e i cambi di stanza tutto resta fermo
+      for (const id of this.inCampo()) this.eroi[id].spr.setVelocity(0, 0);
+      for (const id of this.inCampo()) this.aggiornaAspettoEroe(this.eroi[id], time);
+      for (const n of this.nemici) n.spr.setVelocity(0, 0);
+      this.ingresso.abilita = false;
+      this.ingresso.aiuto = null;
+      return;
+    }
+    this.aggiornaVicino();
     // il cugino chiamato in aiuto se ne va dopo qualche secondo
     if (this.compagno && time > this.supportoFino) this.congedaSupporto();
     for (const id of EROI) {
@@ -490,10 +743,133 @@ export class ScenaStanza extends Phaser.Scene {
     for (const n of [...this.nemici]) this.aggiornaNemico(n, time);
     this.aggiornaProiettili(dt, time);
     this.aggiornaRaccoglibili(dt);
-    this.controllaForziereEUscita();
+    this.controllaForziere();
+    this.controllaPorte();
     this.disegnaMirino();
+    this.attaccoPrima = this.ingresso.attacco;
     this.ingresso.abilita = false;
     this.ingresso.aiuto = null;
+  }
+
+  // ---------------------------------------------------------------- dialoghi e porte
+
+  /** Il personaggio (o la cosa) vicino con cui si può parlare, solo se non ci sono nemici in giro. */
+  private aggiornaVicino(): void {
+    const e = this.eroi[this.controllato];
+    this.vicino = null;
+    if (e.ko || this.nemici.length || this.daComparire || this.fase === 'gioco' || this.fase === 'vittoria') return;
+    const x = e.spr.x;
+    const y = e.spr.y + 4;
+    for (const p of this.punti) {
+      if (p.se && !stato.condizione(p.se)) continue;
+      if (x > p.x - 8 && x < p.x + p.w + 8 && y > p.y - 8 && y < p.y + p.h + 8) {
+        this.vicino = p;
+        break;
+      }
+    }
+    // i personaggi si girano verso il cugino
+    for (const p of this.punti) if (p.npc) p.npc.setFlipX(x < p.npc.x);
+  }
+
+  /** Esegue un dialogo (scena "Dialogo"); intanto la stanza resta ferma. */
+  async parla(id: string): Promise<void> {
+    if (this.inDialogo || !DIALOGHI[id]) return;
+    this.inDialogo = true;
+    this.partita.dialoghiVisti.add(id);
+    const dlg = this.scene.get('Dialogo') as Dialogo;
+    dlg.automatico = this.autopilota;
+    let avviso = '';
+    try {
+      await dlg.avvia(id, {
+        evento: async (nome) => {
+          if (nome === 'cura') this.ristora();
+          else if (nome.startsWith('negozio:')) avviso = 'Il bar apre nella prossima prova!';
+          else if (nome.startsWith('viaggio:')) avviso = 'Catania? Nella prossima prova!';
+        },
+        unisci: () => {},
+      });
+    } finally {
+      this.inDialogo = false;
+    }
+    if (!this.scene.isActive()) return;
+    const e = this.eroi[this.controllato];
+    if (avviso) this.scritta(e.spr.x, e.spr.y - 18, avviso, 'font-oro', 1800);
+    this.aggiornaPorte();
+    // il mosaico si svela
+    if (this.mosaicoImg && stato.condizione('mosaico_svelato') && this.mosaicoImg.texture.key !== 'vecchio_mosaico_tifeo') {
+      this.mosaicoImg.setTexture('vecchio_mosaico_tifeo');
+      const m = this.mosaicoImg;
+      for (let k = 0; k < 6; k++) this.particelle.terracotta.explode(10, m.x + 16 + k * 14, m.y + 32);
+      this.suona('livello');
+      this.time.delayedCall(600, () => this.annuncia('Tornate a Fiumicino!', 'font-oro'));
+    }
+  }
+
+  /** La fontana: vita, scudo ed energia al massimo. */
+  private ristora(): void {
+    const e = this.eroi[this.controllato];
+    e.pv = e.pvMax;
+    e.scudo = e.scudoMax;
+    this.energia = this.energiaMax;
+    this.particelle.azzurro_chiaro.explode(20, e.spr.x, e.spr.y);
+    this.suona('cura');
+  }
+
+  private controllaPorte(): void {
+    const e = this.eroi[this.controllato];
+    if (e.ko || this.fase === 'vittoria') return;
+    const x = e.spr.x;
+    const y = e.spr.y + 6; // i piedi
+    for (const d of this.porte) {
+      const davanti = x > d.x - 4 && x < d.x + d.w + 4 && y > d.y - 14 && y < d.y + d.h + 14;
+      if (!davanti) continue;
+      if (!d.aperta) {
+        const c = this.area.portaChiusa;
+        if (c && c.porta === d.porta && this.time.now > this.avvisoPorta) {
+          this.avvisoPorta = this.time.now + 2500;
+          this.scritta(x, e.spr.y - 18, c.avviso, 'font-oro', 1600);
+        }
+        continue;
+      }
+      const fuori =
+        (d.porta === 'N' && y < 3 * T - 2) ||
+        (d.porta === 'S' && y > d.y + 4) ||
+        (d.porta === 'O' && x < d.x + T - 3) ||
+        (d.porta === 'E' && x > d.x + 3);
+      if (fuori) return this.esci(d.porta);
+    }
+  }
+
+  /** Si passa alla stanza dietro la porta. */
+  private esci(porta: Porta): void {
+    const dest = this.area.porte[porta];
+    if (!dest || this.transizione) return;
+    this.transizione = true;
+    const p = this.partita;
+    const e = this.eroi[this.controllato];
+    p.pv = e.pv;
+    p.scudo = e.scudo;
+    p.energia = this.energia;
+    p.aiutoAttesa = Math.max(0, this.aiutoPronto - this.time.now);
+    this.cameras.main.fadeOut(220, 27, 22, 34);
+    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.restart({ area: dest, porta: OPPOSTA[porta] }));
+  }
+
+  /** Dopo una caduta: si riprova la stanza dalla porta da cui si era entrati. */
+  riprovaStanza(): void {
+    this.scene.restart({ area: this.area.id, porta: this.portaIngresso, riprova: true });
+  }
+
+  /** Nuova partita con lo stesso cugino. */
+  ricominciaPartita(): void {
+    this.scene.restart({ area: 'fiumicino', porta: null, nuova: true, eroe: this.eroeScelto, difficolta: this.difficolta });
+  }
+
+  private vittoria(): void {
+    this.fase = 'vittoria';
+    this.partita.fine = Date.now();
+    audio.musica('vittoria');
+    (this.scene.get('Hud') as { mostraFine?: () => void }).mostraFine?.();
   }
 
   private guidaGiocatore(e: Eroe, time: number): void {
@@ -505,6 +881,11 @@ export class ScenaStanza extends Phaser.Scene {
     this.bersaglio = this.nemicoVicino(e.spr.x, e.spr.y, 170, true);
     if (this.bersaglio) e.mira.set(this.bersaglio.spr.x - e.spr.x, this.bersaglio.spr.y - this.centroY(this.bersaglio) - e.spr.y).normalize();
     else if (dx || dy) e.mira.set(dx, dy).normalize();
+    if (this.vicino) {
+      // vicino a un personaggio il tasto d'attacco serve per parlare
+      if (this.ingresso.attacco && !this.attaccoPrima) void this.parla(this.vicino.dialogo);
+      return;
+    }
     if (this.ingresso.attacco && time >= e.prossimoColpo) this.spara(e, time, 1);
     if (this.ingresso.abilita) this.usaAbilita(e, time, true);
     if (this.ingresso.aiuto) this.chiamaAiuto(time, this.ingresso.aiuto);
@@ -524,18 +905,34 @@ export class ScenaStanza extends Phaser.Scene {
       return;
     }
     if (principale) {
-      // pilota automatico (test): va verso i nemici, poi verso il forziere e l'uscita
+      // pilota automatico (test): va verso i nemici, poi verso il forziere e la meta della storia
       let meta: { x: number; y: number } | null = null;
-      if (nemico) {
+      // se da 5 secondi non colpisce niente (es. spara contro una colonna), cambia posto per un po'
+      if (nemico && time - this.autoColpo > 5000 && !this.autoVaga) {
+        const liberi: [number, number][] = [];
+        for (let cy = 4; cy < this.righe - 2; cy++) for (let cx = 1; cx < this.colonne - 1; cx++) if (this.griglia[cy][cx] === '.') liberi.push([cx, cy]);
+        const [cx, cy] = Phaser.Utils.Array.GetRandom(liberi);
+        this.autoVaga = { x: cx * T + 8, y: cy * T + 2, fino: time + 1500 };
+        this.autoColpo = time;
+      }
+      if (this.autoVaga && time > this.autoVaga.fino) this.autoVaga = null;
+      if (this.autoVaga) meta = this.prossimoPasso(e.spr, this.autoVaga);
+      else if (nemico) {
         const d = Phaser.Math.Distance.Between(e.spr.x, e.spr.y, nemico.spr.x, nemico.spr.y);
         const visto = this.inVista(e.spr.x, e.spr.y, nemico.spr.x, nemico.spr.y);
-        if (d > (mischia ? 12 : 75) || !visto) meta = nemico.spr;
+        if (d > (mischia ? 12 : 75) || !visto) meta = this.prossimoPasso(e.spr, nemico.spr);
         else if (!mischia && d < 40) meta = { x: e.spr.x * 2 - nemico.spr.x, y: e.spr.y * 2 - nemico.spr.y };
-      } else if (this.forziere && !this.forziereAperto) meta = this.forziere;
-      else if (this.fase === 'ripulita') meta = { x: 7 * T, y: 2 * T };
-      else {
-        const r = this.raccoglibili[0];
-        if (r) meta = r.img;
+      } else if (this.forziere && !this.forziereAperto) meta = this.prossimoPasso(e.spr, this.forziere);
+      else if (this.raccoglibili.length && this.fase === 'gioco') meta = this.raccoglibili[0].img;
+      else if (this.fase !== 'inizio' && this.fase !== 'gioco') {
+        const m = this.metaAutopilota();
+        if (m && 'dialogo' in m) {
+          if (this.vicino?.dialogo === m.dialogo) {
+            void this.parla(m.dialogo);
+            return;
+          }
+          meta = this.prossimoPasso(e.spr, m);
+        } else if (m) meta = this.prossimoPasso(e.spr, m);
       }
       if (meta) {
         const v = new Phaser.Math.Vector2(meta.x - e.spr.x, meta.y - e.spr.y);
@@ -595,6 +992,71 @@ export class ScenaStanza extends Phaser.Scene {
       const altri = EROI.filter((id) => id !== this.controllato);
       this.chiamaAiuto(time, altri[Math.floor(Math.random() * altri.length)]);
     }
+  }
+
+  /** Pilota automatico: dove andare dopo aver ripulito (la storia del porto, in ordine). */
+  private metaAutopilota(): { x: number; y: number } | { x: number; y: number; dialogo: string } | null {
+    const svelato = stato.condizione('mosaico_svelato');
+    const p = this.partita;
+    const porta = (q: Porta) => {
+      const d = this.porte.find((z) => z.porta === q);
+      if (!d) return null;
+      const cx = d.x + d.w / 2;
+      const cy = d.y + d.h / 2;
+      return q === 'N' ? { x: cx, y: T + 4 } : q === 'S' ? { x: cx, y: this.altezza - 2 } : q === 'O' ? { x: 2, y: cy - 6 } : { x: this.larghezza - 2, y: cy - 6 };
+    };
+    const punto = (dialogo: string) => {
+      const q = this.punti.find((z) => z.dialogo === dialogo);
+      return q ? { x: q.x + q.w / 2, y: q.y + q.h - 6, dialogo } : null;
+    };
+    switch (this.area.id) {
+      case 'fiumicino':
+        return stato.condizione('permesso_custode') ? porta('S') : punto('sor_settimio');
+      case 'porto_lago':
+        return svelato ? porta('S') : !p.forzieri.has('porto_fontana') ? porta('O') : porta('E');
+      case 'porto_fontana':
+        return p.dialoghiVisti.has('fontana_porto') ? porta('E') : punto('fontana_porto');
+      case 'porto_legione':
+        return svelato ? porta('O') : porta('N');
+      case 'porto_mosaico':
+        return svelato ? porta('S') : punto('mosaico');
+      default:
+        return svelato ? porta('S') : porta('N');
+    }
+  }
+
+  /** Percorso più breve sulla griglia (per il pilota automatico): restituisce il prossimo punto verso cui andare. */
+  private prossimoPasso(da: { x: number; y: number }, a: { x: number; y: number }): { x: number; y: number } {
+    const C = this.colonne;
+    const R = this.righe;
+    const sx = Phaser.Math.Clamp(Math.floor(da.x / T), 0, C - 1);
+    const sy = Phaser.Math.Clamp(Math.floor((da.y + 6) / T), 0, R - 1);
+    const tx = Phaser.Math.Clamp(Math.floor(a.x / T), 0, C - 1);
+    const ty = Phaser.Math.Clamp(Math.floor((a.y + 6) / T), 0, R - 1);
+    if (sx === tx && sy === ty) return a;
+    const libera = (cx: number, cy: number) => (cx === tx && cy === ty) || !(SOLIDI + OGGETTI + 'N').includes(this.griglia[cy][cx]);
+    const da0 = new Int32Array(C * R).fill(-1);
+    const coda = [ty * C + tx];
+    da0[ty * C + tx] = ty * C + tx;
+    while (coda.length) {
+      const i = coda.shift()!;
+      if (i === sy * C + sx) break;
+      const cx = i % C;
+      const cy = Math.floor(i / C);
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = cx + dx;
+        const ny = cy + dy;
+        if (nx < 0 || ny < 0 || nx >= C || ny >= R) continue;
+        const j = ny * C + nx;
+        if (da0[j] !== -1 || (!libera(nx, ny) && j !== sy * C + sx)) continue;
+        da0[j] = i;
+        coda.push(j);
+      }
+    }
+    const prossima = da0[sy * C + sx];
+    if (prossima === -1) return a;
+    if (prossima === ty * C + tx) return a;
+    return { x: (prossima % C) * T + T / 2, y: Math.floor(prossima / C) * T + T / 2 - 6 };
   }
 
   private aggiornaScudo(e: Eroe, time: number): void {
@@ -790,7 +1252,7 @@ export class ScenaStanza extends Phaser.Scene {
     e.abilitaPronta = 0;
     e.prossimoColpo = 0;
     e.invulnFino = time + 800;
-    const x = Phaser.Math.Clamp(capo.x + (capo.x > LARGHEZZA_STANZA / 2 ? -18 : 18), T + 8, LARGHEZZA_STANZA - T - 8);
+    const x = Phaser.Math.Clamp(capo.x + (capo.x > this.larghezza / 2 ? -18 : 18), T + 8, this.larghezza - T - 8);
     this.entraInCampo(id, x, capo.y + 2);
     this.scritta(x, capo.y - 20, `${NOMI[id]} arriva!`, 'font-verde', 1200);
     this.suona('magia');
@@ -863,13 +1325,18 @@ export class ScenaStanza extends Phaser.Scene {
     if (this.fase === 'sconfitta') return;
     this.ondata++;
     this.fase = 'gioco';
-    const lista = DIFFICOLTA[this.difficolta].ondate[this.ondata - 1];
-    (this.scene.get('Hud') as { annuncia?: (t: string, f?: NomeFont) => void }).annuncia?.(`Ondata ${this.ondata}/${this.ondateTotali}`);
+    const lista = this.ondateLista[this.ondata - 1];
+    this.annuncia(`Ondata ${this.ondata}/${this.ondateTotali}`);
     const capo = this.eroi[this.controllato].spr;
-    const posti = Phaser.Utils.Array.Shuffle(COMPARSA.filter(([cx, cy]) => Phaser.Math.Distance.Between(cx * T, cy * T, capo.x, capo.y) > 80));
+    // caselle libere lontane dal cugino (e non troppo vicine ai muri)
+    const posti: [number, number][] = [];
+    for (let cy = 4; cy < this.righe - 2; cy++)
+      for (let cx = 2; cx < this.colonne - 2; cx++)
+        if (this.griglia[cy][cx] === '.' && Phaser.Math.Distance.Between(cx * T + 8, cy * T + 8, capo.x, capo.y) > 80) posti.push([cx, cy]);
+    Phaser.Utils.Array.Shuffle(posti);
     this.daComparire = lista.length;
     lista.forEach((tipo, i) => {
-      const [cx, cy] = tipo === 'centurione' ? [7, 7] : posti[i % posti.length];
+      const [cx, cy] = tipo === 'centurione' ? [Math.floor(this.colonne / 2), 6] : posti[i % posti.length];
       this.time.delayedCall(400 + i * 220, () => this.comparsa(tipo, cx * T + T / 2, cy * T + T / 2));
     });
   }
@@ -1097,6 +1564,7 @@ export class ScenaStanza extends Phaser.Scene {
 
   private colpisciNemico(n: Nemico, danno: number, critico: boolean, dax: number, day: number, forzaSpinta = 90): void {
     if (!this.nemici.includes(n)) return;
+    this.autoColpo = this.time.now;
     n.pv -= danno;
     n.lampoFino = this.time.now + 70;
     this.scritta(n.spr.x + (Math.random() * 8 - 4), n.spr.y - n.spr.displayHeight / 2 - 4, `${danno}`, critico ? 'font-rosso' : 'font-chiaro');
@@ -1148,44 +1616,38 @@ export class ScenaStanza extends Phaser.Scene {
 
   private stanzaRipulita(): void {
     this.fase = 'ripulita';
-    (this.scene.get('Hud') as { annuncia?: (t: string, f?: NomeFont) => void }).annuncia?.('Stanza ripulita!', 'font-oro');
+    this.partita.ripulite.add(this.area.id);
+    this.annuncia('Stanza ripulita!', 'font-oro');
     this.suona('livello');
-    // compare il forziere al centro del mosaico
-    const x = 7 * T;
-    const y = 14 * T + 4;
-    this.particelle.oro.explode(24, x, y);
-    this.forziere = this.add.sprite(x, y, 'forziere', 0).setDepth(y + 5);
-    this.add.image(x, y + 5, 'ombra').setDepth(y + 4);
-    this.forziere.setScale(0);
-    this.tweens.add({ targets: this.forziere, scale: 1, duration: 300, ease: 'Back.easeOut' });
-    // si apre il cancello
+    this.creaForziere(true);
     this.time.delayedCall(700, () => {
-      for (const z of this.corpiCancello) z.destroy();
-      this.corpiCancello = [];
-      for (let c = 6; c <= 7; c++) for (let r = 1; r <= 2; r++) this.griglia[r][c] = '.';
-      this.tweens.add({ targets: this.cancello, y: this.cancello.y - 30, alpha: 0, duration: 900 });
-      this.cameras.main.shake(400, 0.003);
+      this.aggiornaPorte();
+      if (this.area.dialogoDopo && !this.partita.dialoghiVisti.has(this.area.dialogoDopo)) this.time.delayedCall(500, () => void this.parla(this.area.dialogoDopo!));
     });
   }
 
-  private controllaForziereEUscita(): void {
+  private controllaForziere(): void {
     const e = this.eroi[this.controllato];
-    if (e.ko) return;
-    if (this.forziere && !this.forziereAperto && Phaser.Math.Distance.Between(e.spr.x, e.spr.y, this.forziere.x, this.forziere.y) < 14) {
-      this.forziereAperto = true;
-      this.forziere.setFrame(1);
-      this.suona('forziere');
-      for (let k = 0; k < 12; k++) this.lascia('moneta', this.forziere.x, this.forziere.y - 4);
-      this.lascia('energia', this.forziere.x, this.forziere.y - 4);
-      this.scritta(this.forziere.x, this.forziere.y - 16, 'Il cancello è aperto!', 'font-oro', 1600);
-    }
-    if (this.fase === 'ripulita' && e.spr.y < 3 * T + 6 && e.spr.x > 6 * T && e.spr.x < 8 * T) {
-      this.fase = 'vittoria';
-      this.statistiche.fine = this.time.now;
-      e.spr.setVelocity(0, 0);
-      if (this.compagno) this.eroi[this.compagno].spr.setVelocity(0, 0);
-      audio.musica('vittoria');
-      (this.scene.get('Hud') as { mostraFine?: () => void }).mostraFine?.();
+    if (e.ko || !this.forziere || this.forziereAperto) return;
+    if (Phaser.Math.Distance.Between(e.spr.x, e.spr.y, this.forziere.x, this.forziere.y) >= 14) return;
+    const f = this.forziere;
+    this.forziereAperto = true;
+    this.partita.forzieri.add(this.area.id);
+    f.setFrame(1);
+    this.suona('forziere');
+    if (this.area.forziere?.premio === 'elmo') {
+      // l'elmo di bronzo: un cuore in più per tutta la partita
+      this.partita.pvMax++;
+      e.pvMax++;
+      e.pv = Math.min(e.pvMax, e.pv + 1);
+      const c = this.add.image(f.x, f.y - 8, 'cuore').setScale(2).setDepth(4800);
+      this.tweens.add({ targets: c, y: f.y - 30, alpha: 0, duration: 1400, onComplete: () => c.destroy() });
+      this.scritta(f.x, f.y - 22, 'Elmo di bronzo: vita +1!', 'font-oro', 1800);
+      for (let k = 0; k < 4; k++) this.lascia('moneta', f.x, f.y - 4);
+    } else {
+      for (let k = 0; k < 12; k++) this.lascia('moneta', f.x, f.y - 4);
+      this.lascia('energia', f.x, f.y - 4);
+      this.scritta(f.x, f.y - 16, 'Un forziere pieno!', 'font-oro', 1400);
     }
   }
 
@@ -1229,7 +1691,6 @@ export class ScenaStanza extends Phaser.Scene {
     this.scritta(e.spr.x, e.spr.y - 14, `${NOMI[e.id]} è a terra!`, 'font-rosso', 1400);
     this.suona('sconfitta');
     this.fase = 'sconfitta';
-    this.statistiche.fine = this.time.now;
     for (const n of this.nemici) n.spr.setVelocity(0, 0);
     this.time.delayedCall(900, () => (this.scene.get('Hud') as { mostraSconfitta?: () => void }).mostraSconfitta?.());
   }
@@ -1251,11 +1712,11 @@ export class ScenaStanza extends Phaser.Scene {
   private bloccato(x: number, y: number): boolean {
     const cx = Math.floor(x / T);
     const cy = Math.floor(y / T);
-    if (cy < 0 || cy >= RIGHE || cx < 0 || cx >= COLONNE) return true;
+    if (cy < 0 || cy >= this.righe || cx < 0 || cx >= this.colonne) return true;
     const ch = this.griglia[cy][cx];
     if (!SOLIDI_PROIETTILI.includes(ch)) return false;
     // colonne, bracieri, casse e vasi occupano solo la parte bassa della casella
-    if ('crbxv'.includes(ch)) return y - cy * T > 3;
+    if ('crbxvTlnN'.includes(ch)) return y - cy * T > 3;
     return true;
   }
 
@@ -1265,7 +1726,7 @@ export class ScenaStanza extends Phaser.Scene {
     for (let i = 1; i < passi; i++) {
       const t = i / passi;
       const ch = this.griglia[Math.floor((y0 + (y1 - y0) * t) / T)]?.[Math.floor((x0 + (x1 - x0) * t) / T)];
-      if (ch === undefined || '#fgcrb'.includes(ch)) return false;
+      if (ch === undefined || COPRONO.includes(ch)) return false;
     }
     return true;
   }
@@ -1413,7 +1874,7 @@ export class ScenaStanza extends Phaser.Scene {
         if (d < 7) {
           r.img.destroy();
           if (r.tipo === 'moneta') {
-            this.tari++;
+            if (stato.dati) stato.dati.tari++;
             this.suona('tocco', 50);
           } else {
             this.energia = Math.min(this.energiaMax, this.energia + 15);
@@ -1487,7 +1948,7 @@ export class ScenaStanza extends Phaser.Scene {
   scritta(x: number, y: number, t: string, font: NomeFont = 'font-chiaro', durata = 650): void {
     const ombra = testo(this, 0, 0, t, 'font-scuro').setDepth(4900);
     const s = testo(this, 0, 0, t, font).setDepth(4901);
-    const sx = Math.round(Phaser.Math.Clamp(x - s.width / 2, 2, LARGHEZZA_STANZA - s.width - 2));
+    const sx = Math.round(Phaser.Math.Clamp(x - s.width / 2, 2, this.larghezza - s.width - 2));
     // se lì vicino c'è già una scritta recente, questa va più in alto (così non si sovrappongono)
     const ora = this.time.now;
     this.scritteRecenti = this.scritteRecenti.filter((r) => ora - r.t < 450);
